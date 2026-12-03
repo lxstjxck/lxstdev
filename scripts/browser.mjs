@@ -8,7 +8,7 @@ const mime = {
   '.woff':'font/woff', '.woff2':'font/woff2', '.xml':'application/xml', '.txt':'text/plain', '.ico':'image/x-icon'
 };
 
-export async function server(base, { legacy = false } = {}) {
+export async function server(base, { legacy = false, headers = {} } = {}) {
   const instance = createServer(async (req, res) => {
     try {
       if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
@@ -18,7 +18,7 @@ export async function server(base, { legacy = false } = {}) {
       if (file !== base && !file.startsWith(base + sep)) { res.writeHead(403).end(); return; }
       if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
       const body = await readFile(file);
-      res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });
+      res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', ...headers });
       res.end(req.method === 'HEAD' ? undefined : body);
     } catch { res.writeHead(404).end(); }
   });

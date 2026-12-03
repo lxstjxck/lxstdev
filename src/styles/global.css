@@ -323,11 +323,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-description, .hero-actions { animation: ease-in-view 680ms var(--ease) both; }
   .hero-description { animation-delay: 125ms; }
   .hero-actions { animation-delay: 185ms; }
-  .hero-plate { animation: plate-in 800ms var(--ease) 60ms both; }
   .hero-caption { animation: ease-in-view 640ms var(--ease) 195ms both; }
   dialog[open] { animation: dialog-in 340ms var(--ease) both; }
   dialog[open]::backdrop { animation: backdrop-in 240ms ease-out both; }
-  .gallery-stage img { animation: backdrop-in 250ms ease-out both; }
   .service-list details[open] .service-copy { animation: ease-in-view 300ms var(--ease) both; }
   [data-revealed] { animation: ease-in-view var(--reveal) var(--ease) both; }
   [data-revealed][data-reveal="media"] { animation-name: plate-in; animation-duration: 660ms; }

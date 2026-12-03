@@ -1,3 +1,5 @@
+export {};
+
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 if ('IntersectionObserver' in window) {
@@ -8,6 +10,7 @@ if ('IntersectionObserver' in window) {
       if (motion.matches) entry.target.setAttribute('data-revealed', '');
     }
   }, { threshold: .12 });
+  window.addEventListener('pagehide', event => { if (!event.persisted) reveals.disconnect(); });
   document.querySelectorAll('[data-reveal]').forEach(element => {
     if (element.getBoundingClientRect().top >= innerHeight) reveals.observe(element);
   });
@@ -50,22 +53,35 @@ if (filters && grid && count && filterStatus) {
   async function render(view: string, animate: boolean, announce: boolean) {
     if (!grid || !count || !filterStatus) return;
     const run = ++update;
-    animations.forEach(animation => animation.cancel());
-    animations = [];
     animate = animate && motion.matches && 'animate' in Element.prototype;
     const next = new Set(cards.filter(card => !activeCategory || card.dataset.category === activeCategory));
     const visible = cards.filter(card => !card.hidden);
-    const wasVisible = new Set(visible);
-    const starting = new Map(animate ? visible.map(card => [card, card.getBoundingClientRect()] as const) : []);
+    const starting = new Map(animate ? visible.flatMap(card => {
+      const bounds = card.getBoundingClientRect();
+      if (!onScreen(bounds)) return [];
+      const style = getComputedStyle(card);
+      return [[card, { bounds, transform: style.transform, opacity: Number(style.opacity) }] as const];
+    }) : []);
+    animations.forEach(animation => animation.cancel());
+    animations = [];
     categoryButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === activeCategory)));
     viewButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === view)));
     if (animate) {
-      animations = visible.filter(card => !next.has(card) && onScreen(starting.get(card)!))
-        .map(card => card.animate({ opacity: [1, 0] }, { duration: 135, fill: 'forwards' }));
-      if (animations.length) await Promise.allSettled(animations.map(animation => animation.finished));
-      if (run !== update) return;
-      animations.forEach(animation => animation.cancel());
-      animations = [];
+      const leaving = [...starting].filter(([card]) => !next.has(card));
+      if (leaving.length) {
+        const exits = leaving.map(([card, state]) => card.animate(
+          [{ opacity: state.opacity, transform: state.transform }, { opacity: 0, transform: state.transform }],
+          { duration: 130, fill: 'both' }
+        ));
+        const holds = [...starting].filter(([card]) => next.has(card)).map(([card, state]) =>
+          card.animate({ opacity: [state.opacity, state.opacity], transform: [state.transform, state.transform] }, { duration: 130, fill: 'both' })
+        );
+        animations = [...exits, ...holds];
+        await Promise.allSettled(exits.map(animation => animation.finished));
+        if (run !== update) return;
+        animations.forEach(animation => animation.cancel());
+        animations = [];
+      }
     }
     const focusedCard = document.activeElement?.closest<HTMLElement>('.project');
     if (focusedCard && !next.has(focusedCard)) {
@@ -81,25 +97,29 @@ if (filters && grid && count && filterStatus) {
       const current = card.getBoundingClientRect();
       if (!onScreen(current)) continue;
       const previous = starting.get(card);
-      if (!wasVisible.has(card) || !previous) {
+      if (!previous) {
         animations.push(card.animate({ opacity: [.15, 1], transform: ['translateY(8px)', 'none'] }, { duration: 290, easing: ease }));
         continue;
       }
-      const dx = previous.left - current.left;
-      const dy = previous.top - current.top;
-      if (Math.abs(dx) + Math.abs(dy) > 1 && onScreen(previous)) {
-        animations.push(card.animate({ transform: ['translate(' + dx + 'px, ' + dy + 'px)', 'none'] }, { duration: 380, easing: ease }));
+      const dx = previous.bounds.left - current.left;
+      const dy = previous.bounds.top - current.top;
+      if (Math.abs(dx) + Math.abs(dy) > 1 || previous.opacity < 1) {
+        animations.push(card.animate(
+          { transform: ['translate(' + dx + 'px, ' + dy + 'px)', 'none'], opacity: [previous.opacity, 1] },
+          { duration: 350, easing: ease }
+        ));
       }
     }
   }
 
-  function revealLinkedCard(view: string) {
+  function revealLinkedCard(view: string, fromLink = false) {
     const target = cards.find(card => '#' + card.id === location.hash);
     if (!target || !activeCategory || target.dataset.category === activeCategory) return false;
     activeCategory = '';
     writeUrl(view);
     void render(view, false, false);
-    target.scrollIntoView();
+    if (fromLink) target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: fromLink && motion.matches ? 'smooth' : 'instant' });
     return true;
   }
 
@@ -117,9 +137,9 @@ if (filters && grid && count && filterStatus) {
   });
   window.addEventListener('popstate', () => {
     const view = readUrl();
-    if (!revealLinkedCard(view)) void render(view, false, true);
+    if (!revealLinkedCard(view, document.documentElement.hasAttribute('data-anchor-motion'))) void render(view, false, true);
   });
-  window.addEventListener('hashchange', () => { revealLinkedCard(readUrl()); });
+  window.addEventListener('hashchange', () => { revealLinkedCard(readUrl(), document.documentElement.hasAttribute('data-anchor-motion')); });
   motion.addEventListener('change', () => {
     if (!motion.matches) void render(readUrl(), false, false);
   });
@@ -140,6 +160,8 @@ if (gallery && galleryTitle && galleryBody && typeof gallery.showModal === 'func
   let opener: HTMLElement | null = null;
   let imageRequest = 0;
   let pending: HTMLButtonElement | null = null;
+  let outgoing: Animation | undefined;
+  motion.addEventListener('change', () => { if (!motion.matches) outgoing?.cancel(); });
 
   async function chooseImage(control: HTMLButtonElement) {
     if (!galleryBody || !galleryTitle) return;
@@ -172,7 +194,19 @@ if (gallery && galleryTitle && galleryBody && typeof gallery.showModal === 'func
       image.width = image.naturalWidth;
       image.height = image.naturalHeight;
       galleryBody.querySelectorAll('[data-gallery-image]').forEach(item => item.setAttribute('aria-pressed', String(item === control)));
-      stage.replaceChildren(image);
+      const previous = stage.querySelector<HTMLImageElement>('img:not(.gallery-outgoing)');
+      outgoing?.cancel();
+      if (previous && motion.matches && 'animate' in previous) {
+        const opacity = Number(getComputedStyle(previous).opacity);
+        previous.classList.add('gallery-outgoing');
+        previous.alt = '';
+        previous.setAttribute('aria-hidden', 'true');
+        stage.replaceChildren(image, previous);
+        outgoing = previous.animate({ opacity: [opacity, 0] }, { duration: 240, easing: 'ease-out' });
+        void outgoing.finished.then(() => previous.remove(), () => previous.remove());
+      } else {
+        stage.replaceChildren(image);
+      }
       caption.textContent = label;
     } catch {
       if (request !== imageRequest) return;
@@ -198,16 +232,18 @@ if (gallery && galleryTitle && galleryBody && typeof gallery.showModal === 'func
     const slug = trigger.dataset.openGallery;
     const template = templates.get(slug);
     const card = document.getElementById('project-' + slug);
-    const title = card?.querySelector('[data-project-title]')?.textContent;
+    const title = template?.dataset.galleryTitle || card?.querySelector('[data-project-title]')?.textContent;
     if (!template || !title) return;
     event.preventDefault();
     opener = trigger;
     galleryTitle.textContent = title;
     galleryBody.replaceChildren(template.content.cloneNode(true));
+    trigger.focus({ preventScroll: true });
     gallery.showModal();
     gallery.scrollTop = 0;
-    const first = galleryBody.querySelector<HTMLButtonElement>('[data-gallery-image]');
-    if (first) void chooseImage(first);
+    const controls = [...galleryBody.querySelectorAll<HTMLButtonElement>('[data-gallery-image]')];
+    const initial = controls[Number(trigger.dataset.gallerySelection ?? 0)] ?? controls[0];
+    if (initial) void chooseImage(initial);
   });
   gallery.addEventListener('click', event => {
     const control = (event.target as Element).closest<HTMLButtonElement>('[data-gallery-image]');
@@ -230,6 +266,7 @@ if (gallery && galleryTitle && galleryBody && typeof gallery.showModal === 'func
     if (gallery.open) return;
     imageRequest++;
     pending = null;
+    outgoing?.cancel();
     galleryBody.replaceChildren();
     const active = document.activeElement;
     if (active === document.body || gallery.contains(active)) opener?.focus({ preventScroll: true });
