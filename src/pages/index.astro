@@ -54,6 +54,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
         <a href="#services">Услуги</a>
         {hasContact && <a href="#contact" class="nav-contact">Связаться <Arrow /></a>}
       </nav>
+      <button class="lx-motion header-motion" type="button" data-lx-motion hidden aria-label="Приостановить движение сцены" aria-pressed="false">Ⅱ</button>
       <a class="header-top" href="#top" aria-label="К началу страницы" data-away hidden><Arrow up /></a>
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -191,6 +192,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
       </template>
     ))}
     <script>
+      import '../scripts/screens';
       import '../scripts/interactions';
       import '../scripts/portfolio';
       import '../scripts/direction';
