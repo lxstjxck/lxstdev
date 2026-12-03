@@ -8,7 +8,7 @@ const scenes = [
     image: product.main!, target: '#' + product.id, label: index === 0 ? 'Overlay' : 'Planner',
     code: index === 0 ? 'OV' : 'DP'
   })),
-  { id: 'web-archive', title: 'Веб-проекты', description: 'Демонстрационные сайты: услуги, каталоги и рабочие интерфейсы.',
+  { id: 'web-archive', title: 'Web Archive', description: 'Демонстрационные сайты: услуги, каталоги и рабочие интерфейсы.',
     type: 'Веб-разработка / Архив', image: { src: '/editorial/hero-site.webp', width: 720, height: 340, alt: 'Фрагмент разработанного сайта услуг' },
     target: '#projects', label: 'Сайты', code: 'WEB' }
 ];
@@ -229,7 +229,7 @@ body.lx-g59 {
 @media(prefers-reduced-motion:reduce) {.lx-g59 .lx-choice[aria-pressed=true] {scale:1!important}.lx-g59 .lx-choice::before {transition:none!important}}
 
 /* Poster-like artwork replaces the previous restrained technology aesthetic. */
-body.lx-g59 {--bg:#030303;--text:#f2f2f2;--muted:#c0c0c0;--line:#696969;--surface:#191919;--accent:#f6ee3a;--accent-light:#f6ee3a;--dark:#080808;--display:"Old English Text MT","UnifrakturCook",Georgia,"Times New Roman",serif}
+body.lx-g59 {--bg:#030303;--text:#f2f2f2;--muted:#c0c0c0;--line:#696969;--surface:#191919;--accent:#f6ee3a;--accent-light:#f6ee3a;--dark:#080808;--display:"UnifrakturCook","Old English Text MT",Georgia,"Times New Roman",serif}
 body.lx-g59 .lx-environment {z-index:-1;background:#030303 url('/art/underground-field.svg') center/cover no-repeat}
 body.lx-g59 .lx-noise {opacity:.11}
 body.lx-g59 .lx-cable {opacity:.78;filter:contrast(1.7);width:150%;height:150%}
@@ -274,7 +274,7 @@ body.lx-g59 .lx-choice-art img {filter:grayscale(1) brightness(.77) contrast(1.5
 body.lx-g59 .lx-choice-art b {font-family:var(--display);font-size:1.35rem;text-shadow:1px 2px 3px #000}
 body.lx-g59 .lx-choice > span:last-child {font:700 .65rem/1.1 Georgia,serif;display:block;margin:.15rem auto}
 body.lx-g59 .lx-choice[aria-pressed=true] .lx-choice-art {outline:0}
-body.lx-g59 .lx-stage-foot {justify-content:center;padding:.5rem 0;min-height:2.7rem;font:700 .68rem Georgia,serif}
+body.lx-g59 .lx-stage-foot {justify-content:center;margin-top:auto;padding:.5rem 0;min-height:2.7rem;font:700 .68rem Georgia,serif}
 body.lx-g59 .lx-stage-foot a {margin-left:1rem}
 body.lx-g59 .lx-stage-foot a:hover {color:var(--accent)}
 body.lx-g59 .works,body.lx-g59 .products,body.lx-g59 .services,body.lx-g59 .contact-band {background:transparent}
@@ -338,6 +338,17 @@ body.lx-g59[data-lx-paused] .lx-front-wire,body.lx-g59:not([data-lx-ready]) .lx-
  body.lx-g59 .lx-front-wire {animation:none!important}
  body.lx-g59 .lx-social a {transition:none!important;scale:1!important}
 }
+
+body.lx-g59 .header-mark {font-weight:700}
+body.lx-g59 .lx-showcase {gap:0}
+body.lx-g59 .lx-stage {flex:none}
+body.lx-g59 .lx-strip {flex:none}
+body.lx-g59 .lx-choice {max-width:9rem}
+body.lx-g59 .lx-panel-0 .lx-scene-copy h2 {max-width:9ch}
+body.lx-g59 .lx-panel-1 .lx-scene-copy h2 {font-size:clamp(2rem,4.2vw,5.1rem)}
+body.lx-g59 .lx-front-wire {z-index:2}
+body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
+@media(max-width:42rem) {body.lx-g59 .lx-panel-1 .lx-scene-copy h2 {font-size:clamp(2rem,8vw,3.8rem)}}
 </style>
 <script>
   const stage = document.querySelector<HTMLElement>('[data-lx-stage]');
