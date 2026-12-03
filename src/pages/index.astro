@@ -1,0 +1,237 @@
+---
+import '@fontsource-variable/manrope';
+import cyrillicFont from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
+import latinFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import registry from '../data/projects.json';
+import contact from '../data/contact.json';
+import { products, services } from '../data/editorial';
+import type { Project } from '../types';
+import Arrow from '../components/Arrow.astro';
+
+const projects = registry as Project[];
+const categories = [...new Set(projects.map(project => project.category))];
+const order = ['rovnye-ruki-demo', 'russkie-bani-demo', 'diligent-auto-demo', 'savva-studio-demo', 'chaika-groom-demo'];
+const selected = order.flatMap(slug => projects.filter(project => project.slug === slug));
+const heroProject = projects.find(project => project.slug === 'diligent-auto-demo');
+const paired = new Set(['savva-studio-demo', 'chaika-groom-demo']);
+const indexOf = (project: Project) => String(projects.indexOf(project) + 1).padStart(2, '0');
+const hasContact = Boolean(contact.label && contact.url);
+const typeOf = (project: Project) => {
+  if (project.slug === 'diligent-auto-demo') return 'Сайт и интерактивная схема';
+  if (project.slug === 'russkie-bani-demo') return 'Сайт и подбор бани';
+  if (project.slug === 'chaika-groom-demo') return 'Каталог и сайт школы';
+  if (/расчёт|калькулятор|подбор/i.test(project.description)) return 'Сайт и подбор услуг';
+  if (/каталог/i.test(project.description)) return 'Сайт с каталогом';
+  return 'Многостраничный сайт';
+};
+---
+
+<!doctype html>
+<html lang="ru" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101112" />
+    <meta name="description" content="LXST Dev. Независимая разработка сайтов, веб-сервисов и приложений для бизнеса. Избранные демосайты и собственные продукты." />
+    <link rel="canonical" href="https://dev.lxst.online/" />
+    <link rel="preload" href={cyrillicFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>LXST Dev — сайты, веб-сервисы и приложения</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="site-header frame">
+      <a class="wordmark" href="#top" translate="no" aria-label="LXST Dev, начало страницы">LXST <span>/</span> DEV</a>
+      <nav aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#products">Разработки</a>
+        <a href="#services">Услуги</a>
+        {hasContact && <a href="#contact">Контакты</a>}
+      </nav>
+    </header>
+    <main id="main">
+      <section class="frame hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow">Независимая цифровая разработка.</p>
+          <h1 id="headline"><span><span>От сайта</span></span> <span><span>до цифрового продукта.</span></span></h1>
+          <p class="hero-description">Разрабатываю сайты, приложения и инструменты под задачи вашего бизнеса — от визуальной концепции до работающего продукта.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#featured">Смотреть проекты <Arrow down /></a>
+            <a class="text-link" href="#services">Направления разработки</a>
+          </div>
+        </div>
+        {heroProject && (
+          <figure class="hero-figure">
+            <a class="hero-case" href={'#project-' + heroProject.slug} data-open-gallery={heroProject.slug}>
+              <span class="hero-plate">
+                <img src="/editorial/diligent-detail.webp" width="820" height="470" alt="Выбор зоны повреждения на схеме автомобиля и предварительное описание ремонта" fetchpriority="high" />
+              </span>
+              <span class="hero-caption">
+                <span><b translate="no">Diligent Autogroup</b><small>Интерактивная схема осмотра</small></span><Arrow />
+              </span>
+            </a>
+          </figure>
+        )}
+        <div class="hero-index">
+          <ul aria-label="Направления разработки"><li>Веб-сайты</li><li>Веб-сервисы</li><li>Приложения</li></ul>
+          <a class="text-link" href="#projects">Демосайтов в каталоге <span>{projects.length}</span></a>
+        </div>
+      </section>
+
+      {selected.length > 0 && (
+        <section class="frame section featured" id="featured" aria-labelledby="featured-heading">
+          <div class="section-head" data-reveal><h2 id="featured-heading">Избранные проекты</h2><a class="text-link" href="#projects">Весь каталог <Arrow down /></a></div>
+          <div class="feature-grid">
+            {selected.map((project, index) => (
+              <article class:list={['feature', { 'feature-lead': index === 0, 'feature-pair': paired.has(project.slug) }]} data-reveal>
+                <a class="feature-case" href={'#project-' + project.slug} data-open-gallery={project.slug}>
+                  <span class="feature-media">
+                    <img class="feature-desktop" src={project.images.feature} width="960" height="600" alt="" loading="lazy" decoding="async" />
+                    {paired.has(project.slug) && <img class="feature-phone" src={'/editorial/' + project.slug + '-mobile.webp'} width="260" height="426" alt="" loading="lazy" decoding="async" />}
+                  </span>
+                  <div class="feature-title">
+                    <span class="serial" aria-hidden="true">/{indexOf(project)}</span>
+                    <div class="feature-meta">
+                      <span class="category">{project.category} <span aria-hidden="true">/</span> {typeOf(project)}</span>
+                      <h3>{project.name}</h3>
+                      <span class="feature-summary">{project.description}. {project.features.slice(0, 2).join(' и ').toLocaleLowerCase('ru')}.</span>
+                    </div>
+                    <span class="round-arrow"><Arrow /></span>
+                    <span class="sr-only">Смотреть подробности</span>
+                  </div>
+                </a>
+                <div class="feature-footer">
+                  <span>Демонстрационный проект</span>
+                  <a class="text-link" href={project.portfolioUrl} data-clean-url={project.url} rel="noreferrer">Открыть сайт<span class="sr-only"> {project.name}</span> <Arrow /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="frame section" id="projects" aria-labelledby="projects-heading">
+        <div class="section-head" data-reveal><h2 id="projects-heading">Каталог сайтов</h2><span class="category">Показано <b id="visible-count">{projects.length}</b> из {projects.length}</span></div>
+        {projects.length > 0 ? (
+          <>
+            <div class="catalog-tool" id="filters" hidden>
+              <div class="filters" role="group" aria-label="Категории проектов">
+                <button type="button" class="filter" data-filter="" aria-pressed="true">Все направления</button>
+                {categories.map(category => <button type="button" class="filter" data-filter={category} aria-pressed="false">{category}</button>)}
+              </div>
+              <div class="view-switch" role="group" aria-label="Вид каталога">
+                <button type="button" data-view="list" aria-pressed="true">Список</button>
+                <button type="button" data-view="grid" aria-pressed="false">Галерея</button>
+              </div>
+            </div>
+            <p class="sr-only" id="filter-status" aria-live="polite"></p>
+            <div class="project-grid" data-layout="list">
+              {projects.map(project => (
+                <article class="project" id={'project-' + project.slug} data-category={project.category}>
+                  <img class="card-image" src={project.images.preview} width="640" height="400" alt="" loading="lazy" decoding="async" />
+                  <div class="project-copy">
+                    <span class="serial" aria-hidden="true">/{indexOf(project)}</span>
+                    <div class="project-label">
+                      <p class="category">{project.category}</p>
+                      <h3><span data-project-title>{project.name}</span><button type="button" class="project-trigger" data-open-gallery={project.slug} data-gallery-button hidden><span class="sr-only">Подробнее о проекте </span>{project.name}</button></h3>
+                    </div>
+                    <div class="project-description"><p>{project.description}</p><small>Демонстрационный проект</small></div>
+                    <a class="text-link project-link" href={project.portfolioUrl} data-clean-url={project.url} rel="noreferrer">Открыть сайт<span class="sr-only"> {project.name}</span> <Arrow /></a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        ) : <p class="category">Каталог пополняется после проверки публичных демо.</p>}
+      </section>
+
+      <section class="frame section products" id="products" aria-labelledby="products-heading">
+        <div class="section-head" data-reveal><h2 id="products-heading">Собственные разработки</h2></div>
+        {products.map(product => (
+          <article class:list={['product', product.id]} id={product.id} aria-labelledby={product.id + '-title'}>
+            <div class="product-intro" data-reveal>
+              <p class="product-status">{product.status}</p>
+              <h3 id={product.id + '-title'} translate="no">{product.name}</h3>
+              <p class="product-description">{product.description}</p>
+              <ul class="product-features">{product.features.map(feature => <li>{feature}</li>)}</ul>
+              {product.link && <a class="text-link" href={product.link.url} rel="noreferrer">{product.link.label} <Arrow /></a>}
+            </div>
+            {product.main && (
+              <div class="product-media">
+                <figure class="product-main" data-reveal="media">
+                  <a class="product-image" href={product.main.src} aria-label={"Открыть снимок: " + product.main.alt}><img src={product.main.src} width={product.main.width} height={product.main.height} alt={product.main.alt} loading="lazy" decoding="async" /></a>
+                  <figcaption>{product.main.caption}</figcaption>
+                </figure>
+                {product.details.length > 0 && <div class="product-details">
+                  {product.details.map((detail, index) => (
+                    <figure data-reveal={index === 0 ? 'media' : 'late'}>
+                      <a class="product-image" href={detail.src} aria-label={"Открыть снимок: " + detail.alt}><img src={detail.src} width={detail.width} height={detail.height} alt={detail.alt} loading="lazy" decoding="async" /></a>
+                      <figcaption>{detail.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>}
+              </div>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section class="frame section services" id="services" aria-labelledby="services-heading">
+        <div class="service-lead" data-reveal><h2 id="services-heading">Направления разработки</h2><p>От сайта с каталогом до приложения для ежедневной работы.</p></div>
+        <div class="service-list" data-reveal>
+          {services.map(service => (
+            <details>
+              <summary>{service.title}<span aria-hidden="true"></span></summary>
+              <div class="service-copy">
+                <p>{service.description}</p>
+                {service.examples.length > 0 && <ul>
+                  {service.examples.map(example => <li><a class="text-link" href={example.href}>{example.label}</a></li>)}
+                </ul>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {hasContact && <section class="frame section" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Контакты</h2>
+        <a class="text-link" href={contact.url!}>{contact.label} <Arrow /></a>
+      </section>}
+    </main>
+    <footer class="frame footer">
+      <a class="wordmark" href="#top" translate="no" aria-label="LXST Dev, к началу страницы">LXST <span>/</span> DEV</a>
+      <a class="text-link" href="#top">К началу страницы <Arrow up /></a>
+    </footer>
+
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-head">
+        <h2 id="gallery-title"></h2>
+        <form method="dialog"><button class="button" autofocus>Закрыть</button></form>
+      </div>
+      <div class="gallery-body"></div>
+    </dialog>
+    {projects.map(project => (
+      <template data-project-gallery={project.slug}>
+        <div class="gallery-intro">
+          <div>
+            <p class="category">{project.category} / Демонстрационный проект</p>
+            <p>{project.description}.</p>
+            <ul>{project.features.map(feature => <li>{feature}</li>)}</ul>
+          </div>
+          <a class="button primary" href={project.portfolioUrl} data-clean-url={project.url} rel="noreferrer">Открыть сайт <Arrow /></a>
+        </div>
+        <div class="gallery-controls" role="group" aria-label="Снимки проекта">
+          {project.images.gallery.map((image, index) => (
+            <button type="button" class="filter" data-gallery-image={image.src} data-image-label={image.label} aria-pressed={index === 0 ? 'true' : 'false'}>{image.label}</button>
+          ))}
+        </div>
+        <figure class="gallery-figure"><figcaption class="sr-only" aria-live="polite"></figcaption><div class="gallery-stage"></div></figure>
+      </template>
+    ))}
+    <script>
+      import '../scripts/portfolio';
+    </script>
+  </body>
+</html>

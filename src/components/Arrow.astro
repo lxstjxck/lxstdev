@@ -1,0 +1,6 @@
+---
+const { down = false, up = false } = Astro.props;
+---
+<svg aria-hidden="true" focusable="false" class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  {down ? <path d="M8 3v10m-4-4 4 4 4-4" /> : up ? <path d="M8 13V3m-4 4 4-4 4 4" /> : <path d="M4 12 12 4m-7 0h7v7" />}
+</svg>

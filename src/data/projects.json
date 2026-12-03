@@ -1,0 +1,760 @@
+[
+  {
+    "slug": "rovnye-ruki-demo",
+    "name": "Ровные руки",
+    "category": "Автомобильный бизнес",
+    "description": "Сайт мастерской кузовного ремонта",
+    "features": [
+      "Страницы услуг",
+      "Прайс",
+      "Копирование справочных контактов"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": true,
+    "url": "https://rovnye-ruki-demo.pagey.site/",
+    "portfolioUrl": "https://rovnye-ruki-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=rovnye-ruki-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/rovnye-ruki-demo/preview.webp",
+      "feature": "/work/rovnye-ruki-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/rovnye-ruki-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/rovnye-ruki-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/rovnye-ruki-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/rovnye-ruki-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/rovnye-ruki-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "russkie-bani-demo",
+    "name": "Русские бани",
+    "category": "Банные комплексы",
+    "description": "Сайт банного комплекса",
+    "features": [
+      "Общее отделение",
+      "Отдельные бани",
+      "Подбор по параметрам"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": true,
+    "url": "https://russkie-bani-demo.pagey.site/",
+    "portfolioUrl": "https://russkie-bani-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=russkie-bani-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/russkie-bani-demo/preview.webp",
+      "feature": "/work/russkie-bani-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/russkie-bani-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/russkie-bani-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/russkie-bani-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/russkie-bani-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/russkie-bani-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "diligent-auto-demo",
+    "name": "Diligent Autogroup",
+    "category": "Автомобильный бизнес",
+    "description": "Интерактивная схема осмотра автомобиля",
+    "features": [
+      "Выбор зон и повреждений",
+      "Каталог работ",
+      "Копирование описания"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": true,
+    "url": "https://diligent-auto-demo.pagey.site/",
+    "portfolioUrl": "https://diligent-auto-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=diligent-auto-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/diligent-auto-demo/preview.webp",
+      "feature": "/work/diligent-auto-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/diligent-auto-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/diligent-auto-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/diligent-auto-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/diligent-auto-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/diligent-auto-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "savva-studio-demo",
+    "name": "Savva Studio",
+    "category": "Красота и уход",
+    "description": "Сайт салона с каталогом и расчётом",
+    "features": [
+      "Каталог направлений",
+      "Фильтр цен",
+      "Подбор услуг"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": true,
+    "url": "https://savva-studio-demo.pagey.site/",
+    "portfolioUrl": "https://savva-studio-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=savva-studio-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/savva-studio-demo/preview.webp",
+      "feature": "/work/savva-studio-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/savva-studio-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/savva-studio-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/savva-studio-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/savva-studio-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/savva-studio-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fly-nails-demo",
+    "name": "FLY NAILS STUDIO",
+    "category": "Красота и уход",
+    "description": "Сайт ногтевой студии",
+    "features": [
+      "Каталог процедур",
+      "Раздел нейл-арта",
+      "Страница цен"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": true,
+    "url": "https://fly-nails-demo.pagey.site/",
+    "portfolioUrl": "https://fly-nails-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=fly-nails-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/fly-nails-demo/preview.webp",
+      "feature": "/work/fly-nails-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/fly-nails-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/fly-nails-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/fly-nails-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/fly-nails-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/fly-nails-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "devchata-petrenko-demo",
+    "name": "девчата & ребята",
+    "category": "Красота и уход",
+    "description": "Каталог услуг и предварительный расчёт",
+    "features": [
+      "Разделы по направлениям",
+      "Каталог цен",
+      "Локальный расчёт"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://devchata-demo.pagey.site/",
+    "portfolioUrl": "https://devchata-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=devchata-petrenko-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/devchata-petrenko-demo/preview.webp",
+      "feature": "/work/devchata-petrenko-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/devchata-petrenko-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/devchata-petrenko-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/devchata-petrenko-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/devchata-petrenko-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/devchata-petrenko-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "brow-bar-demo",
+    "name": "Brow Bar",
+    "category": "Красота и уход",
+    "description": "Сайт студии бровей и ресниц",
+    "features": [
+      "Каталог услуг",
+      "Страницы направлений",
+      "Демонстрационный сценарий записи"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://brow-bar-demo.pagey.site/",
+    "portfolioUrl": "https://brow-bar-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=brow-bar-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/brow-bar-demo/preview.webp",
+      "feature": "/work/brow-bar-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/brow-bar-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/brow-bar-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/brow-bar-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/brow-bar-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/brow-bar-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "siti-salon-demo",
+    "name": "SiTi",
+    "category": "Красота и уход",
+    "description": "Сайт салона красоты",
+    "features": [
+      "Страницы направлений",
+      "Каталог цен",
+      "Демонстрационный подбор"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://siti-salon-demo.pagey.site/",
+    "portfolioUrl": "https://siti-salon-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=siti-salon-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/siti-salon-demo/preview.webp",
+      "feature": "/work/siti-salon-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/siti-salon-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/siti-salon-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/siti-salon-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/siti-salon-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/siti-salon-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "weekend-estetic-demo",
+    "name": "Weekend Estetic",
+    "category": "Красота и уход",
+    "description": "Сайт клиники эстетической медицины",
+    "features": [
+      "Страницы направлений",
+      "Прайс",
+      "Демонстрационный сценарий записи"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://weekend-estetic-demo.pagey.site/",
+    "portfolioUrl": "https://weekend-estetic-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=weekend-estetic-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/weekend-estetic-demo/preview.webp",
+      "feature": "/work/weekend-estetic-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/weekend-estetic-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/weekend-estetic-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/weekend-estetic-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/weekend-estetic-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/weekend-estetic-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "chaika-groom-demo",
+    "name": "Chaika Groom",
+    "category": "Другие направления",
+    "description": "Каталог груминга и школа",
+    "features": [
+      "Фильтр услуг",
+      "Подбор по параметрам",
+      "Страница школы"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://chaika-groom-demo.pagey.site/",
+    "portfolioUrl": "https://chaika-groom-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=chaika-groom-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/chaika-groom-demo/preview.webp",
+      "feature": "/work/chaika-groom-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/chaika-groom-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/chaika-groom-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/chaika-groom-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/chaika-groom-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/chaika-groom-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "banya-hub-demo",
+    "name": "Баня Hub",
+    "category": "Банные комплексы",
+    "description": "Подбор бани для компании",
+    "features": [
+      "Каталог бань",
+      "Подбор по параметрам",
+      "Копирование демо-запроса"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://banya-hub-demo.pagey.site/",
+    "portfolioUrl": "https://banya-hub-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=banya-hub-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/banya-hub-demo/preview.webp",
+      "feature": "/work/banya-hub-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/banya-hub-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/banya-hub-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/banya-hub-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/banya-hub-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "barber-time-demo",
+    "name": "Barber Time",
+    "category": "Красота и уход",
+    "description": "Каталог услуг барбершопа",
+    "features": [
+      "Категории услуг",
+      "Карточки мастеров",
+      "Пример записи"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://barber-time-demo.pagey.site/",
+    "portfolioUrl": "https://barber-time-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=barber-time-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/barber-time-demo/preview.webp",
+      "feature": "/work/barber-time-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/barber-time-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/barber-time-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/barber-time-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/barber-time-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "marusya-beauty-demo",
+    "name": "Marusya",
+    "category": "Красота и уход",
+    "description": "Сайт салона с каталогом услуг",
+    "features": [
+      "Страницы направлений",
+      "Прайс",
+      "Демонстрационный сценарий записи"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://marusya-beauty-demo.pagey.site/",
+    "portfolioUrl": "https://marusya-beauty-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=marusya-beauty-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/marusya-beauty-demo/preview.webp",
+      "feature": "/work/marusya-beauty-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/marusya-beauty-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/marusya-beauty-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/marusya-beauty-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/marusya-beauty-demo/internal.webp",
+          "label": "Внутренняя страница"
+        },
+        {
+          "src": "/work/marusya-beauty-demo/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fetish-nail-demo",
+    "name": "FETISH Nail Studio & School",
+    "category": "Красота и уход",
+    "description": "Сайт ногтевой студии и школы",
+    "features": [
+      "Каталог студии",
+      "Программа школы",
+      "Страница цен"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://nail-studio-school-demo.pagey.site/",
+    "portfolioUrl": "https://nail-studio-school-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=fetish-nail-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/fetish-nail-demo/preview.webp",
+      "feature": "/work/fetish-nail-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/fetish-nail-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/fetish-nail-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/fetish-nail-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/fetish-nail-demo/internal.webp",
+          "label": "Внутренняя страница"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "home-art-beauty-demo",
+    "name": "Home Art Beauty",
+    "category": "Красота и уход",
+    "description": "Каталог услуг салона и подарочных карт",
+    "features": [
+      "Страницы направлений",
+      "Прайс",
+      "Подарочные сертификаты"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://home-art-beauty-demo.pagey.site/",
+    "portfolioUrl": "https://home-art-beauty-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=home-art-beauty-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/home-art-beauty-demo/preview.webp",
+      "feature": "/work/home-art-beauty-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/home-art-beauty-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/home-art-beauty-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/home-art-beauty-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/home-art-beauty-demo/internal.webp",
+          "label": "Внутренняя страница"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "shic-nails-demo",
+    "name": "ШИК & ЛОСК",
+    "category": "Красота и уход",
+    "description": "Сайт ногтевой студии",
+    "features": [
+      "Каталог услуг",
+      "Страница цен",
+      "Раздел о студии"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://shic-nails-demo.pagey.site/",
+    "portfolioUrl": "https://shic-nails-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=shic-nails-demo&utm_content=project_card",
+    "images": {
+      "preview": "/work/shic-nails-demo/preview.webp",
+      "feature": "/work/shic-nails-demo/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/shic-nails-demo/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/shic-nails-demo/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/shic-nails-demo/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/shic-nails-demo/internal.webp",
+          "label": "Внутренняя страница"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "samshitovye-bani-audit-20261119",
+    "name": "Самшитовые бани",
+    "category": "Банные комплексы",
+    "description": "Концепция сайта банного комплекса",
+    "features": [
+      "Карточки бань",
+      "Выбор даты и времени",
+      "Демо-диалог бронирования"
+    ],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "status": "demo",
+    "featured": false,
+    "url": "https://samshitovye-bani-demo.pagey.site/",
+    "portfolioUrl": "https://samshitovye-bani-demo.pagey.site/?utm_source=lxst_dev&utm_medium=portfolio&utm_campaign=samshitovye-bani-audit-20261119&utm_content=project_card",
+    "images": {
+      "preview": "/work/samshitovye-bani-audit-20261119/preview.webp",
+      "feature": "/work/samshitovye-bani-audit-20261119/feature.webp",
+      "gallery": [
+        {
+          "src": "/work/samshitovye-bani-audit-20261119/desktop.webp",
+          "label": "Первый экран"
+        },
+        {
+          "src": "/work/samshitovye-bani-audit-20261119/desktop-full.webp",
+          "label": "Главная целиком"
+        },
+        {
+          "src": "/work/samshitovye-bani-audit-20261119/mobile-full.webp",
+          "label": "Мобильная версия"
+        },
+        {
+          "src": "/work/samshitovye-bani-audit-20261119/function.webp",
+          "label": "Функциональность"
+        }
+      ]
+    }
+  }
+]

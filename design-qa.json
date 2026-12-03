@@ -1,0 +1,28 @@
+{
+  "route": "/",
+  "viewports": [
+    1920,
+    1440,
+    1280,
+    1024,
+    768,
+    390,
+    360,
+    320
+  ],
+  "textScaleCheck": 200,
+  "reducedMotion": true,
+  "states": [
+    "home",
+    "category filter",
+    "catalog list",
+    "catalog gallery",
+    "gallery desktop",
+    "gallery mobile",
+    "gallery keyboard",
+    "product presentations",
+    "services disclosure",
+    "no JavaScript"
+  ],
+  "command": "npm run qa"
+}

@@ -1,0 +1,1026 @@
+{
+  "font": {
+    "name": "Manrope Variable",
+    "package": "@fontsource-variable/manrope",
+    "license": "SIL OFL 1.1"
+  },
+  "assets": [
+    {
+      "file": "/work/rovnye-ruki-demo/preview.webp",
+      "project": "Ровные руки",
+      "source": "https://rovnye-ruki-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "a824b5ffb6a5ac581be3e8248745861b1adc00dfe5bb52e737b99c0f8cfee827",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/rovnye-ruki-demo/feature.webp",
+      "project": "Ровные руки",
+      "source": "https://rovnye-ruki-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "f7401918003c3d062f58486dfa1be1066d675d16b235563316e315a592aa038e",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/rovnye-ruki-demo/desktop.webp",
+      "project": "Ровные руки",
+      "source": "https://rovnye-ruki-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "0d43979a8918de0783b19f18a09ec7c5d88af0da930c0290c75be36c0d36cb69",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/rovnye-ruki-demo/desktop-full.webp",
+      "project": "Ровные руки",
+      "source": "https://rovnye-ruki-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "a5b47efecc863eb0b8cf450f43e4113c2bb739507bafd06368d748cf72539fdc",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/rovnye-ruki-demo/mobile-full.webp",
+      "project": "Ровные руки",
+      "source": "https://rovnye-ruki-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "4556e0f87dc760d547807906db3ff9d42516f50226ee58b1b5e9a6bbad921c30",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/rovnye-ruki-demo/internal.webp",
+      "project": "Ровные руки",
+      "source": "https://rovnye-ruki-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "eb8ed7aa04feaf89e95debb563102d23a4c0ab54e0ac9ba66877b4f5c5cbec61",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/rovnye-ruki-demo/function.webp",
+      "project": "Ровные руки",
+      "source": "https://rovnye-ruki-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "9e7aeabd104850ab043f48f117d2ac26f2ee9765c03fa9a4ca5756174be40bb8",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/russkie-bani-demo/preview.webp",
+      "project": "Русские бани",
+      "source": "https://russkie-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "f83d3b337d258061a4dc175a60a506f2fb5110781b0f28438e3eb034bdc4a025",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/russkie-bani-demo/feature.webp",
+      "project": "Русские бани",
+      "source": "https://russkie-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "9529a266338de59794d17e32cc87c4d65212cd622af0afa3fb8495a2fd42ad31",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/russkie-bani-demo/desktop.webp",
+      "project": "Русские бани",
+      "source": "https://russkie-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "7dc64eb9f2dbbc4720667be31ad81ca498641118c2c6a8334f0d70575e3c3ce7",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/russkie-bani-demo/desktop-full.webp",
+      "project": "Русские бани",
+      "source": "https://russkie-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "79672a1c509b7c635f77100b6e08adc41bdab61475b32b8198371f3a513d0a69",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/russkie-bani-demo/mobile-full.webp",
+      "project": "Русские бани",
+      "source": "https://russkie-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "637b349a2d0feae74b0d9871675df750834aa2b1de26df87a56061cd7e2e0cb3",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/russkie-bani-demo/internal.webp",
+      "project": "Русские бани",
+      "source": "https://russkie-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "901abc3c5e3a01ee15c313d816b6f4ea0c1e4321a08c551fc4a3312d57ae1cb9",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/russkie-bani-demo/function.webp",
+      "project": "Русские бани",
+      "source": "https://russkie-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "79dbcb5c5bedb096d4a8a22e2f34baf15c7786a06a4f689f0e7d027119e6db6b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/diligent-auto-demo/preview.webp",
+      "project": "Diligent Autogroup",
+      "source": "https://diligent-auto-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "2d7516447fd50b021bb02042203d34ce5b093c271963a734ce31895bbb1bdcd5",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/diligent-auto-demo/feature.webp",
+      "project": "Diligent Autogroup",
+      "source": "https://diligent-auto-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "b9b9580996ab85d9841b33739accfe9ef2c9fc46ae05d2af09a73520622ada6b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/diligent-auto-demo/desktop.webp",
+      "project": "Diligent Autogroup",
+      "source": "https://diligent-auto-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "c617d8e6309e4eedb37f70edbe5199615dfb325e664e1ad74270d53b9217eec5",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/diligent-auto-demo/desktop-full.webp",
+      "project": "Diligent Autogroup",
+      "source": "https://diligent-auto-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "c6df8038deb7542e70a4f85b0ae97fb35407cd4dfe1a580c7466f91ab6b440fd",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/diligent-auto-demo/mobile-full.webp",
+      "project": "Diligent Autogroup",
+      "source": "https://diligent-auto-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "3b3b9bb0a069e7eba73686eced3d1c32a2210516b1d478893cd4eec43674492a",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/diligent-auto-demo/internal.webp",
+      "project": "Diligent Autogroup",
+      "source": "https://diligent-auto-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "18628eb8b11752540081bd89b555b7a947b3f2acca2d069f2dcac9df2ea2f803",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/diligent-auto-demo/function.webp",
+      "project": "Diligent Autogroup",
+      "source": "https://diligent-auto-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "897d48f9e00c04cf814eb494de5f2ab7a2092198eef51dd63d812c53f5dfb5af",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/savva-studio-demo/preview.webp",
+      "project": "Savva Studio",
+      "source": "https://savva-studio-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "3757ee148ed8f5c591d100fe05a306035af2432064c98c86b11dbecfc1d991d9",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/savva-studio-demo/feature.webp",
+      "project": "Savva Studio",
+      "source": "https://savva-studio-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "119b181352a1665412931cc11bf879bf8ce7756e5ee39938ef8ed2e46b09480b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/savva-studio-demo/desktop.webp",
+      "project": "Savva Studio",
+      "source": "https://savva-studio-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "5feaf3f8043c0978b66ee8572fdef34dc9b6a097877747a59a3dd45da78ff681",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/savva-studio-demo/desktop-full.webp",
+      "project": "Savva Studio",
+      "source": "https://savva-studio-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "c597bcbdc7e4408047bd405110eac046bafc88038a8113768c5c985db5381a4f",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/savva-studio-demo/mobile-full.webp",
+      "project": "Savva Studio",
+      "source": "https://savva-studio-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "180d940f1ab984a51d43fea6d7a5ebadb9334ba6cffd27286df3dce587b28e32",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/savva-studio-demo/internal.webp",
+      "project": "Savva Studio",
+      "source": "https://savva-studio-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "a9b9f5bfba2748ce663a067bad8c7384042cae799e946ceb57b5f583fe62d738",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/savva-studio-demo/function.webp",
+      "project": "Savva Studio",
+      "source": "https://savva-studio-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "cca2f6859b676ad5a286c38be0272c0a0bf006b8d04a6fe65ea1e813b52ad4c5",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fly-nails-demo/preview.webp",
+      "project": "FLY NAILS STUDIO",
+      "source": "https://fly-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "f309d1b38ba46c83a14c9daa010355108a847806e56e865364e3d40d9f4b5d65",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fly-nails-demo/feature.webp",
+      "project": "FLY NAILS STUDIO",
+      "source": "https://fly-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "d6e9018c3947a5dcf0ced78909bfd6d5c32dffbb8699e7c93ea33e4cb2d4cca5",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fly-nails-demo/desktop.webp",
+      "project": "FLY NAILS STUDIO",
+      "source": "https://fly-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "f55a21e1ffd0498b3f85572058905a78632698b21c594d041a7f825c8b9d141a",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fly-nails-demo/desktop-full.webp",
+      "project": "FLY NAILS STUDIO",
+      "source": "https://fly-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "dec78a17f877341fc1f24bdb50125cd7c0ba130014889d052f316b4c3311fa5b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fly-nails-demo/mobile-full.webp",
+      "project": "FLY NAILS STUDIO",
+      "source": "https://fly-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "41e886829721a475303142c92adf18f9ed5b05559daa8227c09fa9c0647fecb4",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fly-nails-demo/internal.webp",
+      "project": "FLY NAILS STUDIO",
+      "source": "https://fly-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "8260b06f6585f79639ee44a716ea950480868f1a5308f32501728d4399b40d7c",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fly-nails-demo/function.webp",
+      "project": "FLY NAILS STUDIO",
+      "source": "https://fly-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "16a26598330c7847c01ea878187bb9ef9562f78e9b8a27c3086512986e988b29",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/devchata-petrenko-demo/preview.webp",
+      "project": "девчата & ребята",
+      "source": "https://devchata-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "814408144cfa63129a204c1ab5b18982ff32973726adb93ffbb057ef233fc3af",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/devchata-petrenko-demo/feature.webp",
+      "project": "девчата & ребята",
+      "source": "https://devchata-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "21138f0a77143e8ddc77961d9f6024c95c93d877693236c03ef0da005d7c2849",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/devchata-petrenko-demo/desktop.webp",
+      "project": "девчата & ребята",
+      "source": "https://devchata-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "4e63aca1df57dff9ebc38dca528d429d3c4f55e154398557fe1903a18b1570b2",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/devchata-petrenko-demo/desktop-full.webp",
+      "project": "девчата & ребята",
+      "source": "https://devchata-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "293da5aba58c8e8fc139e70163e5cd7d921bef3a768aea0ef83aaa3349c9b407",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/devchata-petrenko-demo/mobile-full.webp",
+      "project": "девчата & ребята",
+      "source": "https://devchata-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "530536bbc7c7cf03d2bc8fb2e8545c8079120d2598d1a64c428c29fcf4c4a8aa",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/devchata-petrenko-demo/internal.webp",
+      "project": "девчата & ребята",
+      "source": "https://devchata-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "5eddc122fa430e511bc10356e3b9443615e5aa63935cdc2d4c919830c4fe92bf",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/devchata-petrenko-demo/function.webp",
+      "project": "девчата & ребята",
+      "source": "https://devchata-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "8cc9d1a03280b69ec8eb7d772dfa0131ea92a437ad53824706be2a423e53dcc8",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/brow-bar-demo/preview.webp",
+      "project": "Brow Bar",
+      "source": "https://brow-bar-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "581c493e6084ce9c43c7627bdba51c84db981defbd0584e9dd8494464374788a",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/brow-bar-demo/feature.webp",
+      "project": "Brow Bar",
+      "source": "https://brow-bar-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "4b57ba1546f77619ac6ccddc5ba2d2d06c1a0dc63c21b08640edc6a7360c1cdb",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/brow-bar-demo/desktop.webp",
+      "project": "Brow Bar",
+      "source": "https://brow-bar-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "602b6c145635eb30bc40493f5cbd18589249acdeb7852d7dbf410990690ace8b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/brow-bar-demo/desktop-full.webp",
+      "project": "Brow Bar",
+      "source": "https://brow-bar-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "8f670e5ccab436eb63b0e852271a9b8b9b52fcba0912c4de8d415bffb8c0a5be",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/brow-bar-demo/mobile-full.webp",
+      "project": "Brow Bar",
+      "source": "https://brow-bar-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "19b7bf889e192754674c7a319505be1f68ea1b91d02629162c41465c93027b30",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/brow-bar-demo/internal.webp",
+      "project": "Brow Bar",
+      "source": "https://brow-bar-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "7949e39a30096b33fa71a2d1a280f4188abbc967bdc6d1cba761a5c7764ba3bf",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/brow-bar-demo/function.webp",
+      "project": "Brow Bar",
+      "source": "https://brow-bar-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "436b32b8d17fec6adb7bd9ab63ea7684fdae7954b741f56ed5ca2a96556c95b5",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/siti-salon-demo/preview.webp",
+      "project": "SiTi",
+      "source": "https://siti-salon-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "34b37044ea7fb9bbd9eadc51051b7190d94de64ff5288e2982d46032b7eae746",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/siti-salon-demo/feature.webp",
+      "project": "SiTi",
+      "source": "https://siti-salon-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "999c799e2ac60f7f05db9b5b9449329b9a11694fcf970322117c6647d7b79820",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/siti-salon-demo/desktop.webp",
+      "project": "SiTi",
+      "source": "https://siti-salon-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "04b4c0c2b8907f68901ef2b097869d86fb416934334d7c3de213bfc5c62b1358",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/siti-salon-demo/desktop-full.webp",
+      "project": "SiTi",
+      "source": "https://siti-salon-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "b1bac2d238ed3d815bcbbb669ed0b9f8a125aaf9ad1e1a03af77c2e7222cbf50",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/siti-salon-demo/mobile-full.webp",
+      "project": "SiTi",
+      "source": "https://siti-salon-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "217cd2765c33b7f790c36977e839456d114b1528544176cc67c16f01eb1f78c4",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/siti-salon-demo/internal.webp",
+      "project": "SiTi",
+      "source": "https://siti-salon-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "d792a7d21a63fa71ac63755795d9910387ada818c60e524ab0d33d5ad76316f9",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/siti-salon-demo/function.webp",
+      "project": "SiTi",
+      "source": "https://siti-salon-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "36b1035aab4e6d3148b48c733d3cf887faf3978397c6fd9d59a715e5a3ee3e6e",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/weekend-estetic-demo/preview.webp",
+      "project": "Weekend Estetic",
+      "source": "https://weekend-estetic-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "ddd8fa041bb20309a6d1f9aeec25a0e181d421e252a09f8a291d74d01af2aabe",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/weekend-estetic-demo/feature.webp",
+      "project": "Weekend Estetic",
+      "source": "https://weekend-estetic-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "00d9fcb8efdb83a7c874ead35c73e48078cc464c012c3262f551a79d72507a72",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/weekend-estetic-demo/desktop.webp",
+      "project": "Weekend Estetic",
+      "source": "https://weekend-estetic-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "a414505799174151cc423f1ee7c49cdd7215cee7cf9e819956055e8327d7bc39",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/weekend-estetic-demo/desktop-full.webp",
+      "project": "Weekend Estetic",
+      "source": "https://weekend-estetic-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "df903c0670794ce563b77fd4824b16f0dd02477ef036f36ca9a4231221149011",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/weekend-estetic-demo/mobile-full.webp",
+      "project": "Weekend Estetic",
+      "source": "https://weekend-estetic-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "b7f0d4271a7173e7cd1213e9479131546fd966be20df054b99039320d30713b7",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/weekend-estetic-demo/internal.webp",
+      "project": "Weekend Estetic",
+      "source": "https://weekend-estetic-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "587e74f2b039c1914afb59c4d1a45cdb3d87d6715083606eb529a0ea444d4111",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/weekend-estetic-demo/function.webp",
+      "project": "Weekend Estetic",
+      "source": "https://weekend-estetic-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "b2d9329010de10b35dcb8902a17c8387723db4ace65e36bc487660c538b27831",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/chaika-groom-demo/preview.webp",
+      "project": "Chaika Groom",
+      "source": "https://chaika-groom-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "355b4d25ba7e68484ed1e15b4e132eecc2155e138733996db98eee377b0d6da1",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/chaika-groom-demo/feature.webp",
+      "project": "Chaika Groom",
+      "source": "https://chaika-groom-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "81660e3bd481d33b69375501914f4a069494211025bd827de42e07ad528512c2",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/chaika-groom-demo/desktop.webp",
+      "project": "Chaika Groom",
+      "source": "https://chaika-groom-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "4d5a7a654cfea20f3be8c3bcab0b5485ecc2cbf81e59bcce4b8f97d9284794f5",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/chaika-groom-demo/desktop-full.webp",
+      "project": "Chaika Groom",
+      "source": "https://chaika-groom-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "79e61c55b6b2e519af47f277582fd90a13fd8880d4356aca2dad65069eadf5c8",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/chaika-groom-demo/mobile-full.webp",
+      "project": "Chaika Groom",
+      "source": "https://chaika-groom-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "afbd798213f33b9ed833da2ff55925db342ac34eae1f0c8b82e8c8cb65b70ff6",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/chaika-groom-demo/internal.webp",
+      "project": "Chaika Groom",
+      "source": "https://chaika-groom-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "abc1375bea53305518ca5c2b552ce4795018e0de1f5c8c5f064bbce78968314d",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/chaika-groom-demo/function.webp",
+      "project": "Chaika Groom",
+      "source": "https://chaika-groom-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Идентичная проверенная локальная сборка (по архиву Pagey)",
+      "sha256": "b3590398f30c38c57359020e160f7fb3699f314f13eb57c7e2209ed9ad54dbcc",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/banya-hub-demo/preview.webp",
+      "project": "Баня Hub",
+      "source": "https://banya-hub-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "48ae316abcb5beeee5d9d9fae5a4e5b41a68ad66a398f52890db668fba017cc1",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/banya-hub-demo/feature.webp",
+      "project": "Баня Hub",
+      "source": "https://banya-hub-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "4175799981e9187adfb7f6df268d75ca3824c4865b26d9b33fb65c0f32577fd2",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/banya-hub-demo/desktop.webp",
+      "project": "Баня Hub",
+      "source": "https://banya-hub-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "d7329546315c3d4cecc0a1cf650827ae312cba2437cc27c4b6114f1f719c7d57",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/banya-hub-demo/desktop-full.webp",
+      "project": "Баня Hub",
+      "source": "https://banya-hub-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "6f24bfb4fb4a4483ae24cf788d4bda4017dad133d2c73b3cba9ddaeb603d405a",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/banya-hub-demo/mobile-full.webp",
+      "project": "Баня Hub",
+      "source": "https://banya-hub-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "00827106c7eb689a0c00fb01a6f94c1729b6c43da9895596c1e489dafb4f85ac",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/banya-hub-demo/function.webp",
+      "project": "Баня Hub",
+      "source": "https://banya-hub-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "926e1f9091f58727e53a50b682803929f2de9087c9ff4b33950f289e3eddbd20",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/barber-time-demo/preview.webp",
+      "project": "Barber Time",
+      "source": "https://barber-time-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "0204b145511188656c630188306b20b37b7fecff1aba617210a2acff1ef11381",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/barber-time-demo/feature.webp",
+      "project": "Barber Time",
+      "source": "https://barber-time-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "5178f4d2367ab41f5f61e4f3529ebe8cb0d5f8fd17d9bb70e4fc4f75ef146c91",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/barber-time-demo/desktop.webp",
+      "project": "Barber Time",
+      "source": "https://barber-time-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "2b782476654db32f5eca382d75341970d34f7be8254015005c33f2e83c239f76",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/barber-time-demo/desktop-full.webp",
+      "project": "Barber Time",
+      "source": "https://barber-time-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "64c0220c0e6504daea3626f6a97723de0761b9631d152121815105dac1589e63",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/barber-time-demo/mobile-full.webp",
+      "project": "Barber Time",
+      "source": "https://barber-time-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "db9a8a14f1170ac1934d29cb83b0238ef11434d1e4b83e165b89794516c9403a",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/barber-time-demo/function.webp",
+      "project": "Barber Time",
+      "source": "https://barber-time-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "e5b0a108aeb0df8b8f83d8f0a098e8379788762db06674a7e68da6abaf95ae9f",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/marusya-beauty-demo/preview.webp",
+      "project": "Marusya",
+      "source": "https://marusya-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "3de2af0449e34e69b0cc72a33d6d90f66d8ec6a0d32fbca612f8d90169a27d2e",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/marusya-beauty-demo/feature.webp",
+      "project": "Marusya",
+      "source": "https://marusya-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "b98caa4330f873621649a66ecf8ad9baef117e66188c17ddd0d3e3e14b122d79",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/marusya-beauty-demo/desktop.webp",
+      "project": "Marusya",
+      "source": "https://marusya-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "b566f9f1309eda170abd203de6efbbf17fdf6f3f3ebd0b3d7fb727c257f18c40",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/marusya-beauty-demo/desktop-full.webp",
+      "project": "Marusya",
+      "source": "https://marusya-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "edfc1b80b667c3fb488bb6a2d396ef1e823eedefb4fac347917b4213f21f2a7f",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/marusya-beauty-demo/mobile-full.webp",
+      "project": "Marusya",
+      "source": "https://marusya-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "396dd84253def787a7b37f3f576b9739d24ac0c7fc581a18a3e93cb52b4c3a8a",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/marusya-beauty-demo/internal.webp",
+      "project": "Marusya",
+      "source": "https://marusya-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "6e4a7f879725e8937a9fb11fe82adcf82deff82bd9ffa2223cd67cf324ca54cc",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/marusya-beauty-demo/function.webp",
+      "project": "Marusya",
+      "source": "https://marusya-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "005be20b7173487d2bf6915a3d7d3b4387e793b8525d52b011e3d2efbf5d4a55",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fetish-nail-demo/preview.webp",
+      "project": "FETISH Nail Studio & School",
+      "source": "https://nail-studio-school-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "732941627e4f2d5d556ea076dfbc195c747af02b78f317a8271bbd4b91a406cd",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fetish-nail-demo/feature.webp",
+      "project": "FETISH Nail Studio & School",
+      "source": "https://nail-studio-school-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "ee7714ef004a1f9ddf1333af5900ba8bc66afaa979a8cb4cd404cb18675f752b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fetish-nail-demo/desktop.webp",
+      "project": "FETISH Nail Studio & School",
+      "source": "https://nail-studio-school-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "c061733d8588a4b1f3c5e65b6a02fb84d33119073020d8babda9332d13a9a7da",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fetish-nail-demo/desktop-full.webp",
+      "project": "FETISH Nail Studio & School",
+      "source": "https://nail-studio-school-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "b83112bc7f5282104eaf67715b0d8f6ce6794d71a36e3d97a89bcacf5f261dad",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fetish-nail-demo/mobile-full.webp",
+      "project": "FETISH Nail Studio & School",
+      "source": "https://nail-studio-school-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "368d9f9071a3883af823f3818498a8d5c80cba89bd325ab4e3cedef721637b0d",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/fetish-nail-demo/internal.webp",
+      "project": "FETISH Nail Studio & School",
+      "source": "https://nail-studio-school-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "af691dbdb919c1c66b033f62970a6e29336726734cb2389c664f1a5f7e06fefa",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/home-art-beauty-demo/preview.webp",
+      "project": "Home Art Beauty",
+      "source": "https://home-art-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "37c0cc7c2816609a2d763e530a81aeab3b936ef9233ec8d0f6f75583a65c8f8b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/home-art-beauty-demo/feature.webp",
+      "project": "Home Art Beauty",
+      "source": "https://home-art-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "d2b7a8ca12ca758280c6a22b4d51c344639ed37e057360fd6c24fe87c96e3080",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/home-art-beauty-demo/desktop.webp",
+      "project": "Home Art Beauty",
+      "source": "https://home-art-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "c691bc1967de9283395083c8f8fc22f85fa73a4da1db017e3a4afdfc9b27a6ef",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/home-art-beauty-demo/desktop-full.webp",
+      "project": "Home Art Beauty",
+      "source": "https://home-art-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "415222555381fdbdd3a17fa1e0a5288a289d9205fc675235b3a6309671f29a4f",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/home-art-beauty-demo/mobile-full.webp",
+      "project": "Home Art Beauty",
+      "source": "https://home-art-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "44945c927cc44b0761823cffcecd22368dff161ebf28116c31153bd65143d594",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/home-art-beauty-demo/internal.webp",
+      "project": "Home Art Beauty",
+      "source": "https://home-art-beauty-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "5826819c7b32b016b93fc3cefa96057cbaf096613467413aa4733df1939002df",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/shic-nails-demo/preview.webp",
+      "project": "ШИК & ЛОСК",
+      "source": "https://shic-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "e190602c6cd17f937cc565b1a295985f8b333df26c7ad2c7704f3bf373a37cd8",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/shic-nails-demo/feature.webp",
+      "project": "ШИК & ЛОСК",
+      "source": "https://shic-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "60fbfcba14e87f0b379787e0a7414021f81c1da27bb0f32e1aa4c97b018354c2",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/shic-nails-demo/desktop.webp",
+      "project": "ШИК & ЛОСК",
+      "source": "https://shic-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "e06089e819bed79b5c780b6e5618c265eacbadf27fdd4448ead57e47c9fde93c",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/shic-nails-demo/desktop-full.webp",
+      "project": "ШИК & ЛОСК",
+      "source": "https://shic-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "c8c8bc0bac1846b3e1cff3d5ae8d300f07592216f006c4578e26dc10b6eb25f7",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/shic-nails-demo/mobile-full.webp",
+      "project": "ШИК & ЛОСК",
+      "source": "https://shic-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "b12323b0a8a4c851d324e24d763872e272ea6fd466ffb930dad5194a88c95f23",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/shic-nails-demo/internal.webp",
+      "project": "ШИК & ЛОСК",
+      "source": "https://shic-nails-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "9dddb16c45f7833647fa78226da987c7a5197c6b1d5b3cd94093cbfa3f02ce9b",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/samshitovye-bani-audit-20261119/preview.webp",
+      "project": "Самшитовые бани",
+      "source": "https://samshitovye-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "8285414f907ccfde2c9b53f6d51b86a4c0b694258737b96dc57d9d0f919ae1d0",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/samshitovye-bani-audit-20261119/feature.webp",
+      "project": "Самшитовые бани",
+      "source": "https://samshitovye-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "300e4c0e6c2b7faa3e21e40a5c7db0be7a8e3f42191eb1e5b07b34f12fdc19c9",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/samshitovye-bani-audit-20261119/desktop.webp",
+      "project": "Самшитовые бани",
+      "source": "https://samshitovye-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "00adc93c890af07a697092a0bbb5663b8b15cfa1cd3e3c735f95f177f71293fc",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/samshitovye-bani-audit-20261119/desktop-full.webp",
+      "project": "Самшитовые бани",
+      "source": "https://samshitovye-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "fee8bea4c43e07bd596858e11b37694534d7f093c1702eb2b49f49919145bba5",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/samshitovye-bani-audit-20261119/mobile-full.webp",
+      "project": "Самшитовые бани",
+      "source": "https://samshitovye-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "24b5a043f68d2b95a49ed7a84cf1d732c3e91fd9ca7e6cc6bbe75a57fd8164ad",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    },
+    {
+      "file": "/work/samshitovye-bani-audit-20261119/function.webp",
+      "project": "Самшитовые бани",
+      "source": "https://samshitovye-bani-demo.pagey.site/",
+      "kind": "browser-screenshot",
+      "origin": "Локальная релизная копия, сверенная с архивом Pagey",
+      "sha256": "f290ee15acbc21e0f50c717440540dd1c3cf6949a71560d44b5df5f3e609f7f0",
+      "usage": "Иллюстрация демонстрационной версии сайта, с сохранённой маркировкой DEMO."
+    }
+  ]
+}

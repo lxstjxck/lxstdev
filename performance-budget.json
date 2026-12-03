@@ -1,0 +1,5 @@
+{
+  "maximumBuildBytes": 60000000,
+  "fullResolutionGallery": "load only after opening the project",
+  "verification": "npm run qa"
+}
