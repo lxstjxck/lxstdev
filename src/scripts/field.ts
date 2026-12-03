@@ -3,7 +3,7 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (field) {
-  const max = 28;
+  const max = parseFloat(getComputedStyle(field).getPropertyValue('--field-travel'));
   let x = 0, y = 0, targetX = 0, targetY = 0;
   let frame = 0;
   let previousTime = 0;

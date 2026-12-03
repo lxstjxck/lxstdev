@@ -2,7 +2,7 @@
 
 | Файл или группа | Назначение |
 | --- | --- |
-| `public/art/backgrounds/field.webp` | Единственный декоративный коллаж. WebP, 2560 × 1440, 16:9. Подготовьте изображение с достаточным запасом по краям для cover, 10% увеличения и сдвига на ±28 px. Центральная область должна иметь спокойный контраст. |
+| `public/art/backgrounds/field.webp` | Единственный декоративный коллаж. WebP, 2560 × 1440, 16:9. Подготовьте изображение с достаточным запасом по краям для cover, 4% увеличения, запаса 44 px с каждой стороны и сдвига на ±36 px. Центральная область должна иметь спокойный контраст. |
 | Manrope Variable, UnifrakturCook | Локальные шрифты из пакетов Fontsource. Manrope поддерживает основной интерфейс и сцену DesktopPlanner, UnifrakturCook используется для латиницы LXST. |
 | `public/fonts/ruslan-cyrillic.woff2` | Локальное кириллическое начертание Ruslan Display, SIL OFL. Лицензия в `public/licenses/ruslan-display-OFL.txt`. |
 | `public/covers/`, `public/work/`, `public/editorial/` | Функциональные снимки реальных страниц и продуктов. Каталог хранит привязки в `src/data/projects.json`, собственные продукты — в `src/data/editorial.ts`. |

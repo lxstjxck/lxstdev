@@ -201,8 +201,12 @@ body.lx-g59 .display-title:not(.display-title-latin), body.lx-g59 .site-navigati
 body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
 .lx-environment { position: fixed; inset: 0; z-index: -1; overflow: clip; pointer-events: none; background: #080808; }
 .lx-field {
-  position: absolute; inset: -36px; scale: 1.1;
+  --field-travel: 36px;
+  position: absolute; inset: 0;
   background: #080808 var(--art-field, none) center / cover no-repeat;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lx-field { inset: calc(-8px - var(--field-travel)); scale: 1.04; }
 }
 .lx-field::after { content: ''; position: absolute; inset: 0; background: #0007; }
 

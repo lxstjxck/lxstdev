@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { chromium, firefox, webkit } from 'playwright';
 import { path, json } from './shared.mjs';
@@ -8,6 +9,8 @@ import { server, settled } from './browser.mjs';
 const output = path('artifacts/g59-typography');
 await mkdir(output, { recursive: true });
 const projects = await json(path('src/data/projects.json'));
+const fieldPath = '/art/backgrounds/field.webp';
+const hasField = existsSync(path('public' + fieldPath));
 const site = await server(path('dist'), { headers: {
   'Content-Security-Policy': "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 }});
@@ -32,8 +35,11 @@ async function verifyField(page) {
     await page.waitForFunction(([dx,dy]) => {
       const field = document.querySelector('[data-lx-field]');
       const [x,y] = field.style.translate.split(' ').map(parseFloat);
-      return x * dx > 23 && y * dy > 23;
+      return x * dx > 32 && y * dy > 32;
     }, [dx,dy]);
+    const bounds = await field.boundingBox();
+    assert.ok(bounds.x <= 0 && bounds.y <= 0 && bounds.x + bounds.width >= size.width && bounds.y + bounds.height >= size.height,
+      'Field exposed an edge near the pointer limit');
     assert.deepEqual(await title.boundingBox(),box);
   }
   await page.locator('html').dispatchEvent('pointerleave');
@@ -74,6 +80,10 @@ try {
     try {
       const page = await browser.newPage({ viewport: {width:1440,height:900}, reducedMotion:'no-preference' });
       const errors = [];
+      let fieldRequests = 0;
+      page.on('request', request => {
+        if (new URL(request.url()).pathname === fieldPath) fieldRequests++;
+      });
       page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
       page.on('pageerror', error => errors.push(error.message));
       page.on('response', response => { if (response.status() >= 400) errors.push(response.status() + ' ' + response.url()); });
@@ -109,6 +119,12 @@ try {
       await page.locator('.brand-intro').waitFor({state:'hidden'});
       await page.locator('[data-lx-controls]').waitFor();
       await verify(page,'home');
+      const initialFieldRequests = fieldRequests;
+      assert.equal(await page.locator('[data-lx-field]').evaluate((node, url) => {
+        const image = getComputedStyle(node).backgroundImage;
+        return url ? image.includes(url) : image === 'none';
+      }, hasField ? fieldPath : null), true);
+      assert.ok(hasField ? initialFieldRequests > 0 : initialFieldRequests === 0);
       const choices = page.locator('[data-lx-select]');
       assert.equal(await choices.count(),3);
       if (name === 'chromium') {
@@ -200,6 +216,7 @@ try {
       assert.match(draft.searchParams.get('body'), /qa@example\.test[\s\S]+Release test/);
       await page.locator('.header-mark').click();
       await verify(page,'home');
+      assert.equal(fieldRequests, initialFieldRequests, 'Navigation re-requested the shared field');
       assert.deepEqual(errors,[]);
       await page.close();
       for (const [width, height] of [[1920,1080],[1440,900],[1280,720],[768,1024],[390,844],[320,568]]) {
