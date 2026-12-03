@@ -42,7 +42,7 @@ if (main) {
     if (!link || link.classList.contains('skip') || link.hasAttribute('data-open-gallery')) return;
     if (show(targetFor(link.hash), true)) {
       root.setAttribute('data-lx-view-switch','');
-      queueMicrotask(() => root.removeAttribute('data-lx-view-switch'));
+      window.setTimeout(() => root.removeAttribute('data-lx-view-switch'), 0);
     }
   }, { capture: true });
   function onHistory() { show(targetFor(location.hash) || home, true); }
