@@ -29,7 +29,7 @@ if (filters && grid && count && filterStatus) {
   let update = 0;
   let animations: Animation[] = [];
   let activeCategory = '';
-  let expanded = false;
+  let expanded = document.body.classList.contains('lx-g59');
   const expand = document.querySelector<HTMLButtonElement>('[data-catalog-expand]');
   const total = cards.length;
 
@@ -77,9 +77,9 @@ if (filters && grid && count && filterStatus) {
     if (animate) {
       const leaving = [...starting].filter(([card]) => !next.has(card));
       if (leaving.length) {
-        const exits = leaving.map(([card, state]) => card.animate(
-          [{ opacity: state.opacity, transform: state.transform }, { opacity: 0, transform: state.transform }],
-          { duration: 130, fill: 'both' }
+        const exits = leaving.map(([card, state], index) => card.animate(
+          [{ opacity: state.opacity, transform: state.transform }, { opacity: 0, transform: 'translateY(-28px) ' + (state.transform === 'none' ? '' : state.transform) }],
+          { duration: 180, delay: Math.min(index, 5) * 18, fill: 'both' }
         ));
         const holds = [...starting].filter(([card]) => next.has(card)).map(([card, state]) =>
           card.animate({ opacity: [state.opacity, state.opacity], transform: [state.transform, state.transform] }, { duration: 130, fill: 'both' })
@@ -101,12 +101,13 @@ if (filters && grid && count && filterStatus) {
     if (announce) filterStatus.textContent = 'Проектов в выбранной категории: ' + next.size;
 
     if (!animate) return;
+    let incoming = 0;
     for (const card of next) {
       const current = card.getBoundingClientRect();
       if (!onScreen(current)) continue;
       const previous = starting.get(card);
       if (!previous) {
-        animations.push(card.animate({ opacity: [.15, 1], transform: ['translateY(8px)', 'none'] }, { duration: 290, easing: ease }));
+        animations.push(card.animate({ opacity: [.15, 1], transform: ['translateY(34px)', 'none'] }, { duration: 340, delay: Math.min(incoming++, 5) * 24, easing: ease }));
         continue;
       }
       const dx = previous.bounds.left - current.left;
