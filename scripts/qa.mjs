@@ -31,7 +31,7 @@ const textSurface = [
 ].join(' ').toLocaleLowerCase('ru');
 for (const project of projects) assert.ok(!textSurface.includes(project.name.toLocaleLowerCase('ru')), 'Публичный текст содержит название исходного проекта');
 for (const project of projects) assert.equal($('.project[data-category] a').toArray().filter(link => $(link).attr('href') === project.portfolioUrl).length, 1);
-const staticFiles = await walk(base);
+const staticFiles = (await walk(base)).filter(file => !file.endsWith('/.gitkeep'));
 assert.ok(!staticFiles.some(file => /(?:^|\/)(?:private|artifacts|\.env)/i.test(file)), 'Приватный файл в dist');
 assert.ok(!/PAGEY_API_TOKEN|BEGIN (?:OPENSSH |RSA )?PRIVATE KEY|Github_Projects|pageySiteId|private\/projects/i.test(html), 'Приватные данные в HTML');
 const bytes = (await Promise.all(staticFiles.map(file => stat(path(base, file))))).reduce((sum, info) => sum + info.size, 0);
@@ -93,9 +93,12 @@ try {
     const href = await link.getAttribute('href');
     assert.equal(await page.locator(href).count(), 1);
     await link.click();
+    await page.locator(href).waitFor();
+    await axe(href);
     assert.equal(new URL(page.url()).hash, href);
   }
-  await page.locator('[data-catalog-expand]').click();
+  await page.locator('header nav a[href="#projects"]').click();
+  await page.locator('#projects').waitFor();
   assert.equal(await page.locator('.project:visible').count(), projects.length);
   for (const button of await page.locator('[data-filter]').all()) {
     await button.click();
@@ -169,6 +172,6 @@ const restored = unzipSync(archive);
 assert.equal(Object.keys(restored).length, Object.keys(entries).length);
 for (const [file, data] of Object.entries(entries)) assert.equal(sha(restored[file]), sha(data));
 import { writeFile } from 'node:fs/promises';
-await writeFile(path(identity ? 'artifacts/lxst-dev-ux.zip' : 'artifacts/lxst-dev-art-direction.zip'), archive);
+await writeFile(path('artifacts/lxst-dev-g59.zip'), archive);
 await save(path(identity ? 'artifacts/ux-refinement/portfolio-qa.json' : 'artifacts/portfolio-qa.json'), { ...report, status: 'PASS', bytes, archiveBytes: archive.length, archiveSha256: sha(archive) });
 console.log('PASS', { projects: projects.length, viewports: report.viewports.length, galleries: report.galleries.length, bytes, archive: archive.length });

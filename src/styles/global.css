@@ -197,3 +197,11 @@ html:has(dialog[open]) {overflow:hidden}
 @keyframes picture-open {from{clip-path:inset(0 11% 0 0)}to{clip-path:inset(0)}}
 @keyframes caption-in {from{opacity:.4;translate:0 5px}to{opacity:1;translate:0}}
 @keyframes dialog-in {from{opacity:0;translate:0 8px}to{opacity:1;translate:0}}
+
+@font-face {
+  font-family: 'Ruslan Display';
+  src: url('/fonts/ruslan-cyrillic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}

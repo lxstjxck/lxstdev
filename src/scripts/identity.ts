@@ -33,7 +33,7 @@ if (intro && introType && mark && markType && preference.matches && !location.ha
       controller.abort();
     }
     function write(element: HTMLElement, progress: number) {
-      const length = Math.max(0, Math.min(brand.length, Math.floor(progress * (brand.length + 1))));
+      const length = progress > 0 ? Math.min(brand.length, Math.max(1, Math.floor(progress * (brand.length + 1)))) : 0;
       if (element.textContent !== brand.slice(0, length)) element.textContent = brand.slice(0, length);
     }
     function tick(now: number) {
@@ -41,13 +41,16 @@ if (intro && introType && mark && markType && preference.matches && !location.ha
       const elapsed = now - began;
       if (showIntro && elapsed < 845) write(introType, elapsed / 445);
       if (showIntro && elapsed >= 845) intro.hidden = true;
-      if (elapsed < markStart + 440) write(markType, (elapsed - markStart) / 440);
+      if (elapsed >= markStart && !markType.textContent) markType.textContent = brand[0];
+      else if (elapsed < markStart + 440) write(markType, (elapsed - markStart) / 440);
       else {
-        finish();
+        write(markType, 1);
+        frame = requestAnimationFrame(() => finish());
         return;
       }
       frame = requestAnimationFrame(tick);
     }
+    introType.textContent = showIntro ? brand[0] : '';
     intro.hidden = !showIntro;
     markType.hidden = false;
     markType.textContent = '';
@@ -60,6 +63,9 @@ if (intro && introType && mark && markType && preference.matches && !location.ha
     frame = requestAnimationFrame(tick);
   }
 }
+
+document.body.setAttribute('data-brand-ready', '');
+document.dispatchEvent(new Event('lxst:brand-ready'));
 
 const workspace = document.querySelector<HTMLElement>('[data-workspace]');
 if (workspace) {

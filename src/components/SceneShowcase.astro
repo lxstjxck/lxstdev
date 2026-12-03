@@ -1,6 +1,9 @@
 ---
 import { products } from '../data/editorial';
 import Arrow from './Arrow.astro';
+import DisplayTitle from './DisplayTitle.astro';
+import { sceneArt } from '../data/art-direction';
+import { resolveArt } from '../data/resolve-art';
 const scenes = [
   ...products.filter(product => product.main).map((product, index) => ({
     id: product.id, title: product.name, description: product.description,
@@ -11,51 +14,41 @@ const scenes = [
   { id: 'web-archive', title: 'Web Archive', description: 'Демонстрационные сайты: услуги, каталоги и рабочие интерфейсы.',
     type: 'Веб-разработка / Архив', image: { src: '/editorial/hero-site.webp', width: 720, height: 340, alt: 'Фрагмент разработанного сайта услуг' },
     target: '#projects', label: 'Сайты', code: 'WEB' }
-];
+].map(scene => {
+  const slots = sceneArt(scene.id);
+  return {
+    ...scene,
+    artwork: resolveArt(slots.artwork),
+    artworkSize: slots.artwork,
+    wordmark: resolveArt(slots.title),
+    wordmarkSize: slots.title,
+    thumbnail: resolveArt(slots.thumbnail)
+  };
+});
 ---
 <div class="lx-environment" aria-hidden="true">
-  <svg class="lx-noise" width="100%" height="100%">
-    <defs><filter id="lx-grain"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter></defs>
-    <rect width="100%" height="100%" filter="url(#lx-grain)" opacity=".15"/>
-  </svg>
-  {[0,1,2].map((i) => (
-    <svg class={'lx-cable lx-cable-' + i} viewBox="0 0 1200 800" fill="none" preserveAspectRatio="xMidYMid slice">
-      <path d="M-90 105 C130 34 301 348 507 298 S828 100 1045 225 S1220 480 1320 496" stroke="#111" stroke-width="8"/>
-      <path d="M-90 105 C130 34 301 348 507 298 S828 100 1045 225 S1220 480 1320 496" stroke="#8f8f89" stroke-width="2.4"/>
-      <path d="M-90 112 C130 41 301 355 507 305 S828 107 1045 232 S1220 487 1320 503" stroke="#575751" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <path d="M220 199 l-16 29 24 13 16-29 M469 296 l-4 23 25 4 4-23 M876 163 l-8 26 24 7 8-26" stroke="#a9a9a0" stroke-width="3"/>
-      <path d="M216 205 l-24 -19 20 25 -11 29 27-27 21 18 -17-24 10-25 M470 303 l-26-19 22 27 -12 23 28-24 20 19 -14-26 7-25 M882 173 l-24-20 19 29 -15 25 30-28 19 20 -13-29 12-24" stroke="#d0d0d0" stroke-width="2.1" stroke-linecap="square"/>
-      <path d="M228 202 l-11 20 9 5 11-20 M481 298 l-3 15 M890 168 l-4 17" stroke="#111" stroke-width="3"/>
-    </svg>
-  ))}
+  <div class="lx-cable lx-cable-0"></div>
+  <div class="lx-cable lx-cable-1"></div>
+  <div class="lx-cable lx-cable-2"></div>
 </div>
-<svg class="lx-front-wire" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none"><path d="M-120 295Q120 430 405 538T930 640 M1050 662Q1290 615 1720 605 M-120 910Q100 800 260 702 M1185 216Q1380 160 1710 20" stroke="#0a0a0a" stroke-width="6"/><path d="M-120 295Q120 430 405 538T930 640 M1050 662Q1290 615 1720 605 M-120 910Q100 800 260 702 M1185 216Q1380 160 1710 20" stroke="#b3b3b3" stroke-width="1.6"/><path d="M-120 300Q120 435 405 543T930 645 M1050 667Q1290 620 1720 610 M-120 915Q100 805 260 707 M1185 221Q1380 165 1710 25" stroke="#777" stroke-width="1.3" stroke-dasharray="3 2"/>{[[115,412],[365,523],[655,607],[1245,635],[1495,613],[80,810],[1395,142]].map(([x,y])=><g transform={'translate('+x+' '+y+') rotate(18)'} stroke="#d0d0d0" stroke-width="2"><path d="M-19 -15 -3 13 6 -14 15 12 23 -16 M-20 15 -7 -12 1 14 12 -12 20 15"/><path d="M-22 0h46" stroke="#999" stroke-width="3"/></g>)}</svg>
+<div class="lx-foreground" aria-hidden="true"><div class="lx-front-wire"></div></div>
 <section class="lx-showcase" aria-label="Избранные разработки" data-lx-stage>
   <h1 class="sr-only">LXST Dev — сайты, веб-сервисы и приложения</h1>
   <div class="lx-stage">
     {scenes.map((scene, i) => (
       <article class:list={['lx-panel', 'lx-panel-' + i]} data-lx-panel={i} hidden={i !== 0} aria-hidden={i !== 0 ? 'true' : undefined} inert={i !== 0}>
         <div class="lx-scene-back" data-lx-layer="back" aria-hidden="true">
-          <span class="lx-ghost">{scene.code}</span>
-          <div class="lx-scene-grain"></div>
-          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="lx-traces">
-            <g stroke="currentColor" fill="none" stroke-width="1">
-              <path d="M0 58 H213 L293 138 H440 L540 38 H800 M0 81 H204 L281 158 H455 L556 58 H800 M0 400 H180 L250 330 H387 L480 423 H800 M0 420 H191 L261 350 H374 L467 443 H800"/>
-              <circle cx="293" cy="138" r="6"/><circle cx="540" cy="38" r="6"/><circle cx="250" cy="330" r="6"/><circle cx="480" cy="423" r="6"/>
-              <path d="M44 0 V500 M756 0 V500 M0 20 H800 M0 480 H800" stroke-dasharray="4 7"/>
-            </g>
-          </svg>
         </div>
         <div class="lx-scene-copy">
           <p class="lx-kicker" data-lx-layer="meta"><span>0{i+1} / 0{scenes.length}</span> {scene.type}</p>
-          <h2 data-lx-layer="title">{scene.title}</h2>
+          <DisplayTitle text={scene.title} artwork={scene.wordmark} width={scene.wordmarkSize.width} height={scene.wordmarkSize.height} layer="title" latin />
           <div data-lx-layer="description">
             <p class="lx-description">{scene.description}</p>
             <a class="lx-open" href={scene.target}>Подробнее <Arrow /></a>
           </div>
         </div>
         <div class="lx-scene-visual" data-lx-layer="visual">
-          <img src={scene.image.src} width={scene.image.width} height={scene.image.height} alt={scene.image.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
+          <img src={scene.artwork ?? scene.image.src} width={scene.artwork ? scene.artworkSize.width : scene.image.width} height={scene.artwork ? scene.artworkSize.height : scene.image.height} alt={scene.image.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
         </div>
       </article>
     ))}
@@ -63,7 +56,7 @@ const scenes = [
   <div class="lx-strip" data-lx-controls hidden role="group" aria-label="Переключение проектов">
     {scenes.map((scene, i) => (
       <button class="lx-choice" type="button" data-lx-select={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-        <span class="lx-choice-art" aria-hidden="true"><img src={scene.image.src} alt="" width="140" height="70" loading="lazy" decoding="async"/><b>{scene.code}</b></span>
+        <span class="lx-choice-art" aria-hidden="true"><img src={scene.thumbnail ?? scene.image.src} alt="" width="140" height="70" loading="lazy" decoding="async"/><b>{scene.code}</b></span>
         <span>{scene.label}</span>
       </button>
     ))}
@@ -82,12 +75,8 @@ body.lx-g59 {
   background:var(--bg); isolation:isolate;
 }
 .lx-g59 .lx-environment {position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0b0b0a}
-.lx-g59 .lx-noise {position:absolute;inset:0;opacity:.65;mix-blend-mode:screen}
 .lx-g59 .lx-cable {position:absolute;inset:-25%;width:150%;height:150%;opacity:.48;transform-origin:center}
-.lx-g59 .lx-cable-0 {--angle:-15deg;--swing:8deg;transform:rotate(var(--angle));animation:lx-drift 19s ease-in-out infinite alternate}
-.lx-g59 .lx-cable-1 {--angle:92deg;--swing:12deg;transform:rotate(var(--angle));animation:lx-drift 23s ease-in-out -7s infinite alternate;opacity:.34}
-.lx-g59 .lx-cable-2 {--angle:177deg;--swing:-9deg;transform:rotate(var(--angle));animation:lx-drift 17s ease-in-out -11s infinite alternate;opacity:.26}
-@keyframes lx-drift {from {transform:rotate(var(--angle)) translate(-1%,0)} to {transform:rotate(calc(var(--angle) + var(--swing))) translate(2%,2%)}}
+@keyframes lx-drift {from {transform:rotate(var(--rear-rotation)) translate(-1%,0)} to {transform:rotate(calc(var(--rear-rotation) + var(--rear-angle))) translate(2%,2%)}}
 .lx-g59[data-lx-paused] .lx-cable {animation-play-state:paused}
 .lx-g59 .site-shell,.lx-g59 .site-shell[data-scrolled] {background:#0b0b0af2;border:0}
 .lx-g59 .site-header {min-height:7rem;justify-content:center;flex-direction:column;gap:.45rem;padding:1.05rem 0 .65rem}
@@ -106,9 +95,6 @@ body.lx-g59 {
 .lx-g59 .lx-scene-back {position:absolute;inset:0;z-index:-1;overflow:hidden;background:#3a3b36;color:#b9b9ae}
 .lx-g59 .lx-panel-1 .lx-scene-back {background:#32342f}
 .lx-g59 .lx-panel-2 .lx-scene-back {background:#41413b}
-.lx-g59 .lx-ghost {position:absolute;right:-.02em;top:-.28em;font-size:clamp(18rem,39vw,44rem);font-weight:900;letter-spacing:-.15em;line-height:1;color:#f2f2e5;opacity:.065;user-select:none}
-.lx-g59 .lx-scene-grain {position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H180V180H0Z' filter='url(%23g)' opacity='.7'/%3E%3C/svg%3E");mix-blend-mode:soft-light;opacity:.85}
-.lx-g59 .lx-traces {position:absolute;inset:0;width:100%;height:100%;opacity:.25}
 .lx-g59 .lx-scene-copy {position:relative;z-index:2;min-width:0;text-shadow:0 2px 6px #0007}
 .lx-g59 .lx-kicker {display:flex;gap:.65rem;flex-wrap:wrap;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#f1eee4;margin-bottom:1.1rem}
 .lx-g59 .lx-kicker span {color:var(--accent)}
@@ -229,9 +215,8 @@ body.lx-g59 {
 @media(prefers-reduced-motion:reduce) {.lx-g59 .lx-choice[aria-pressed=true] {scale:1!important}.lx-g59 .lx-choice::before {transition:none!important}}
 
 /* Poster-like artwork replaces the previous restrained technology aesthetic. */
-body.lx-g59 {--bg:#030303;--text:#f2f2f2;--muted:#c0c0c0;--line:#696969;--surface:#191919;--accent:#f6ee3a;--accent-light:#f6ee3a;--dark:#080808;--display:"UnifrakturCook","Old English Text MT",Georgia,"Times New Roman",serif}
-body.lx-g59 .lx-environment {z-index:-1;background:#030303 url('/art/underground-field.svg') center/cover no-repeat}
-body.lx-g59 .lx-noise {opacity:.11}
+body.lx-g59 {--bg:#030303;--text:#f2f2f2;--muted:#c0c0c0;--line:#696969;--surface:#191919;--accent:#f6ee3a;--accent-light:#f6ee3a;--dark:#080808;--display:"UnifrakturCook","Ruslan Display",Manrope Variable,sans-serif}
+body.lx-g59 .lx-environment {z-index:-1;background:#030303 var(--art-field) center/cover no-repeat}
 body.lx-g59 .lx-cable {opacity:.78;filter:contrast(1.7);width:150%;height:150%}
 body.lx-g59 .lx-cable-1 {opacity:.62}
 body.lx-g59 .lx-cable-2 {opacity:.45}
@@ -239,27 +224,26 @@ body.lx-g59 .site-shell,body.lx-g59 .site-shell[data-scrolled] {background:#0303
 body.lx-g59[data-lx-screen=home] .site-shell:not([data-scrolled]) {background:transparent}
 body.lx-g59 .site-header {min-height:6.25rem;padding:.45rem 0 0;gap:0}
 body.lx-g59 .header-mark {display:flex;flex-direction:column;align-items:center;font-family:var(--display);font-size:.76rem;letter-spacing:.015em;line-height:1.1}
-body.lx-g59 .header-mark::before {content:"";display:block;width:3.25rem;height:3.25rem;background:url('/art/lx-mark.svg') center/contain no-repeat;margin-bottom:.25rem}
+body.lx-g59 .header-mark::before {content:"";display:block;width:3.25rem;height:3.25rem;background:var(--art-mark) center/contain no-repeat;margin-bottom:.25rem}
 body.lx-g59 .header-mark .mark-caret {height:.75em;top:auto;bottom:.05em}
 body.lx-g59 .mark-typing {inset:auto auto 0 0}
 body.lx-g59 .site-navigation {column-gap:clamp(1.3rem,7vw,7.5rem)}
 body.lx-g59 .site-navigation a {font-family:var(--display);font-size:clamp(1.05rem,1.9vw,1.7rem);font-weight:700;text-transform:none;text-shadow:1px 2px #000;letter-spacing:-.025em}
-body.lx-g59 .site-navigation a::after {background:url('/art/grunge.svg') center/cover;border:none;opacity:0;clip-path:polygon(0 13%,15% 2%,23% 10%,40% 3%,55% 11%,81% 0,100% 9%,95% 91%,81% 100%,69% 86%,37% 100%,0 87%);inset:10% -.6rem;mix-blend-mode:screen}
+body.lx-g59 .site-navigation a::after {background:var(--art-print) center/cover;border:none;opacity:0;clip-path:polygon(0 13%,15% 2%,23% 10%,40% 3%,55% 11%,81% 0,100% 9%,95% 91%,81% 100%,69% 86%,37% 100%,0 87%);inset:10% -.6rem;mix-blend-mode:screen}
 body.lx-g59 .site-navigation a:is(:hover,:focus-visible,[aria-current])::after {opacity:.38}
 body.lx-g59 .lx-showcase {width:min(67%,82rem);justify-content:flex-start;padding-top:.45rem;padding-bottom:.5rem}
-body.lx-g59 .lx-stage {min-height:0;aspect-ratio:2.08;overflow:hidden;border:0;background:#888}
-body.lx-g59 .lx-panel {grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
-body.lx-g59 .lx-scene-back,body.lx-g59 .lx-panel-1 .lx-scene-back,body.lx-g59 .lx-panel-2 .lx-scene-back {background:#989898 url('/art/grunge.svg') center/cover no-repeat}
+body.lx-g59 .lx-stage {min-height:0;aspect-ratio:2.08;overflow:visible;border:0;background:#888}
+body.lx-g59 .lx-panel {grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}
+body.lx-g59 .lx-scene-back,body.lx-g59 .lx-panel-1 .lx-scene-back,body.lx-g59 .lx-panel-2 .lx-scene-back {background:#989898 var(--art-print) center/cover no-repeat}
 body.lx-g59 .lx-panel-1 .lx-scene-back {background-position:30% 65%;filter:brightness(.91)}
 body.lx-g59 .lx-panel-2 .lx-scene-back {background-position:80% 10%;filter:brightness(1.15)}
-body.lx-g59 .lx-scene-grain,body.lx-g59 .lx-traces,body.lx-g59 .lx-ghost {display:none}
 body.lx-g59 .lx-scene-copy {padding:clamp(.65rem,1.4vw,1.6rem);padding-right:0;z-index:3;text-shadow:1px 2px #000,0 0 12px #000}
-body.lx-g59 .lx-kicker {font:700 clamp(.62rem,.9vw,.84rem)/1.3 Georgia,serif;letter-spacing:.02em;color:#eee;margin:0 0 .5rem}
+body.lx-g59 .lx-kicker {font:700 clamp(.62rem,.9vw,.84rem)/1.3 "Manrope Variable", sans-serif;letter-spacing:.02em;color:#eee;margin:0 0 .5rem}
 body.lx-g59 .lx-kicker span {color:#eee}
 body.lx-g59 .lx-scene-copy h2 {font:700 clamp(2.35rem,5.3vw,6.9rem)/.95 var(--display);letter-spacing:-.065em;text-transform:none;color:#fff;overflow-wrap:anywhere;filter:drop-shadow(2px 3px 0 #161616)}
 body.lx-g59 .lx-panel-1 h2 {font-size:clamp(1.9rem,4.2vw,5.4rem)}
-body.lx-g59 .lx-description {font:700 clamp(.83rem,1.45vw,1.35rem)/1.15 Georgia,serif;color:#fff;margin-top:.85rem;max-width:29ch}
-body.lx-g59 .lx-open {font:700 clamp(.78rem,1vw,1rem)/1 Georgia,serif;color:#fff;margin-top:.35rem;text-decoration:underline}
+body.lx-g59 .lx-description {font:700 clamp(.83rem,1.45vw,1.35rem)/1.15 "Manrope Variable", sans-serif;color:#fff;margin-top:.85rem;max-width:29ch}
+body.lx-g59 .lx-open {font:700 clamp(.78rem,1vw,1rem)/1 "Manrope Variable", sans-serif;color:#fff;margin-top:.35rem;text-decoration:underline}
 body.lx-g59 .lx-open:hover {color:var(--accent)}
 body.lx-g59 .lx-scene-visual {height:100%;width:112%;margin-left:-9%;display:flex;align-items:center;justify-content:center;filter:none;isolation:isolate}
 body.lx-g59 .lx-scene-visual::before {content:"";position:absolute;inset:8% -10% -12% 6%;background:#000;clip-path:polygon(16% 0,86% 2%,100% 15%,94% 95%,2% 100%,7% 72%,0 56%,10% 27%);z-index:-1;opacity:.82}
@@ -272,9 +256,9 @@ body.lx-g59 .lx-choice {gap:0;min-width:0;width:25%;display:block;opacity:.9}
 body.lx-g59 .lx-choice-art {width:100%;max-width:9rem;margin:auto;aspect-ratio:2.7;border:0;background:#111}
 body.lx-g59 .lx-choice-art img {filter:grayscale(1) brightness(.77) contrast(1.5)}
 body.lx-g59 .lx-choice-art b {font-family:var(--display);font-size:1.35rem;text-shadow:1px 2px 3px #000}
-body.lx-g59 .lx-choice > span:last-child {font:700 .65rem/1.1 Georgia,serif;display:block;margin:.15rem auto}
+body.lx-g59 .lx-choice > span:last-child {font:700 .65rem/1.1 "Manrope Variable", sans-serif;display:block;margin:.15rem auto}
 body.lx-g59 .lx-choice[aria-pressed=true] .lx-choice-art {outline:0}
-body.lx-g59 .lx-stage-foot {justify-content:center;margin-top:auto;padding:.5rem 0;min-height:2.7rem;font:700 .68rem Georgia,serif}
+body.lx-g59 .lx-stage-foot {justify-content:center;margin-top:auto;padding:.5rem 0;min-height:2.7rem;font:700 .68rem "Manrope Variable", sans-serif}
 body.lx-g59 .lx-stage-foot a {margin-left:1rem}
 body.lx-g59 .lx-stage-foot a:hover {color:var(--accent)}
 body.lx-g59 .works,body.lx-g59 .products,body.lx-g59 .services,body.lx-g59 .contact-band {background:transparent}
@@ -290,18 +274,18 @@ body.lx-g59 .project-grid:not([data-layout=list]) .project-copy {padding:.4rem .
 body.lx-g59 .project-grid:not([data-layout=list]) .project-trigger:hover {color:#111;text-decoration:underline}
 body.lx-g59 .project-grid:not([data-layout=list]) .project:has(.project-trigger:is(:hover,:focus-visible)) .project-visual {background:#0b0b0b}
 body.lx-g59 .project-grid:not([data-layout=list]) .project:has(.project-trigger:is(:hover,:focus-visible)) .card-image {opacity:.32;filter:grayscale(1)}
-body.lx-g59 .project-grid:not([data-layout=list]) .preview-label {inset:0;justify-content:center;background:transparent;color:var(--accent);font-family:Georgia,serif;font-size:.95rem;text-shadow:1px 1px #000}
-body.lx-g59 .catalog-tool .filter {font-family:Georgia,serif}
+body.lx-g59 .project-grid:not([data-layout=list]) .preview-label {inset:0;justify-content:center;background:transparent;color:var(--accent);font-family:"Manrope Variable", sans-serif;font-size:.95rem;text-shadow:1px 1px #000}
+body.lx-g59 .catalog-tool .filter {font-family:"Manrope Variable", sans-serif}
 body.lx-g59 .project-grid:not([data-layout=list]) .project-link {color:#222}
 body.lx-g59 .project-grid:not([data-layout=list]) .project-link:hover {text-decoration:underline}
-body.lx-g59 .footer {font-family:Georgia,serif}
+body.lx-g59 .footer {font-family:"Manrope Variable", sans-serif}
 body.lx-g59 .lx-social {position:fixed;left:4.2%;top:24%;z-index:3;display:grid;gap:1.15rem;justify-items:center}
 body.lx-g59 .lx-social a {width:2.75rem;height:2.75rem;display:grid;place-items:center;color:#ddd;transition:scale .2s,color .2s}
 body.lx-g59 .lx-social a:hover {scale:1.15;color:var(--accent)}
 body.lx-g59 .lx-social svg {width:1.65rem;height:1.65rem}
-body.lx-g59 .lx-corner {position:fixed;right:1.5%;bottom:2%;width:3.2rem;height:3.2rem;z-index:3;background:url('/art/lx-mark.svg') center/contain no-repeat}
+body.lx-g59 .lx-corner {position:fixed;right:1.5%;bottom:2%;width:3.2rem;height:3.2rem;z-index:3;background:var(--art-mark) center/contain no-repeat}
 body.lx-g59 .lx-front-wire {position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.58;animation:lx-front-drift 17s ease-in-out infinite alternate}
-@keyframes lx-front-drift {from {transform:translate(-1%,1%) rotate(-1deg)} to {transform:translate(1%,0) rotate(1.5deg)}}
+@keyframes lx-front-drift {from {transform:translate(-1%,1%) rotate(-1deg)} to {transform:translate(1%,0) rotate(var(--art-front-wire-angle))}}
 body.lx-g59[data-lx-paused] .lx-front-wire,body.lx-g59:not([data-lx-ready]) .lx-front-wire {animation-play-state:paused}
 @media(min-width:54.01rem) {
  body.lx-g59 .works {grid-template-columns:minmax(7rem,9rem) minmax(0,1fr)}
@@ -313,7 +297,7 @@ body.lx-g59[data-lx-paused] .lx-front-wire,body.lx-g59:not([data-lx-ready]) .lx-
  body.lx-g59 .lx-social,body.lx-g59 .lx-corner {display:none}
 }
 @media(max-width:42rem) {
- body.lx-g59 .lx-showcase {width:calc(100% - 1rem)}
+ body.lx-g59 .lx-showcase {width:calc(100% - 1rem);min-height:0}
  body.lx-g59 .lx-stage {min-height:30rem}
  body.lx-g59 .lx-panel {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:.2rem;padding:.75rem}
  body.lx-g59 .lx-scene-copy {padding:.5rem;align-self:start}
@@ -346,7 +330,41 @@ body.lx-g59 .lx-strip {flex:none}
 body.lx-g59 .lx-choice {max-width:9rem}
 body.lx-g59 .lx-panel-0 .lx-scene-copy h2 {max-width:9ch}
 body.lx-g59 .lx-panel-1 .lx-scene-copy h2 {font-size:clamp(2rem,4.2vw,5.1rem)}
-body.lx-g59 .lx-front-wire {z-index:2}
+
+html:has(body.lx-g59), body.lx-g59 { overflow-x: clip; }
+body.lx-g59 .lx-showcase { isolation: isolate; }
+body.lx-g59 .lx-foreground { position: fixed; inset: 0; z-index: var(--art-front-wire-depth); overflow: clip; pointer-events: none; }
+body.lx-g59 .lx-front-wire { position: absolute; width: 100%; height: 100%; inset: auto; top: var(--art-front-wire-y); left: var(--art-front-wire-x); translate: -50% -50%; scale: var(--art-front-wire-scale); background: var(--art-front-wire) center/cover no-repeat; animation-duration: var(--art-front-wire-duration); animation-delay: var(--art-front-wire-phase); }
+body.lx-g59 .lx-cable { inset: auto; top: var(--rear-y); left: var(--rear-x); translate: -50% -50%; scale: var(--rear-scale); width: 100%; height: 100%; background: var(--rear-image) center/cover no-repeat; animation: lx-drift var(--rear-duration) ease-in-out var(--rear-phase) infinite alternate; }
+body.lx-g59:is([data-lx-paused], :not([data-lx-ready])) .lx-cable { animation-play-state: paused; }
+body.lx-g59 .lx-environment { z-index: var(--art-field-depth); }
+body.lx-g59 .lx-corner { z-index: var(--art-mark-depth); }
+body.lx-g59 .lx-panel { isolation: auto; }
+body.lx-g59 .lx-scene-back { z-index: 0; }
+body.lx-g59 .lx-scene-back::after { content: ''; position: absolute; inset: 0; background: #08080885; }
+body.lx-g59 .lx-panel[data-lx-transition=entering] .lx-scene-back,
+body.lx-g59 .lx-panel[data-lx-transition=entering] .lx-scene-visual { z-index: 1; }
+body.lx-g59 .lx-panel[data-lx-transition=exiting] .lx-scene-visual { z-index: 2; }
+body.lx-g59 .lx-panel[data-lx-transition=entering] .lx-scene-copy { z-index: 4; }
+@media (max-width: 62rem) {
+  body.lx-g59 .lx-scene-visual img { width: 92%; max-width: 92%; }
+}
+body.lx-g59 .lx-strip { z-index: 3; }
+body.lx-g59 .lx-choice[aria-pressed=true] .lx-choice-art { box-shadow: inset 0 0 0 2px var(--accent); }
+body.lx-g59 .lx-choice[aria-pressed=true] .lx-choice-art::after { content: ''; position: absolute; inset: 0; border-bottom: 3px solid var(--accent); }
+body.lx-g59 .lx-choice:active { scale: 1.1; }
+body.lx-g59 .display-title:not(.display-title-latin), body.lx-g59 .site-navigation a { font-family: "Ruslan Display", "Manrope Variable", sans-serif; font-weight: 400; letter-spacing: -.025em; }
+@media (prefers-reduced-motion: no-preference) {
+  body.lx-g59[data-lx-ready] .lx-corner { animation: lx-mark-drift var(--art-mark-duration) ease-in-out var(--art-mark-phase) infinite alternate; }
+  body.lx-g59[data-lx-paused] .lx-corner { animation-play-state: paused; }
+}
+@keyframes lx-mark-drift { to { rotate: var(--art-mark-angle); translate: 0 -3px; } }
+@media (max-width: 42rem) {
+  body.lx-g59[data-lx-screen=home] .site-shell:not([data-scrolled]) { background: #080808; }
+  body.lx-g59 .lx-front-wire { top: var(--art-front-wire-my); left: var(--art-front-wire-mx); scale: var(--art-front-wire-mobile-scale); }
+  body.lx-g59 .lx-cable { top: var(--rear-my); left: var(--rear-mx); scale: var(--rear-mobile-scale); }
+}
+
 body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
 @media(max-width:42rem) {body.lx-g59 .lx-panel-1 .lx-scene-copy h2 {font-size:clamp(2rem,8vw,3.8rem)}}
 </style>
@@ -364,6 +382,23 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
     let animations: Animation[] = [];
     let paused = false;
     const ease = 'cubic-bezier(.22,1,.36,1)';
+    function runLayers(panel: HTMLElement, incoming: boolean, delay = 0) {
+      panel.querySelectorAll<HTMLElement>('[data-lx-layer]').forEach(layer => {
+        const motion = moves[layer.dataset.lxLayer || ''];
+        if (!motion) return;
+        const rest = { transform: 'none', opacity: 1 };
+        const away = { transform: incoming ? motion.enter : motion.exit, opacity: 0 };
+        animations.push(layer.animate(incoming ? [away, rest] : [rest, away], {
+          duration: incoming ? motion.duration : motion.out,
+          delay: incoming ? motion.delay + delay : 0, easing: incoming ? ease : 'cubic-bezier(.45,0,.65,1)', fill: 'both'
+        }));
+      });
+    }
+    function finishAfter(run: number) {
+      void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+        if (run === version) settle();
+      });
+    }
     function settle() {
       version++;
       animations.forEach(a => a.cancel());
@@ -371,7 +406,7 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
       panels.forEach((p, i) => {
         p.hidden = i !== active;
         p.inert = i !== active;
-        p.style.removeProperty('z-index');
+        delete p.dataset.lxTransition;
         if (i === active) p.removeAttribute('aria-hidden');
         else p.setAttribute('aria-hidden','true');
       });
@@ -387,12 +422,12 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
       }
       if (paused || reduce.matches) settle();
     }
-    const moves: Record<string,{ enter:string; exit:string; delay:number; duration:number }> = {
-      back:{enter:'translateX(-45%)',exit:'translateX(45%)',delay:0,duration:450},
-      visual:{enter:'translate(70%,-38%) scale(1.35)',exit:'translate(70%,24%) scale(.8)',delay:25,duration:490},
-      title:{enter:'translate(-65%,-55%)',exit:'translate(-70%,-35%)',delay:45,duration:430},
-      meta:{enter:'translateY(-180%)',exit:'translateY(-180%)',delay:0,duration:350},
-      description:{enter:'translateX(-65%)',exit:'translateX(-65%)',delay:90,duration:400}
+    const moves: Record<string,{ enter:string; exit:string; delay:number; duration:number; out:number }> = {
+      back:{enter:'scale(.96)',exit:'scale(1.035)',delay:0,duration:450,out:370},
+      visual:{enter:'translate(27%,-16%) rotate(9deg) scale(1.07)',exit:'translate(-21%,16%) rotate(-7deg) scale(.93)',delay:60,duration:590,out:510},
+      title:{enter:'translate(-29%,22%) rotate(-4deg)',exit:'translate(-37%,-20%) rotate(-4deg)',delay:55,duration:430,out:275},
+      meta:{enter:'translateY(-125%)',exit:'translateY(-125%)',delay:105,duration:350,out:105},
+      description:{enter:'translateY(34%)',exit:'translateY(28%)',delay:125,duration:390,out:95}
     };
     function select(index:number) {
       if (index === active || !panels[index]) return;
@@ -409,18 +444,11 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
       buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i===active)));
       if (announce) announce.textContent = next.querySelector('h2')?.textContent || '';
       if (reduce.matches || paused || !('animate' in Element.prototype)) { settle(); return; }
-      previous.style.zIndex = '1';
-      next.style.zIndex = '2';
-      for (const [panel, incoming] of [[previous,false],[next,true]] as const) {
-        panel.querySelectorAll<HTMLElement>('[data-lx-layer]').forEach(layer => {
-          const motion = moves[layer.dataset.lxLayer || ''];
-          if (!motion) return;
-          const rest = {transform:'translate(0,0) scale(1)',opacity:1};
-          const away = {transform:incoming ? motion.enter : motion.exit,opacity:0};
-          animations.push(layer.animate(incoming ? [away,rest] : [rest,away],{duration:incoming ? motion.duration : 310,delay:incoming ? motion.delay : 0,easing:ease,fill:'both'}));
-        });
-      }
-      void Promise.allSettled(animations.map(a => a.finished)).then(() => { if (run===version) settle(); });
+      previous.dataset.lxTransition = 'exiting';
+      next.dataset.lxTransition = 'entering';
+      runLayers(previous, false);
+      runLayers(next, true);
+      finishAfter(run);
     }
     document.body.setAttribute('data-lx-ready','');
     controls?.removeAttribute('hidden');
@@ -441,5 +469,20 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
       if (document.hidden) settle();
     });
     syncPause();
+    function assemble() {
+      if (reduce.matches || paused || location.hash || document.hidden || performance.now() >= 850 || !('animate' in Element.prototype)) return;
+      const intro = document.querySelector<HTMLElement>('.brand-intro');
+      const delay = intro && !intro.hidden ? 580 : 0;
+      runLayers(panels[0], true, delay);
+      if (controls) animations.push(controls.animate(
+        [{ transform: 'translateY(24px) scaleX(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { delay: delay + 185, duration: 330, easing: ease, fill: 'both' }
+      ));
+      const field = document.querySelector('.lx-environment');
+      if (field) animations.push(field.animate([{ opacity: .35, scale: '1.035' }, { opacity: 1, scale: '1' }], { duration: 700, easing: ease }));
+      finishAfter(++version);
+    }
+    if (document.body.hasAttribute('data-brand-ready')) assemble();
+    else document.addEventListener('lxst:brand-ready', assemble, { once: true });
   }
 </script>

@@ -11,6 +11,7 @@ import contact from '../data/contact.json';
 import { products, services } from '../data/editorial';
 import type { Project } from '../types';
 import Arrow from '../components/Arrow.astro';
+import DisplayTitle from '../components/DisplayTitle.astro';
 import SceneShowcase from '../components/SceneShowcase.astro';
 
 
@@ -32,6 +33,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
     <link rel="canonical" href="https://dev.lxst.online/" />
     <link rel="preload" href={cyrillicFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/art-direction.css" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>LXST Dev — сайты, веб-сервисы и приложения</title>
   </head>
@@ -69,7 +71,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
       <SceneShowcase />
       <section class="frame section works" id="projects" tabindex="-1" aria-labelledby="projects-heading">
         <span id="featured" class="legacy-target" aria-hidden="true"></span>
-        <div class="section-head"><h2 id="projects-heading">Веб-проекты</h2><p>{projects.length} демонстрационных сайтов.</p></div>
+        <div class="section-head"><DisplayTitle id="projects-heading" text="Веб-проекты" /><p>{projects.length} демонстрационных сайтов.</p></div>
         <div class="catalog-tool" id="filters" inert>
           <div class="filters" role="group" aria-label="Категории проектов">
             <button type="button" class="filter" data-filter="" aria-pressed="true">Все</button>
@@ -101,7 +103,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
         <div class="catalog-end"><button class="button outline" type="button" data-catalog-expand aria-controls="project-grid" aria-expanded="false" hidden>Показать весь каталог <Arrow down /></button><span id="visible-count" class="sr-only"></span></div>
       </section>
       <section class="section products" id="products" tabindex="-1" aria-labelledby="products-heading">
-        <div class="frame product-heading section-head" data-reveal><h2 id="products-heading" class="section-title"><span>Собственные разработки</span></h2></div>
+        <div class="frame product-heading section-head" data-reveal><DisplayTitle id="products-heading" class="section-title" text="Собственные разработки" /></div>
         {products.map(product => (
           <article class:list={['frame', 'product', product.id]} id={product.id} tabindex="-1" aria-labelledby={product.id + '-title'}>
             <div class="product-intro" data-reveal>
@@ -131,7 +133,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
 
 
       <section class="frame section services" id="services" tabindex="-1" aria-labelledby="services-heading">
-        <h2 id="services-heading">Услуги</h2>
+        <DisplayTitle id="services-heading" text="Услуги" />
         <div class="service-list">
           {services.map(service => <article><h3>{service.title}</h3><p>{service.description}</p></article>)}
         </div>
@@ -139,7 +141,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
       {hasContact && <section class="section contact-band" id="contact" tabindex="-1" aria-labelledby="contact-heading">
         <div class="frame contact-inner">
           <div>
-            <h2 id="contact-heading">Обсудим ваш проект?</h2>
+            <DisplayTitle id="contact-heading" text="Обсудим ваш проект?" />
             <p>Расскажите о задаче и о том, какой результат хотите получить.</p>
             <a class="text-link contact-link" href={contact.url!} rel="noreferrer" data-contact-link>{contact.label} <Arrow /></a>
           </div>

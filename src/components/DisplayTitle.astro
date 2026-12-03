@@ -1,0 +1,21 @@
+---
+interface Props {
+  text: string;
+  id?: string;
+  artwork?: string;
+  width?: number;
+  height?: number;
+  layer?: string;
+  class?: string;
+  latin?: boolean;
+}
+const { text, id, artwork, width, height, layer, class: className, latin } = Astro.props;
+---
+<h2 id={id} class:list={['display-title', className, { 'display-title-latin': latin }]} data-lx-layer={layer}>
+  <span class:list={[{ 'sr-only': artwork }]}>{text}</span>
+  {artwork && <img src={artwork} width={width} height={height} alt="" decoding="async" />}
+</h2>
+
+<style>
+  .display-title img { display: block; width: min(100%, 12em); height: auto; object-fit: contain; }
+</style>

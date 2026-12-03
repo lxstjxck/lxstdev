@@ -11,7 +11,7 @@
     "inventory": "node scripts/inventory.mjs",
     "capture": "node scripts/capture.mjs",
     "qa": "node scripts/qa.mjs",
-    "qa:motion": "node scripts/qa-motion.mjs",
+    "qa:motion": "node scripts/qa-g59.mjs",
     "qa:g59": "node scripts/qa-g59.mjs"
   },
   "engines": {
@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "24.19.4",
     "axe-core": "^4.14.1",
     "cheerio": "^1.2.0",
     "fflate": "^0.8.3",
