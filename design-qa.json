@@ -21,7 +21,9 @@
     "gallery mobile",
     "gallery keyboard",
     "product presentations",
-    "services disclosure",
+    "catalog expansion",
+    "first visit intro",
+    "mobile navigation",
     "no JavaScript"
   ],
   "command": "npm run qa"

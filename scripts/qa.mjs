@@ -22,6 +22,14 @@ const html = await readFile(path(base, 'index.html'), 'utf8');
 const $ = load(html);
 assert.equal($('script:not([src])').length, 0, 'Nginx CSP требует внешний JS');
 assert.equal($('style, [style]').length, 0, 'Nginx CSP требует внешний CSS');
+const textSurface = [
+  $('body').text(),
+  ...$('img[alt],[aria-label],[title],meta[name=description]').toArray().flatMap(
+    element => ['alt','aria-label','title','content'].map(attribute => $(element).attr(attribute) ?? '')
+  )
+].join(' ').toLocaleLowerCase('ru');
+for (const project of projects) assert.ok(!textSurface.includes(project.name.toLocaleLowerCase('ru')), 'Публичный текст содержит название исходного проекта');
+for (const project of projects) assert.equal($('.project[data-category] a').toArray().filter(link => $(link).attr('href') === project.portfolioUrl).length, 1);
 const staticFiles = await walk(base);
 assert.ok(!staticFiles.some(file => /(?:^|\/)(?:private|artifacts|\.env)/i.test(file)), 'Приватный файл в dist');
 assert.ok(!/PAGEY_API_TOKEN|BEGIN (?:OPENSSH |RSA )?PRIVATE KEY|Github_Projects|pageySiteId|private\/projects/i.test(html), 'Приватные данные в HTML');
@@ -86,6 +94,8 @@ try {
     await link.click();
     assert.equal(new URL(page.url()).hash, href);
   }
+  await page.locator('[data-catalog-expand]').click();
+  assert.equal(await page.locator('.project:visible').count(), projects.length);
   for (const button of await page.locator('[data-filter]').all()) {
     await button.click();
     const category = await button.getAttribute('data-filter');
@@ -100,7 +110,7 @@ try {
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog');
     await dialog.waitFor();
-    assert.equal(await dialog.getByRole('heading', { level: 2 }).textContent(), project.name);
+    assert.equal(await dialog.getByRole('heading', { level: 2 }).textContent(), await page.locator('#project-' + project.slug + ' [data-project-title]').textContent());
     assert.equal(await page.locator(':focus').textContent(), 'Закрыть');
     for (const control of await dialog.locator('[data-gallery-image]').all()) {
       await control.click();
@@ -158,6 +168,6 @@ const restored = unzipSync(archive);
 assert.equal(Object.keys(restored).length, Object.keys(entries).length);
 for (const [file, data] of Object.entries(entries)) assert.equal(sha(restored[file]), sha(data));
 import { writeFile } from 'node:fs/promises';
-await writeFile(path('artifacts/lxst-dev.zip'), archive);
+await writeFile(path('artifacts/lxst-dev-art-direction.zip'), archive);
 await save(path('artifacts/portfolio-qa.json'), { ...report, status: 'PASS', bytes, archiveBytes: archive.length, archiveSha256: sha(archive) });
 console.log('PASS', { projects: projects.length, viewports: report.viewports.length, galleries: report.galleries.length, bytes, archive: archive.length });

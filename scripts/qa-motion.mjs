@@ -6,7 +6,7 @@ import { chromium, firefox, webkit } from 'playwright';
 import { path } from './shared.mjs';
 import { server, settled } from './browser.mjs';
 
-const output = path('artifacts/motion-polish');
+const output = path('artifacts/art-direction/suite');
 await mkdir(output, { recursive: true });
 const website = await server(path('dist'), { headers: {
   'Content-Security-Policy': "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
@@ -85,11 +85,9 @@ async function desktop(browser, engine) {
     await page.waitForFunction(() => scrollY === 0);
     await page.evaluate(() => { window.scrollSamples.length = 0; });
     await hero.click();
-    await at(page, '#featured');
-    assert.equal(new URL(page.url()).hash, '#featured');
-    assert.ok((await page.evaluate(() => window.scrollSamples)).some(value => value > 5 && value < 450), 'Anchor jumped directly');
-    await page.locator('.featured .section-head a').click();
     await at(page, '#projects');
+    assert.equal(new URL(page.url()).hash, '#projects');
+    assert.ok((await page.evaluate(() => window.scrollSamples)).some(value => value > 5 && value < 450), 'Anchor jumped directly');
     await page.waitForFunction(() => !document.documentElement.hasAttribute('data-anchor-motion'));
     const historyPosition = await page.evaluate(() => scrollY);
     await page.locator('.site-navigation [href="#products"]').click();
@@ -122,6 +120,7 @@ async function desktop(browser, engine) {
     const active = page.locator('[data-filter="Автомобильный бизнес"]');
     await page.waitForFunction(() => document.querySelectorAll('.project:not([hidden])').length === 2);
     assert.equal(await active.getAttribute('aria-pressed'), 'true');
+    await page.locator('[data-view="list"]').click();
     await page.locator('[data-view="grid"]').click();
     await page.waitForFunction(() => document.querySelector('.project-grid').dataset.layout === 'grid');
     await page.waitForFunction(() => document.querySelector('.project-grid').getAnimations({ subtree: true }).length === 0);
@@ -144,9 +143,7 @@ async function desktop(browser, engine) {
 
     await page.locator('.site-navigation [href="#services"]').click();
     await at(page, '#services');
-    const service = page.locator('#services details').first();
-    await service.locator('summary').click();
-    await service.getByRole('link', { name: 'Русские бани' }).click();
+    await page.evaluate(() => { location.hash = 'project-russkie-bani-demo'; });
     await at(page, '#project-russkie-bani-demo');
     assert.equal(await page.locator('.project:visible').count(), 17);
     await page.locator('.header-top').click();
@@ -180,6 +177,7 @@ async function mobile(browser, engine) {
     await at(page, '#products');
     assert.equal(await nav.isVisible(), false);
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+    assert.equal(await page.locator('.brand-intro').isVisible(), false);
     const product = page.locator('#desktop-planner .product-main a');
     await product.tap();
     const dialog = page.getByRole('dialog');

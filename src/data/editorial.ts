@@ -9,9 +9,7 @@ interface ProductImage {
 interface Product {
   id: string;
   name: string;
-  status: string;
   description: string;
-  features: string[];
   link?: { label: string; url: string };
   main?: ProductImage;
   details: ProductImage[];
@@ -21,9 +19,7 @@ export const products: Product[] = [
   {
     id: 'lxst-overlay',
     name: 'LXST Overlay',
-    status: 'Веб-платформа · редактор 0.1.10',
-    description: 'Редактор интерактивных сцен для трансляций. Стример и модераторы собирают оверлей на общем холсте, а OBS выводит сцену в эфир через браузерный источник.',
-    features: ['Редактор сцен и слоёв', 'Интеграции с Twitch и OBS', 'Роли модераторов', 'Обновление сцен в реальном времени'],
+    description: 'Стример и модераторы собирают сцены на общем холсте и выводят их в эфир через OBS.',
     link: { label: 'Страница LXST Overlay', url: 'https://lxst.online/overlay' },
     main: {
       src: '/editorial/overlay-editor.webp', width: 1440, height: 880,
@@ -46,9 +42,7 @@ export const products: Product[] = [
   {
     id: 'desktop-planner',
     name: 'DesktopPlanner',
-    status: 'Приложение Windows · релиз 1.0.2',
-    description: 'Задачи, заметки и календарь в отдельных виджетах рабочего стола Windows. Виджеты можно разместить по своему распорядку, а данные сохраняются локально.',
-    features: ['Списки задач и заметки', 'Недельный календарь', 'Трекер дней', 'Настройка расположения виджетов'],
+    description: 'Задачи, заметки и календарь на рабочем столе Windows. Данные хранятся на устройстве.',
     link: { label: 'Репозиторий на GitHub', url: 'https://github.com/lxstjxck/DesktopPlanner' },
     main: {
       src: '/editorial/planner-desktop.webp', width: 1250, height: 810,
@@ -70,44 +64,10 @@ export const products: Product[] = [
   }
 ];
 
-const example = (slug: string, label: string) => ({ href: '#project-' + slug, label });
-const overlay = { href: '#lxst-overlay', label: 'LXST Overlay' };
-const planner = { href: '#desktop-planner', label: 'DesktopPlanner' };
 
 export const services = [
-  {
-    title: 'Разработка сайтов для бизнеса',
-    description: 'Проектирую структуру, дизайн и страницы услуг. Посетитель может изучить предложение, посмотреть примеры и найти нужный раздел.',
-    examples: [example('rovnye-ruki-demo', 'Ровные руки'), example('russkie-bani-demo', 'Русские бани')]
-  },
-  {
-    title: 'Редизайн существующих сайтов',
-    description: 'Пересобираю навигацию, визуальную систему и мобильную версию, сохраняя нужный контент и пользовательские сценарии.',
-    examples: []
-  },
-  {
-    title: 'Каталоги и интерактивные калькуляторы',
-    description: 'Добавляю фильтры, подбор по параметрам и расчёт по заданным правилам. Посетитель видит результат по мере выбора.',
-    examples: [example('savva-studio-demo', 'Savva Studio'), example('diligent-auto-demo', 'Diligent Autogroup')]
-  },
-  {
-    title: 'Веб-приложения и сервисы',
-    description: 'Создаю интерфейсы с ролями, рабочими областями и обновлением данных в реальном времени.',
-    examples: [overlay]
-  },
-  {
-    title: 'Приложения для Windows',
-    description: 'Разрабатываю нативные приложения и виджеты с локальным хранением данных и интеграцией с рабочим столом.',
-    examples: [planner]
-  },
-  {
-    title: 'Индивидуальная программная разработка',
-    description: 'Проектирую инструменты для конкретного рабочего процесса, включая специализированные редакторы, сценарии и панели управления.',
-    examples: [overlay, planner]
-  },
-  {
-    title: 'Интеграции и автоматизация',
-    description: 'Связываю системы через API и события, чтобы данные и действия передавались между сервисами автоматически.',
-    examples: [overlay]
-  }
+  { title: 'Сайты для бизнеса', description: 'Сайты услуг и каталоги с фильтрами, подбором и расчётом стоимости.' },
+  { title: 'Редизайн сайтов', description: 'Обновляю структуру, оформление и мобильную версию действующего сайта.' },
+  { title: 'Веб-сервисы', description: 'Личные кабинеты, рабочие интерфейсы, роли и совместная работа.' },
+  { title: 'Приложения и автоматизация', description: 'Приложения для Windows и интеграции между сервисами.' },
 ];

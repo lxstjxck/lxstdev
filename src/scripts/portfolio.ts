@@ -29,19 +29,22 @@ if (filters && grid && count && filterStatus) {
   let update = 0;
   let animations: Animation[] = [];
   let activeCategory = '';
+  let expanded = false;
+  const expand = document.querySelector<HTMLButtonElement>('[data-catalog-expand]');
+  const total = cards.length;
 
   function readUrl() {
     const params = new URLSearchParams(location.search);
     const category = params.get('category');
     activeCategory = categoryButtons.some(item => item.dataset.filter === category) ? category ?? '' : '';
-    return params.get('view') === 'gallery' ? 'grid' : 'list';
+    return params.get('view') === 'list' ? 'list' : 'grid';
   }
 
   function writeUrl(view: string) {
     const url = new URL(location.href);
     if (activeCategory) url.searchParams.set('category', activeCategory);
     else url.searchParams.delete('category');
-    if (view === 'grid') url.searchParams.set('view', 'gallery');
+    if (view === 'list') url.searchParams.set('view', 'list');
     else url.searchParams.delete('view');
     history.replaceState(history.state, '', url);
   }
@@ -54,7 +57,12 @@ if (filters && grid && count && filterStatus) {
     if (!grid || !count || !filterStatus) return;
     const run = ++update;
     animate = animate && motion.matches && 'animate' in Element.prototype;
-    const next = new Set(cards.filter(card => !activeCategory || card.dataset.category === activeCategory));
+    const showAll = expanded || Boolean(activeCategory) || view === 'list';
+    const next = new Set(cards.filter(card => activeCategory ? card.dataset.category === activeCategory : showAll || card.hasAttribute('data-lead')));
+    if (expand) {
+      expand.hidden = showAll || next.size === total;
+      expand.setAttribute('aria-expanded', String(showAll));
+    }
     const visible = cards.filter(card => !card.hidden);
     const starting = new Map(animate ? visible.flatMap(card => {
       const bounds = card.getBoundingClientRect();
@@ -114,8 +122,11 @@ if (filters && grid && count && filterStatus) {
 
   function revealLinkedCard(view: string, fromLink = false) {
     const target = cards.find(card => '#' + card.id === location.hash);
-    if (!target || !activeCategory || target.dataset.category === activeCategory) return false;
-    activeCategory = '';
+    if (!target) return false;
+    const incompatible = activeCategory && target.dataset.category !== activeCategory;
+    if (!incompatible && (expanded || activeCategory || target.hasAttribute('data-lead') || view === 'list')) return false;
+    if (incompatible) activeCategory = '';
+    expanded = true;
     writeUrl(view);
     void render(view, false, false);
     if (fromLink) target.focus({ preventScroll: true });
@@ -123,7 +134,13 @@ if (filters && grid && count && filterStatus) {
     return true;
   }
 
-  filters.hidden = false;
+  filters.inert = false;
+  expand?.addEventListener('click', () => {
+    expanded = true;
+    const view = grid.dataset.layout ?? 'grid';
+    const next = cards.find(card => card.hidden);
+    void render(view, true, true).then(() => next?.querySelector<HTMLButtonElement>('.project-trigger')?.focus());
+  });
   const initialView = readUrl();
   if (!revealLinkedCard(initialView)) void render(initialView, false, false);
   filters.addEventListener('click', event => {
@@ -131,7 +148,7 @@ if (filters && grid && count && filterStatus) {
     if (!button || button.getAttribute('aria-pressed') === 'true') return;
     const category = button.dataset.filter;
     if (category !== undefined) activeCategory = category;
-    const view = button.dataset.view ?? viewButtons.find(item => item.getAttribute('aria-pressed') === 'true')?.dataset.view ?? 'list';
+    const view = button.dataset.view ?? viewButtons.find(item => item.getAttribute('aria-pressed') === 'true')?.dataset.view ?? 'grid';
     writeUrl(view);
     void render(view, true, category !== undefined);
   });
