@@ -38,6 +38,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
     <title>LXST Dev — сайты, веб-сервисы и приложения</title>
   </head>
   <body class="lx-g59">
+    <div class="lx-environment" aria-hidden="true"><div class="lx-field" data-lx-field></div></div>
     <noscript><span class="no-js-flag" hidden></span></noscript>
     <a class="skip" href="#main">К содержанию</a>
     <div class="brand-intro" hidden aria-hidden="true">
@@ -57,7 +58,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
         <a href="#services">Услуги</a>
         {hasContact && <a href="#contact" class="nav-contact">Связаться <Arrow /></a>}
       </nav>
-      <button class="lx-motion header-motion" type="button" data-lx-motion hidden aria-label="Приостановить движение сцены" aria-pressed="false">Ⅱ</button>
+      <button class="lx-motion header-motion" type="button" data-lx-motion hidden aria-label="Пауза движения" aria-pressed="false">Ⅱ</button>
       <a class="header-top" href="#top" aria-label="К началу страницы" data-away hidden><Arrow up /></a>
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -66,9 +67,8 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
       <a href="https://github.com/lxstjxck" aria-label="GitHub" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.2c3-.3 6.1-1.5 6.1-6.7a5 5 0 0 0-1.3-3.5 5 5 0 0 0-.2-3.5S17.8 1.3 15 3a13 13 0 0 0-6 0C6.2 1.3 5.2 1.6 5.2 1.6A5 5 0 0 0 5 5.1a5 5 0 0 0-1.3 3.5c0 5.2 3.1 6.4 6.1 6.7a3 3 0 0 0-.8 2.2V21"/></svg></a>
       {hasContact && <a href={contact.url!} aria-label="Электронная почта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg></a>}
     </aside>
-    <a class="lx-corner" href="#top" aria-label="LXST Dev — главная"></a>
     <main id="main" tabindex="-1">
-      <SceneShowcase />
+      <SceneShowcase projectCount={projects.length} />
       <section class="frame section works" id="projects" tabindex="-1" aria-labelledby="projects-heading">
         <span id="featured" class="legacy-target" aria-hidden="true"></span>
         <div class="section-head"><DisplayTitle id="projects-heading" text="Веб-проекты" /><p>{projects.length} демонстрационных сайтов.</p></div>
@@ -201,6 +201,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
     ))}
     <script>
       import '../scripts/screens';
+      import '../scripts/field';
       import '../scripts/interactions';
       import '../scripts/portfolio';
       import '../scripts/direction';

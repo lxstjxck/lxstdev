@@ -5,7 +5,7 @@ import { path, json } from './shared.mjs';
 import { server, settled } from './browser.mjs';
 
 // Capture evidence in Chromium: WebKit's screenshot helper injects inline styles under strict CSP.
-const output = path('artifacts/g59');
+const output = path('artifacts/g59-typography');
 await mkdir(output, { recursive: true });
 const projects = await json(path('src/data/projects.json'));
 const site = await server(path('dist'), { headers: {
@@ -17,13 +17,31 @@ async function verify(page, screen) {
   assert.equal(views, 1, 'Only the current screen should be visible');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'Horizontal overflow');
 }
+async function verifyField(page) {
+  const size = page.viewportSize();
+  const field = page.locator('[data-lx-field]');
+  assert.equal(await field.evaluate(node => getComputedStyle(node).pointerEvents), 'none');
+  const title = page.locator('[data-lx-panel]:not([hidden]) h2');
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.allSettled(document.getAnimations().map(animation => animation.finished));
+  });
+  const box = await title.boundingBox();
+  for (const [dx, dy] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
+    await page.mouse.move(dx < 0 ? 1 : size.width - 2, dy < 0 ? 1 : size.height - 2);
+    await page.waitForFunction(([dx,dy]) => {
+      const field = document.querySelector('[data-lx-field]');
+      const [x,y] = field.style.translate.split(' ').map(parseFloat);
+      return x * dx > 23 && y * dy > 23;
+    }, [dx,dy]);
+    assert.deepEqual(await title.boundingBox(),box);
+  }
+  await page.locator('html').dispatchEvent('pointerleave');
+  await page.waitForFunction(() => document.querySelector('[data-lx-field]').style.translate === '0px');
+}
+
 async function captureMotion(page) {
   const selector = '[data-lx-panel][data-lx-transition]';
-  const front = page.locator('.lx-foreground');
-  assert.equal(await front.evaluate(node => getComputedStyle(node).pointerEvents), 'none');
-  const wire = page.locator('.lx-front-wire');
-  const pose = await wire.evaluate(node => getComputedStyle(node).transform);
-  await page.waitForFunction(value => getComputedStyle(document.querySelector('.lx-front-wire')).transform !== value, pose);
   await page.evaluate(() => {
     document.querySelectorAll('[data-lx-select]')[1].click();
     for (const panel of document.querySelectorAll('[data-lx-panel][data-lx-transition]')) {
@@ -33,13 +51,13 @@ async function captureMotion(page) {
   assert.equal(await page.locator(selector).count(), 2);
   assert.equal(await page.locator('[data-lx-transition=exiting]').evaluate(el => el.inert), true);
   for (const time of [0,100,200,300,450,650]) {
-    const visibleArt = await page.locator(selector).evaluateAll((panels, time) => {
+    const visibleTitles = await page.locator(selector).evaluateAll((panels, time) => {
       for (const panel of panels) {
         for (const animation of panel.getAnimations({ subtree: true })) animation.currentTime = time;
       }
-      return panels.map(panel => Number(getComputedStyle(panel.querySelector('[data-lx-layer=visual]')).opacity));
+      return panels.map(panel => Number(getComputedStyle(panel.querySelector('[data-lx-layer=title]')).opacity));
     }, time);
-    if (time === 200) assert.ok(visibleArt.every(opacity => opacity > 0 && opacity < 1));
+    if (time === 200) assert.ok(visibleTitles.every(opacity => opacity > 0 && opacity < 1));
     await page.screenshot({caret:'initial',path:path(output,'transition-'+time+'ms.png')});
   }
   await page.evaluate(() => {
@@ -71,7 +89,7 @@ try {
             if (text && window.brandFrames[key].at(-1) !== text) window.brandFrames[key].push(text);
           }
           if (window.brandFrames.intro.length && document.querySelector('.brand-intro')?.hidden) {
-            window.sceneStillAssembling ||= document.querySelector('[data-lx-panel="0"] [data-lx-layer="visual"]')
+            window.sceneStillAssembling ||= document.querySelector('[data-lx-panel="0"] [data-lx-layer="title"]')
               ?.getAnimations().some(animation => animation.playState === 'running') ?? false;
           }
         }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
@@ -93,7 +111,10 @@ try {
       await verify(page,'home');
       const choices = page.locator('[data-lx-select]');
       assert.equal(await choices.count(),3);
-      if (name === 'chromium') await captureMotion(page);
+      if (name === 'chromium') {
+        await verifyField(page);
+        await captureMotion(page);
+      }
       await choices.nth(1).click();
       await page.waitForFunction(() => document.querySelectorAll('[data-lx-panel]:not([hidden])').length===1 && !document.querySelector('[data-lx-panel="1"]').hidden);
       assert.equal(await choices.nth(1).getAttribute('aria-pressed'),'true');
@@ -101,7 +122,7 @@ try {
       await page.waitForFunction(() => document.querySelectorAll('[data-lx-panel]:not([hidden])').length===1 && !document.querySelector('[data-lx-panel="2"]').hidden);
       await page.locator('[data-lx-motion]').click();
       assert.equal(await page.locator('body').getAttribute('data-lx-paused'),'');
-      assert.equal(await page.locator('.lx-cable-0').evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+      assert.equal(await page.locator('[data-lx-field]').evaluate(el=>getComputedStyle(el).translate),'0px');
       if (name === 'chromium') await page.screenshot({caret:'initial',path:path(output,name+'-home.png')});
       await page.locator('nav a[href="#projects"]').click();
       await verify(page,'projects');
@@ -182,18 +203,53 @@ try {
       assert.deepEqual(errors,[]);
       await page.close();
       for (const [width, height] of [[1920,1080],[1440,900],[1280,720],[768,1024],[390,844],[320,568]]) {
-        const mobile = await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+        const mobile = await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch: width < 500});
         await mobile.goto(site.origin);
         await mobile.locator('[data-lx-controls]').waitFor();
         await verify(mobile,'home');
         const visual = await settled(mobile);
         assert.equal(visual.broken,0);
         assert.equal(visual.overflow,false);
-        if (name === 'chromium') await mobile.screenshot({caret:'initial',path:path(output,name+'-'+width+'x'+height+'.png')});
-        await mobile.locator('[data-lx-select="2"]').click();
-        assert.equal(await mobile.locator('[data-lx-panel]:not([hidden])').count(),1);
-        assert.equal(await mobile.locator('.lx-cable-0').evaluate(el=>getComputedStyle(el).animationName),'none');
-        if (name === 'chromium') await mobile.screenshot({caret:'initial',path:path(output,name+'-archive-scene-'+width+'.png')});
+        const stageBox = await mobile.locator('.lx-stage').boundingBox();
+        for (const [index, slug] of ['overlay','planner','archive'].entries()) {
+          await mobile.locator('[data-lx-select]').nth(index).click();
+          const scene = mobile.locator('[data-lx-panel]:not([hidden])');
+          assert.equal(await scene.count(),1);
+          assert.equal(await scene.getAttribute('data-lx-panel'),String(index));
+          const heading = scene.locator('h2 span');
+          const title = await heading.boundingBox();
+          const lines = await heading.evaluate(node => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getClientRects().length;
+          });
+          assert.equal(lines, index === 1 ? 1 : 2, slug + ' title wrapping at ' + width);
+          if (width >= 1280 || width === 390) {
+            const stage = await mobile.locator('.lx-stage').boundingBox();
+            assert.ok(Math.abs(stage.y - stageBox.y) < 2 && Math.abs(stage.height - stageBox.height) < 2, slug + ' moved the frame at ' + width);
+            const foot = await mobile.locator('.lx-stage-foot').boundingBox();
+            assert.ok(foot.y + foot.height <= height + 1, slug + ' footer outside viewport at ' + width);
+          }
+          assert.ok(title.x >= -1 && title.x + title.width <= width + 1, slug + ' title overflow at ' + width);
+          assert.equal(await scene.locator('img,svg:not(a svg)').count(),0);
+          if (width < 500) await mobile.mouse.move(width - 1, height - 1);
+          assert.equal(await mobile.locator('[data-lx-field]').evaluate(el => el.style.translate), '');
+          if (name === 'chromium') {
+            await mobile.mouse.move(2, 2);
+            await mobile.screenshot({caret:'initial', animations:'disabled', path:path(output,slug+'-'+width+'x'+height+'.png')});
+          }
+        }
+        if (width === 320) {
+          await mobile.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+          for (const button of await mobile.locator('[data-lx-select]').all()) {
+            await button.click();
+            assert.ok(await mobile.locator('[data-lx-panel]:not([hidden]) h2 span').evaluate(node => {
+              const range = document.createRange();
+              range.selectNodeContents(node);
+              return [...range.getClientRects()].every(rect => rect.left >= -1 && rect.right <= innerWidth + 1);
+            }), 'Text clipped at 320px / 200%');
+          }
+        }
         await mobile.goto(site.origin+'/#projects');
         await verify(mobile,'projects');
         if (width === 390) {
@@ -205,6 +261,16 @@ try {
           assert.equal(await menu.getAttribute('aria-expanded'), 'false');
         }
         await mobile.close();
+      }
+      if (name === 'chromium') {
+        const touch = await browser.newPage({ viewport: { width:390, height:844 }, hasTouch: true, isMobile: true });
+        await touch.goto(site.origin+'/#top');
+        await touch.locator('[data-lx-controls]').waitFor();
+        assert.equal(await touch.evaluate(() => matchMedia('(pointer: coarse)').matches), true);
+        await touch.touchscreen.tap(370, 310);
+        await touch.mouse.move(380, 810);
+        assert.match(await touch.locator('[data-lx-field]').evaluate(el => getComputedStyle(el).translate), /^(?:none|0px(?: 0px)?)$/);
+        await touch.close();
       }
       const nojs = await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
       await nojs.goto(site.origin);
