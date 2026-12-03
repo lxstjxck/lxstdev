@@ -3,6 +3,7 @@ import '@fontsource-variable/manrope';
 import cyrillicFont from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
 import latinFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/identity.css';
 import { projectCopy } from '../data/project-copy';
 import registry from '../data/projects.json';
 import contact from '../data/contact.json';
@@ -16,6 +17,7 @@ const lead = ['rovnye-ruki-demo', 'russkie-bani-demo', 'chaika-groom-demo', 'dil
 const projects = [...lead.map(slug => allProjects.find(project => project.slug === slug)!), ...allProjects.filter(project => !lead.includes(project.slug))];
 const categories = [...new Set(allProjects.map(project => project.category))];
 const hasContact = Boolean(contact.label && contact.url);
+const hasEmail = hasContact && contact.url?.startsWith('mailto:');
 ---
 
 <!doctype html>
@@ -23,7 +25,7 @@ const hasContact = Boolean(contact.label && contact.url);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2efe7" />
+    <meta name="theme-color" content="#eeefe9" />
     <meta name="description" content="LXST Dev. Независимая разработка сайтов, веб-сервисов и приложений для бизнеса. Демонстрационные сайты и собственные продукты." />
     <link rel="canonical" href="https://dev.lxst.online/" />
     <link rel="preload" href={cyrillicFont} as="font" type="font/woff2" crossorigin="anonymous" />
@@ -34,15 +36,22 @@ const hasContact = Boolean(contact.label && contact.url);
   <body>
     <noscript><span class="no-js-flag" hidden></span></noscript>
     <a class="skip" href="#main">К содержанию</a>
+    <div class="brand-intro" hidden aria-hidden="true">
+      <div class="intro-sign"><span data-intro-text></span><i></i></div>
+    </div>
     <header class="site-shell">
       <div class="site-header frame">
-      <a class="wordmark" href="#top" translate="no" aria-label="LXST Dev, начало страницы">LXST <span>/</span> DEV</a>
+      <a class="wordmark header-mark" href="#top" translate="no" aria-label="LXST Dev, начало страницы">
+        <span class="mark-final" aria-hidden="true">LXST <b>/</b> DEV</span>
+        <span class="mark-typing" data-brand-type aria-hidden="true" hidden></span>
+        <i class="mark-caret" aria-hidden="true"></i>
+      </a>
       <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" data-nav-toggle hidden>Меню <span aria-hidden="true"></span></button>
       <nav class="site-navigation" id="primary-navigation" aria-label="Основная навигация">
         <a href="#projects">Проекты</a>
         <a href="#products">Разработки</a>
         <a href="#services">Услуги</a>
-        {hasContact && <a href="#contact">Контакты</a>}
+        {hasContact && <a href="#contact" class="nav-contact">Связаться <Arrow /></a>}
       </nav>
       <a class="header-top" href="#top" aria-label="К началу страницы" data-away hidden><Arrow up /></a>
       </div>
@@ -52,14 +61,27 @@ const hasContact = Boolean(contact.label && contact.url);
       <section class="frame hero" aria-labelledby="headline">
         <div class="hero-copy">
           <h1 id="headline">Сайты, сервисы<br />и приложения<span>.</span></h1>
-          <p>Разрабатываю цифровые продукты — от идеи до запуска.</p>
-          <a class="button primary magnetic-cta" href="#projects" data-magnet><span class="magnet-surface">Смотреть проекты <Arrow down /></span></a>
+          <p>Проектирую и запускаю цифровые продукты для бизнеса.</p>
+          <div class="hero-actions">
+            {hasContact && <a class="button primary contact-action" href="#contact">Обсудить проект <Arrow /></a>}
+            <a class="button magnetic-cta hero-projects" href="#projects" data-magnet><span class="magnet-surface">Смотреть проекты <Arrow down /></span></a>
+          </div>
         </div>
-        <figure class="hero-figure">
-          <img src="/editorial/diligent-detail.webp" width="820" height="470" alt="Интерактивная схема осмотра автомобиля с выбранной деталью" fetchpriority="high" />
-          <figcaption>Схема осмотра автомобиля</figcaption>
-        </figure>
-        <div class="brand-intro" hidden aria-hidden="true"><span data-intro-text></span><i></i></div>
+        <div class="workspace" data-workspace role="group" aria-label="Фрагменты разработанных интерфейсов">
+          <div class="workspace-wash" aria-hidden="true"></div>
+          <figure class="workspace-frame workspace-site">
+            <img src="/editorial/hero-site.webp" width="720" height="340" alt="Фрагмент сайта услуг с фотографией и пунктами меню" fetchpriority="high" />
+            <figcaption>Сайт</figcaption>
+          </figure>
+          <figure class="workspace-frame workspace-service">
+            <img src="/editorial/hero-service.webp" width="660" height="400" alt="Холст веб-редактора с текстовым слоем и панелью свойств" decoding="async" />
+            <figcaption>Веб-сервис</figcaption>
+          </figure>
+          <figure class="workspace-frame workspace-app">
+            <img src="/editorial/hero-app.webp" width="360" height="374" alt="Виджеты задач и календаря в приложении Windows" decoding="async" />
+            <figcaption>Приложение</figcaption>
+          </figure>
+        </div>
       </section>
       <section class="frame section works" id="projects" tabindex="-1" aria-labelledby="projects-heading">
         <span id="featured" class="legacy-target" aria-hidden="true"></span>
@@ -86,7 +108,7 @@ const hasContact = Boolean(contact.label && contact.url);
                     <h3><span data-project-title>{name}</span><button type="button" class="project-trigger" data-open-gallery={project.slug} data-gallery-button hidden>{name}<span class="sr-only"> — снимки проекта</span></button></h3>
                     <p>{detail}</p>
                   </div>
-                  <a class="text-link project-link" href={project.portfolioUrl} data-clean-url={project.url} rel="noreferrer">Демо<span class="sr-only"> — {name}</span> <Arrow /></a>
+                  <a class="text-link project-link" href={project.portfolioUrl} data-clean-url={project.url} rel="noreferrer">Открыть проект<span class="sr-only"> — {name}</span> <Arrow /></a>
                 </div>
               </article>
             );
@@ -130,9 +152,26 @@ const hasContact = Boolean(contact.label && contact.url);
           {services.map(service => <article><h3>{service.title}</h3><p>{service.description}</p></article>)}
         </div>
       </section>
-      {hasContact && <section class="frame section" id="contact" tabindex="-1" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Контакты</h2>
-        <a class="text-link" href={contact.url!}>{contact.label} <Arrow /></a>
+      {hasContact && <section class="section contact-band" id="contact" tabindex="-1" aria-labelledby="contact-heading">
+        <div class="frame contact-inner">
+          <div>
+            <h2 id="contact-heading">Обсудим ваш проект?</h2>
+            <p>Расскажите о задаче и о том, какой результат хотите получить.</p>
+            <a class="text-link contact-link" href={contact.url!} rel="noreferrer" data-contact-link>{contact.label} <Arrow /></a>
+          </div>
+          {hasEmail && (
+            <form class="contact-form" data-contact-form hidden>
+              <p id="contact-help">Форма откроет черновик письма в вашем почтовом приложении.</p>
+              <div class="contact-fields">
+                <label>Имя<input name="name" autocomplete="name" required maxlength="70" /></label>
+                <label>Ваш email<input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
+                <label class="contact-message">О проекте<textarea name="message" rows="3" required maxlength="600"></textarea></label>
+              </div>
+              <button type="submit" class="button primary contact-action" aria-describedby="contact-help">Открыть черновик <Arrow /></button>
+              <p class="contact-status" role="status"></p>
+            </form>
+          )}
+        </div>
       </section>}
     </main>
     <footer class="frame footer">
@@ -154,7 +193,7 @@ const hasContact = Boolean(contact.label && contact.url);
             <p>{projectCopy[project.slug][1]}</p>
             <ul>{project.features.map(feature => <li>{feature}</li>)}</ul>
           </div>
-          <a class="button primary" href={project.portfolioUrl} data-clean-url={project.url} rel="noreferrer">Открыть сайт <Arrow /></a>
+          <a class="button primary" href={project.portfolioUrl} data-clean-url={project.url} rel="noreferrer">Открыть проект <Arrow /></a>
         </div>
         <div class="gallery-controls" role="group" aria-label="Снимки проекта">
           {project.images.gallery.map((image, index) => (
@@ -178,6 +217,7 @@ const hasContact = Boolean(contact.label && contact.url);
       import '../scripts/interactions';
       import '../scripts/portfolio';
       import '../scripts/direction';
+      import '../scripts/identity';
     </script>
   </body>
 </html>

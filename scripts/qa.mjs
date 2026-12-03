@@ -14,7 +14,8 @@ const galleries = continuation ? projects.filter(project => changeEvidence[proje
 assert.ok(projects.length > 0, 'Портфолио пусто');
 assert.equal(new Set(projects.map(item => item.slug)).size, projects.length);
 assert.equal(new Set(projects.map(item => item.url)).size, projects.length);
-const output = path('artifacts/portfolio');
+const identity = process.argv.includes('--identity');
+const output = path(identity ? 'artifacts/ux-refinement/suite' : 'artifacts/portfolio');
 const base = path('dist');
 const report = { checkedAt: stamp(), projects: projects.length, viewports: [], galleries: [], links: [] };
 await mkdir(output, { recursive: true });
@@ -168,6 +169,6 @@ const restored = unzipSync(archive);
 assert.equal(Object.keys(restored).length, Object.keys(entries).length);
 for (const [file, data] of Object.entries(entries)) assert.equal(sha(restored[file]), sha(data));
 import { writeFile } from 'node:fs/promises';
-await writeFile(path('artifacts/lxst-dev-art-direction.zip'), archive);
-await save(path('artifacts/portfolio-qa.json'), { ...report, status: 'PASS', bytes, archiveBytes: archive.length, archiveSha256: sha(archive) });
+await writeFile(path(identity ? 'artifacts/lxst-dev-ux.zip' : 'artifacts/lxst-dev-art-direction.zip'), archive);
+await save(path(identity ? 'artifacts/ux-refinement/portfolio-qa.json' : 'artifacts/portfolio-qa.json'), { ...report, status: 'PASS', bytes, archiveBytes: archive.length, archiveSha256: sha(archive) });
 console.log('PASS', { projects: projects.length, viewports: report.viewports.length, galleries: report.galleries.length, bytes, archive: archive.length });
