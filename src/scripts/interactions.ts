@@ -38,8 +38,9 @@ if (header && nav && toggle && progress && topLink) {
     if (scrollY > innerHeight || document.activeElement === topLink) topLink.removeAttribute('data-away');
     else topLink.setAttribute('data-away', '');
     const readingLine = headerSize + Math.min(180, innerHeight * .24);
-    let active = '';
-    for (const section of sections) {
+    const screen = document.body.dataset.lxScreen;
+    let active = screen && screen !== 'home' ? screen : '';
+    for (const section of screen ? [] : sections) {
       if (section.getBoundingClientRect().top > readingLine) break;
       active = section.id === 'featured' ? 'projects' : section.id;
     }
@@ -96,7 +97,8 @@ if (header && nav && toggle && progress && topLink) {
     if (!link || link.classList.contains('skip') || link.hasAttribute('data-open-gallery')) return;
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
-    if (motion.matches) {
+    if (root.hasAttribute('data-lx-view-switch')) clearAnchorMotion();
+    else if (motion.matches) {
       clearTimeout(anchorTimer);
       anchorTarget = link.hash;
       root.setAttribute('data-anchor-motion', '');
