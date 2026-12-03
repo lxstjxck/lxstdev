@@ -68,7 +68,6 @@ const scenes = [
   </div>
   <div class="lx-stage-foot">
     <span>НЕЗАВИСИМАЯ РАЗРАБОТКА / LXST DEV</span>
-    <button class="lx-motion" type="button" data-lx-motion hidden aria-pressed="false">Пауза анимации</button>
     <a href="#projects">Все работы <Arrow down /></a>
   </div>
   <p class="sr-only" aria-live="polite" data-lx-announcement></p>
@@ -77,7 +76,7 @@ const scenes = [
 body.lx-g59 {
   --bg:#0c0c0b; --text:#eae9e4; --muted:#b7b7b0; --line:#54544e; --surface:#1d1d1a;
   --accent:#f2df63; --accent-light:#f2df63; --dark:#121211; color-scheme:dark;
-  --gutter:clamp(1rem, 8vw, 9rem); --header-offset:8rem;
+  --gutter:clamp(1rem, 8vw, 9rem);
   background:var(--bg); isolation:isolate;
 }
 .lx-g59 .lx-environment {position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#0b0b0a}
@@ -99,7 +98,7 @@ body.lx-g59 {
 .lx-g59 .header-top {position:absolute;right:0;bottom:.8rem;border-radius:0}
 .lx-g59 .brand-intro {background:#0b0b0a;color:#eee}
 .lx-g59 .brand-intro::before {background:none}
-.lx-g59 .lx-showcase {width:min(80%, 85rem);margin-inline:auto;min-height:calc(100svh - 7rem);display:flex;flex-direction:column;justify-content:center;padding-block:.65rem 1.25rem}
+.lx-g59 .lx-showcase {width:min(80%, 85rem);margin-inline:auto;min-height:calc(100svh - var(--header-offset));display:flex;flex-direction:column;justify-content:center;padding-block:.65rem 1.25rem}
 .lx-g59 .lx-stage {position:relative;isolation:isolate;min-height:clamp(24rem,54vh,43rem);overflow:clip;background:#343431;border:1px solid #73736a}
 .lx-g59 .lx-panel {position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;isolation:isolate;padding:clamp(1.2rem,4vw,4rem);gap:clamp(.8rem,2vw,2rem)}
 .lx-g59 .lx-scene-back {position:absolute;inset:0;z-index:-1;overflow:hidden;background:#3a3b36;color:#b9b9ae}
@@ -162,11 +161,10 @@ body.lx-g59 {
   .lx-g59 .project-grid:not([data-layout=list]) .project {grid-column:span 6}
 }
 @media(max-width:42rem) {
-  .lx-g59 {--header-offset:7rem}
   .lx-g59 .site-header {min-height:6rem}
   .lx-g59 .site-navigation {gap:.15rem .75rem}
   .lx-g59 .site-navigation a {font-size:.78rem}
-  .lx-g59 .lx-showcase {min-height:calc(100svh - 6rem);width:calc(100% - 1.2rem)}
+  .lx-g59 .lx-showcase {min-height:calc(100svh - var(--header-offset));width:calc(100% - 1.2rem)}
   .lx-g59 .lx-stage {min-height:clamp(29rem,65svh,37rem)}
   .lx-g59 .lx-panel {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:center;gap:1rem;padding:1.15rem}
   .lx-g59 .lx-scene-copy h2 {font-size:clamp(2.4rem,10vw,4.2rem)}
@@ -188,6 +186,38 @@ body.lx-g59 {
   .lx-g59 .lx-cable {animation:none!important}
   .lx-g59 :is(.lx-choice,.site-navigation a,.card-image) {transition:none!important;scale:1!important}
 }
+
+.lx-g59:not([data-lx-ready]) .lx-cable {animation-play-state:paused}
+.lx-g59[data-lx-screen=home] .footer {display:none}
+.lx-g59[data-lx-screen] main > .section:not([hidden]) {min-height:calc(100svh - var(--header-offset) - 6rem)}
+.lx-g59 .header-motion {position:absolute;left:0;bottom:.8rem;justify-content:center;min-width:2.75rem;border:1px solid var(--line);font-size:1.05rem}
+.lx-g59 .header-motion:hover {border-color:var(--accent)}
+.lx-g59 .lx-stage-foot > span {letter-spacing:.025em}
+.lx-g59 .project-grid:not([data-layout=list]) .project + .project {margin-top:0}
+@media(min-width:54.01rem) {
+  .lx-g59 .works {display:grid;grid-template-columns:minmax(8rem,10.5rem) minmax(0,1fr);column-gap:1rem;align-items:start}
+  .lx-g59 .works .section-head {grid-column:1/-1}
+  .lx-g59 .works .legacy-target,.lx-g59 .works .sr-only {position:absolute}
+  .lx-g59 .catalog-tool {grid-column:1;align-items:stretch;flex-direction:column;justify-content:flex-start;gap:1rem;margin:0}
+  .lx-g59 .catalog-tool .filters {display:grid;gap:.1rem}
+  .lx-g59 .catalog-tool .filter {text-align:left;padding:.45rem .6rem;border-color:transparent;font-size:.81rem}
+  .lx-g59 .filter-indicator {display:none}
+  .lx-g59 .catalog-tool .filter[aria-pressed=true] {border-left:2px solid var(--accent);background:#292921}
+  .lx-g59 .catalog-tool .view-switch {flex-wrap:wrap}
+  .lx-g59 .project-grid {grid-column:2}
+  .lx-g59 .catalog-end {grid-column:2}
+}
+@media(max-width:34rem) {
+  .lx-g59 .header-motion {position:static;order:1}
+  .lx-g59 .project-grid:not([data-layout=list]) {display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .lx-g59 .project-grid:not([data-layout=list]) .project {grid-column:span 6}
+  .lx-g59 .project-grid:not([data-layout=list]) .project-copy {padding:.4rem}
+  .lx-g59 .project-grid:not([data-layout=list]) .project-copy h3 {font-size:.92rem}
+  .lx-g59 .project-grid:not([data-layout=list]) .project-link {font-size:.7rem;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce) {
+  .lx-g59 .site-navigation a::after {transition:none!important}
+}
 </style>
 <script>
   const stage = document.querySelector<HTMLElement>('[data-lx-stage]');
@@ -196,7 +226,7 @@ body.lx-g59 {
     const controls = stage.querySelector<HTMLElement>('[data-lx-controls]');
     const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-lx-select]')];
     const announce = stage.querySelector<HTMLElement>('[data-lx-announcement]');
-    const pause = stage.querySelector<HTMLButtonElement>('[data-lx-motion]');
+    const pause = document.querySelector<HTMLButtonElement>('[data-lx-motion]');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let active = 0;
     let version = 0;
@@ -220,7 +250,9 @@ body.lx-g59 {
       if (pause) {
         pause.hidden = reduce.matches;
         pause.setAttribute('aria-pressed',String(paused));
-        pause.textContent = paused ? 'Возобновить анимацию' : 'Пауза анимации';
+        pause.setAttribute('aria-label', paused ? 'Возобновить движение сцены' : 'Приостановить движение сцены');
+        pause.title = paused ? 'Возобновить движение' : 'Приостановить движение';
+        pause.textContent = paused ? '▶' : 'Ⅱ';
       }
       if (paused || reduce.matches) settle();
     }
@@ -259,6 +291,7 @@ body.lx-g59 {
       }
       void Promise.allSettled(animations.map(a => a.finished)).then(() => { if (run===version) settle(); });
     }
+    document.body.setAttribute('data-lx-ready','');
     controls?.removeAttribute('hidden');
     buttons.forEach((button,index) => {
       button.addEventListener('click',() => select(index));
