@@ -10,6 +10,7 @@ import contact from '../data/contact.json';
 import { products, services } from '../data/editorial';
 import type { Project } from '../types';
 import Arrow from '../components/Arrow.astro';
+import SceneShowcase from '../components/SceneShowcase.astro';
 
 
 const allProjects = registry as Project[];
@@ -25,7 +26,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#eeefe9" />
+    <meta name="theme-color" content="#0c0c0b" />
     <meta name="description" content="LXST Dev. Независимая разработка сайтов, веб-сервисов и приложений для бизнеса. Демонстрационные сайты и собственные продукты." />
     <link rel="canonical" href="https://dev.lxst.online/" />
     <link rel="preload" href={cyrillicFont} as="font" type="font/woff2" crossorigin="anonymous" />
@@ -33,7 +34,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>LXST Dev — сайты, веб-сервисы и приложения</title>
   </head>
-  <body>
+  <body class="lx-g59">
     <noscript><span class="no-js-flag" hidden></span></noscript>
     <a class="skip" href="#main">К содержанию</a>
     <div class="brand-intro" hidden aria-hidden="true">
@@ -58,31 +59,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
     <main id="main" tabindex="-1">
-      <section class="frame hero" aria-labelledby="headline">
-        <div class="hero-copy">
-          <h1 id="headline">Сайты, сервисы<br />и приложения<span>.</span></h1>
-          <p>Проектирую и запускаю цифровые продукты для бизнеса.</p>
-          <div class="hero-actions">
-            {hasContact && <a class="button primary contact-action" href="#contact">Обсудить проект <Arrow /></a>}
-            <a class="button magnetic-cta hero-projects" href="#projects" data-magnet><span class="magnet-surface">Смотреть проекты <Arrow down /></span></a>
-          </div>
-        </div>
-        <div class="workspace" data-workspace role="group" aria-label="Фрагменты разработанных интерфейсов">
-          <div class="workspace-wash" aria-hidden="true"></div>
-          <figure class="workspace-frame workspace-site">
-            <img src="/editorial/hero-site.webp" width="720" height="340" alt="Фрагмент сайта услуг с фотографией и пунктами меню" fetchpriority="high" />
-            <figcaption>Сайт</figcaption>
-          </figure>
-          <figure class="workspace-frame workspace-service">
-            <img src="/editorial/hero-service.webp" width="660" height="400" alt="Холст веб-редактора с текстовым слоем и панелью свойств" decoding="async" />
-            <figcaption>Веб-сервис</figcaption>
-          </figure>
-          <figure class="workspace-frame workspace-app">
-            <img src="/editorial/hero-app.webp" width="360" height="374" alt="Виджеты задач и календаря в приложении Windows" decoding="async" />
-            <figcaption>Приложение</figcaption>
-          </figure>
-        </div>
-      </section>
+      <SceneShowcase />
       <section class="frame section works" id="projects" tabindex="-1" aria-labelledby="projects-heading">
         <span id="featured" class="legacy-target" aria-hidden="true"></span>
         <div class="section-head"><h2 id="projects-heading">Веб-проекты</h2><p>{projects.length} демонстрационных сайтов.</p></div>
