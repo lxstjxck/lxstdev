@@ -5,6 +5,7 @@ import { chromium, firefox, webkit } from 'playwright';
 import { path, json } from './shared.mjs';
 import { server, settled } from './browser.mjs';
 import { verifyCursor } from './qa-cursor.mjs';
+import { startContactFixture, verifyContact } from './qa-contact.mjs';
 
 // Capture evidence in Chromium: WebKit's screenshot helper injects inline styles under strict CSP.
 const output = path('artifacts/g59-typography');
@@ -13,7 +14,7 @@ const projects = await json(path('src/data/projects.json'));
 const fieldPath = '/art/backgrounds/field.webp';
 const hasField = existsSync(path('public' + fieldPath));
 const site = await server(path('dist'), { headers: {
-  'Content-Security-Policy': "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+  'Content-Security-Policy': "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
 }});
 async function verify(page, screen) {
   await page.waitForFunction(value => document.body.dataset.lxScreen === value, screen);
@@ -74,7 +75,9 @@ async function captureMotion(page) {
   await page.waitForFunction(() => document.querySelectorAll('[data-lx-panel]:not([hidden])').length === 1 && !document.querySelector('[data-lx-panel="0"]').hidden);
 }
 
+let contactFixture;
 try {
+  contactFixture = await startContactFixture(site.origin);
   for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     if (process.argv[2] && process.argv[2] !== name) continue;
     const browser = await engine.launch();
@@ -190,31 +193,6 @@ try {
       await page.locator('nav a[href="#contact"]').click();
       await verify(page,'contact');
       assert.equal(await page.locator('[data-contact-link]').count(),1);
-      await page.evaluate(() => document.addEventListener('click', event => {
-        const link = event.target.closest('a[href^="mailto:"]');
-        if (link) {
-          document.body.dataset.testDraft = link.href;
-          event.preventDefault();
-        }
-      }, true));
-      const form = page.locator('[data-contact-form]');
-      await form.locator('input').first().fill('QA LXST');
-      const email = form.locator('input[type=email]');
-      const note = form.locator('textarea');
-      await email.fill('invalid');
-      await note.fill('Release test');
-      await form.locator('[type=submit]').click();
-      assert.equal(await email.evaluate(input => input.validity.typeMismatch), true);
-      assert.equal(await page.locator('body').getAttribute('data-test-draft'), null);
-      await email.fill('qa@example.test');
-      await note.fill('   ');
-      await form.locator('[type=submit]').click();
-      assert.equal(await note.evaluate(input => input === document.activeElement), true);
-      await note.fill('Release test');
-      await form.locator('[type=submit]').click();
-      const draft = new URL(await page.locator('body').getAttribute('data-test-draft'));
-      assert.equal(draft.pathname, 'lxstjack@gmail.com');
-      assert.match(draft.searchParams.get('body'), /qa@example\.test[\s\S]+Release test/);
       await page.locator('.header-mark').click();
       await verify(page,'home');
       assert.equal(fieldRequests, initialFieldRequests, 'Navigation re-requested the shared field');
@@ -296,8 +274,9 @@ try {
       assert.equal(await nojs.locator('#products').isVisible(),true);
       assert.equal(await nojs.locator('[data-contact-link]').isVisible(),true);
       await nojs.close();
+      await verifyContact(browser, site.origin, contactFixture, name);
       if (name === 'chromium') await verifyCursor(browser, site.origin);
       console.log(name + ': PASS');
     } finally { await browser.close(); }
   }
-} finally { site.close(); }
+} finally { site.close(); await contactFixture?.close(); }

@@ -22,3 +22,7 @@
 /scripts/demo-release.mjs
 /scripts/inventory.mjs
 /scripts/pagey-release.mjs
+__pycache__/
+*.sqlite3
+*.sqlite3-*
+!/server/contact/.env.example

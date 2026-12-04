@@ -1,0 +1,24 @@
+[Unit]
+Description=LXST Dev contact SMTP worker
+Wants=network-online.target
+After=network-online.target lxst-contact.service
+
+[Service]
+User=lxst-contact
+Group=lxst-contact
+WorkingDirectory=/opt/lxst-contact
+EnvironmentFile=/etc/lxst-contact/smtp.env
+StateDirectory=lxst-contact
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/lxst-contact/venv/bin/python -m server.contact.worker serve
+Restart=on-failure
+RestartSec=15s
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

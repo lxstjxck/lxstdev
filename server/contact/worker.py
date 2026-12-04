@@ -1,0 +1,119 @@
+"""SMTP transport and retry worker. Never logs a message or recipient."""
+import argparse
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.message import EmailMessage
+import json
+import logging
+import os
+import smtplib
+import ssl
+import time
+
+from .store import Store
+from .validation import OPTIONS, email_valid
+
+TO = "lxstjack@gmail.com"
+TIMEOUT = 15
+LOG = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class SMTP:
+    host: str
+    port: int
+    user: str
+    password: str
+
+
+def build_message(record, sender):
+    data = json.loads(record["payload"])
+    email = EmailMessage()
+    email["From"] = sender
+    email["To"] = TO
+    email["Subject"] = f'[LXST / DEV] Новая заявка — #{record["id"]}'
+    email["Message-ID"] = f'<{record["id"]}@dev.lxst.online>'
+    if data["contact_method"] == "email" and email_valid(data["contact_value"]):
+        email["Reply-To"] = data["contact_value"]
+    rows = [
+        ("Номер заявки", record["id"]),
+        ("Дата", datetime.fromtimestamp(record["created"], timezone.utc).isoformat()),
+        ("Имя", data["name"]),
+        ("Способ связи", "Email" if data["contact_method"] == "email" else "Telegram"),
+        ("Контакт", data["contact_value"]),
+        ("Компания", data["company"]),
+        ("Тип разработки", ", ".join(OPTIONS["projectTypes"][key] for key in data["project_types"])),
+        ("Описание задачи", data["message"]),
+        ("Сайт и референсы", data["references"]),
+        ("Бюджет", OPTIONS["budgets"].get(data["budget"])),
+        ("Сроки", OPTIONS["deadlines"].get(data["deadline"])),
+    ]
+    email.set_content("Новая заявка с dev.lxst.online\n\n"
+                      + "\n".join(f"{label}: {value or 'Не указано'}" for label,value in rows), charset="utf-8")
+    return email
+
+
+def deliver(record, settings, *, smtp_factory=smtplib.SMTP):
+    email = build_message(record, settings.user)
+    with smtp_factory(settings.host, settings.port, timeout=TIMEOUT) as client:
+        client.ehlo()
+        client.starttls(context=ssl.create_default_context())
+        client.ehlo()
+        client.login(settings.user, settings.password)
+        client.send_message(email, from_addr=settings.user, to_addrs=[TO])
+
+
+def run_once(store, send, *, clock=time.time):
+    record = store.claim(int(clock()))
+    if record is None:
+        return False
+    error = None
+    try:
+        send(record)
+    except TimeoutError:
+        error = "smtp-timeout"
+    except ssl.SSLError:
+        error = "smtp-tls"
+    except smtplib.SMTPAuthenticationError:
+        error = "smtp-auth"
+    except smtplib.SMTPException:
+        error = "smtp-rejected-or-uncertain"
+    except OSError:
+        error = "smtp-network-or-uncertain"
+    store.complete(record, int(clock()), error)
+    LOG.info("contact id=%s attempt=%d result=%s", record["id"], record["attempts"], error or "smtp-accepted")
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("serve", "status", "cleanup"))
+    args = parser.parse_args()
+    store = Store(os.environ["CONTACT_DB"])
+    if args.command == "status":
+        print(json.dumps(store.counts(), sort_keys=True))
+        return
+    retention = int(os.environ["CONTACT_RETENTION_DAYS"])
+    if not 1 <= retention <= 365:
+        raise RuntimeError("Invalid retention")
+    if args.command == "cleanup":
+        print(store.cleanup(int(time.time()), retention))
+        return
+    config = SMTP(os.environ["SMTP_HOST"], int(os.environ["SMTP_PORT"]), os.environ["SMTP_USER"],
+                  os.environ["SMTP_PASSWORD"])
+    if (os.environ["SMTP_SECURITY"] != "starttls" or not email_valid(config.user) or not config.password
+            or os.environ["CONTACT_TO"] != TO):
+        raise RuntimeError("Invalid SMTP configuration")
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    clean_at = 0
+    while True:
+        now = int(time.time())
+        if now >= clean_at:
+            store.cleanup(now, retention)
+            clean_at = now + 3600
+        if not run_once(store, lambda record: deliver(record, config)):
+            time.sleep(15)
+
+
+if __name__ == "__main__":
+    main()

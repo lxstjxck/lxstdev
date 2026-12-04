@@ -97,38 +97,4 @@ if (workspace) {
   window.addEventListener('pagehide', reset);
 }
 
-const mailForm = document.querySelector<HTMLFormElement>('[data-contact-form]');
-const mailLink = document.querySelector<HTMLAnchorElement>('[data-contact-link]');
-const mailStatus = mailForm?.querySelector<HTMLElement>('.contact-status');
-if (mailForm && mailLink && mailStatus && mailLink.protocol === 'mailto:') {
-  mailForm.hidden = false;
-  const recipient = mailLink.href.split('?')[0];
-  const draft = document.createElement('a');
-  draft.hidden = true;
-  mailForm.append(draft);
-  mailForm.addEventListener('input', () => { mailStatus.textContent = ''; });
-  mailForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(mailForm);
-    const name = String(data.get('name') ?? '').trim();
-    const reply = String(data.get('email') ?? '').trim();
-    const note = String(data.get('message') ?? '').trim();
-    if (!name || !reply || !note) {
-      mailStatus.textContent = 'Заполните все поля, чтобы подготовить письмо.';
-      for (const field of mailForm.elements) {
-        if ((field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) && !field.value.trim()) {
-          field.focus();
-          break;
-        }
-      }
-      return;
-    }
-    const subject = 'Проект для LXST Dev';
-    const body = 'Имя: ' + name + '\r\nEmail для ответа: ' + reply + '\r\n\r\n' + note;
-    draft.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    mailStatus.textContent = 'Черновик готов. Если почтовое приложение не открылось, воспользуйтесь ссылкой на адрес.';
-    draft.click();
-  });
-}
-
 export {};

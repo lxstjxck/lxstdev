@@ -17,3 +17,7 @@ npm run qa
 Веб-корень — содержимое `dist`. `npm run qa` проверяет сборку и сохраняет локальный ZIP. Основные правила оформления описаны в [DESIGN.md](DESIGN.md).
 
 Проверка сцен, навигации и галерей запускается командой `npm run qa:g59` после сборки. Для охвата трёх движков установите браузеры командой `npx playwright install chromium firefox webkit`.
+
+## Контактная система
+
+Astro собирает статический интерфейс. Отдельный Python 3.12 API принимает заявки в SQLite, а worker доставляет их по SMTP с STARTTLS. `npm run qa:g59` требует локальный Python для изолированного API-стенда. Серверные тесты запускаются командой `python -m unittest discover -s server/contact/tests -v`. [Настройка, защита данных и откат](docs/contact-deployment.md).

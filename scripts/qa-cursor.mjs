@@ -144,11 +144,11 @@ export async function verifyCursor(browser, origin) {
     await navigate('contact');
     await sweep(190, 330, 510, 420);
     await snap('section-contact');
-    await page.locator('[data-contact-form] input').first().hover();
+    await page.locator('[data-contact-form] [name=name]').hover();
     await empty();
-    await page.locator('[data-contact-form] input').first().click();
+    await page.locator('[data-contact-form] [name=name]').click();
     await page.keyboard.type('QA');
-    assert.equal(await page.locator('[data-contact-form] input').first().inputValue(), 'QA');
+    assert.equal(await page.locator('[data-contact-form] [name=name]').inputValue(), 'QA');
     await empty();
     await sweep(235, 402, 490, 440);
     await page.emulateMedia({ reducedMotion: 'reduce' });

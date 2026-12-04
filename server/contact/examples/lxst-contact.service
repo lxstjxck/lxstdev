@@ -1,0 +1,23 @@
+[Unit]
+Description=LXST Dev contact API
+After=network.target
+
+[Service]
+User=lxst-contact
+Group=lxst-contact
+WorkingDirectory=/opt/lxst-contact
+EnvironmentFile=/etc/lxst-contact/app.env
+StateDirectory=lxst-contact
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/lxst-contact/venv/bin/gunicorn --bind 127.0.0.1:4107 --workers 1 --threads 4 'server.contact.app:from_env()'
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

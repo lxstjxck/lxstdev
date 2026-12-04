@@ -1,0 +1,84 @@
+---
+import options from '../data/contact-options.json';
+
+const questions = {
+  name: 'Как к вам обращаться?',
+  contact: 'Как с вами связаться?',
+  company: 'Название компании или проекта',
+  types: 'Что необходимо разработать?',
+  message: 'Расскажите о вашей задаче',
+  references: 'Есть ли действующий сайт или примеры?',
+  budget: 'На какой бюджет рассчитываете?',
+  deadline: 'Когда необходимо завершить проект?'
+};
+---
+<form class="contact-form" method="post" action="/api/contact" data-contact-form aria-labelledby="contact-heading">
+  <input type="hidden" name="consent_version" value={options.policyVersion} />
+  <div hidden><label>Оставьте поле пустым <input name="website_confirm" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="contact-question">
+    <label for="contact-name"><span aria-hidden="true">01</span>{questions.name}</label>
+    <input id="contact-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="error-name" />
+    <p class="contact-error" id="error-name" data-error="name" hidden></p>
+  </div>
+  <fieldset class="contact-question" aria-describedby="error-contact_method">
+    <legend><span aria-hidden="true">02</span>{questions.contact}</legend>
+    <div class="contact-choices">
+      <label><input type="radio" name="contact_method" value="email" required checked />Email</label>
+      <label><input type="radio" name="contact_method" value="telegram" required />Telegram</label>
+    </div>
+    <p class="contact-error" id="error-contact_method" data-error="contact_method" hidden></p>
+    <label for="contact-value" data-contact-value-label>Email или публичный Telegram</label>
+    <input id="contact-value" name="contact_value" type="text" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-hint error-contact_value" />
+    <p id="contact-hint" class="contact-hint">Укажите email, @username или ссылку t.me.</p>
+    <p class="contact-error" id="error-contact_value" data-error="contact_value" hidden></p>
+  </fieldset>
+  <div class="contact-question">
+    <label for="contact-company"><span aria-hidden="true">03</span>{questions.company}<small>Необязательно</small></label>
+    <input id="contact-company" name="company" autocomplete="organization" maxlength="160" aria-describedby="error-company" />
+    <p class="contact-error" id="error-company" data-error="company" hidden></p>
+  </div>
+  <fieldset class="contact-question" aria-describedby="contact-types-hint error-project_types">
+    <legend><span aria-hidden="true">04</span>{questions.types}</legend>
+    <p class="contact-hint" id="contact-types-hint">Выберите хотя бы один вариант.</p>
+    <div class="contact-choices">
+      {Object.entries(options.projectTypes).map(([key, title]) => (
+        <label><input type="checkbox" name="project_types" value={key} />{title}</label>
+      ))}
+    </div>
+    <p class="contact-error" id="error-project_types" data-error="project_types" hidden></p>
+  </fieldset>
+  <div class="contact-question">
+    <label for="contact-message"><span aria-hidden="true">05</span>{questions.message}</label>
+    <p class="contact-hint" id="contact-message-hint">Чем занимается ваш проект, что необходимо разработать и какой результат вы хотите получить?</p>
+    <textarea id="contact-message" name="message" rows="5" maxlength="4000" required aria-describedby="contact-message-hint error-message"></textarea>
+    <p class="contact-error" id="error-message" data-error="message" hidden></p>
+  </div>
+  <div class="contact-question">
+    <label for="contact-references"><span aria-hidden="true">06</span>{questions.references}<small>Необязательно</small></label>
+    <textarea id="contact-references" name="references" rows="2" maxlength="1500" aria-describedby="error-references"></textarea>
+    <p class="contact-error" id="error-references" data-error="references" hidden></p>
+  </div>
+  <div class="contact-question">
+    <label for="contact-budget"><span aria-hidden="true">07</span>{questions.budget}<small>Необязательно</small></label>
+    <select id="contact-budget" name="budget" aria-describedby="error-budget">
+      <option value="">Не указано</option>
+      {Object.entries(options.budgets).map(([key, title]) => <option value={key}>{title}</option>)}
+    </select>
+    <p class="contact-error" id="error-budget" data-error="budget" hidden></p>
+  </div>
+  <div class="contact-question">
+    <label for="contact-deadline"><span aria-hidden="true">08</span>{questions.deadline}<small>Необязательно</small></label>
+    <select id="contact-deadline" name="deadline" aria-describedby="error-deadline">
+      <option value="">Не указано</option>
+      {Object.entries(options.deadlines).map(([key, title]) => <option value={key}>{title}</option>)}
+    </select>
+    <p class="contact-error" id="error-deadline" data-error="deadline" hidden></p>
+  </div>
+  <div class="contact-consent">
+    <label><input type="checkbox" name="consent" value="yes" required aria-describedby="contact-legal error-consent" /> Согласен на обработку персональных данных</label>
+    <p id="contact-legal"><a href="/contact-policy/">Политика обработки</a> · <a href="/contact-consent/">Текст согласия</a></p>
+    <p class="contact-error" id="error-consent" data-error="consent" hidden></p>
+  </div>
+  <button class="button primary contact-action" type="submit">Отправить заявку</button>
+  <p class="contact-status" role="status" tabindex="-1" data-contact-status></p>
+</form>
