@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { path } from './shared.mjs';
 
-export async function verifyCursor(browser, origin) {
-  const output = path('artifacts/g59-cursor');
+export async function verifyCursor(browser, origin, output = path('artifacts/g59-cursor')) {
   await mkdir(output, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
   const page = await context.newPage();

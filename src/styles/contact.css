@@ -19,6 +19,8 @@ body.lx-g59 .contact-layout h2 {
 .contact-email-actions a { display: inline-flex; align-items: center; text-decoration: underline; }
 
 .contact-form { min-width: 0; }
+.contact-availability { margin-block-end: 1.2rem; max-width: 56ch; }
+.contact-availability a:is(:hover, :focus-visible) { color: var(--accent); }
 .contact-question, .contact-consent { min-width: 0; border: 0; border-top: 1px solid var(--line); padding: 1.15rem 0 1.25rem; margin: 0; }
 fieldset.contact-question { padding-top: .65rem; }
 .contact-question > :is(label, legend) { display: block; padding: 0; margin-bottom: .7rem; font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 760; }

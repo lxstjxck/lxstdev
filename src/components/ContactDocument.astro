@@ -2,6 +2,7 @@
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import options from '../data/contact-options.json';
+import { hasOperatorDetails } from '../data/operator';
 
 interface Props {
   title: string;
@@ -10,13 +11,14 @@ interface Props {
 }
 
 const { title, relatedHref, relatedLabel } = Astro.props;
+const draft = !options.documentsApproved || !hasOperatorDetails;
 ---
 <!doctype html>
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {!options.documentsApproved && <meta name="robots" content="noindex, nofollow" />}
+    {draft && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#030303" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/art-direction.css" />
@@ -29,7 +31,7 @@ const { title, relatedHref, relatedLabel } = Astro.props;
         <a class="text-link document-back" href="/#contact"><span aria-hidden="true">←</span> К контактной форме</a>
         <h1>{title}</h1>
         <p class="document-version">Редакция {options.policyVersion}</p>
-        {!options.documentsApproved && <p class="document-draft"><strong>Проект документа.</strong> Приём заявок закрыт до утверждения документов и условий обработки данных.</p>}
+        {draft && <p class="document-draft"><strong>Проект документа.</strong> Приём заявок закрыт до утверждения документов и условий обработки данных.</p>}
       </header>
       <div class="document-copy"><slot /></div>
       <footer>

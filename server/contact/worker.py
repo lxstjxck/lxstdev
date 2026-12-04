@@ -32,7 +32,7 @@ def build_message(record, sender, mode):
     email["To"] = TO
     if mode == "notification-only":
         email["Subject"] = "[LXST / DEV] Новая заявка"
-        email.set_content("На сайте LXST / DEV поступила новая заявка. Откройте её на сервере.")
+        email.set_content("Поступила новая заявка.")
         return email
     if mode != "full":
         raise ValueError("Invalid contact delivery mode")

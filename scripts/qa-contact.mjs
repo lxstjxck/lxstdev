@@ -105,6 +105,24 @@ async function verifySocialOrder(nav, axis) {
   assert.ok(boxes[0][axis] < boxes[1][axis] && boxes[1][axis] < boxes[2][axis]);
 }
 
+async function verifyClosedForm(form) {
+  const notice = form.locator('#contact-availability');
+  assert.ok(await notice.isVisible());
+  assert.equal(await notice.textContent(), 'Отправка заявок через форму пока недоступна. Вы можете связаться со мной напрямую в Telegram или по электронной почте.');
+  assert.equal(await notice.getByRole('link', {name:'Telegram'}).getAttribute('href'), socials[0]);
+  assert.equal(await notice.getByRole('link', {name:'электронной почте'}).getAttribute('href'), socials[2]);
+  assert.ok(await form.locator('[type=submit]').isDisabled());
+  assert.equal(await form.locator('.contact-question').count(), 8);
+}
+
+async function enableFixtureForm(form) {
+  assert.equal(new URL(form.page().url()).hostname, '127.0.0.1');
+  await form.evaluate(node => {
+    node.removeAttribute('data-contact-closed');
+    node.querySelector('button[type=submit]').disabled = false;
+  });
+}
+
 async function verifyDocuments(page, origin, capture, viewport) {
   await page.goto(origin);
   const footer = page.getByRole('navigation', {name:'Правовые документы'});
@@ -119,7 +137,7 @@ async function verifyDocuments(page, origin, capture, viewport) {
     await page.getByRole('heading', {name: title, level:1, exact:true}).waitFor();
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru');
     const robots = page.locator('meta[name=robots]');
-    if (options.documentsApproved) {
+    if (options.documentsApproved && await page.locator('.document-draft').count() === 0) {
       assert.equal(await robots.count(), 0);
     } else {
       assert.equal(await robots.getAttribute('content'), 'noindex, nofollow');
@@ -130,7 +148,10 @@ async function verifyDocuments(page, origin, capture, viewport) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     if (capture) {
       await page.evaluate(() => document.fonts.ready);
-      await page.screenshot({path: path(output, url.slice(1, -1) + '-' + viewport + '.png'), fullPage: true});
+      await page.screenshot({
+        path: path(output, url.slice(1, -1) + '-' + viewport + '.png'),
+        fullPage: true, mask: [page.locator('[data-operator-private]')], maskColor: '#242424',
+      });
     }
   }
   await page.getByRole('link', {name:'К контактной форме'}).click();
@@ -147,6 +168,7 @@ export async function verifyContact(browser, origin, fixture, name) {
   });
   const transport = await connect(page, fixture);
   const form = await screen(page, origin, name === 'chromium' ? 'desktop' : null);
+  await verifyClosedForm(form);
   const status = form.getByRole('status');
   const submit = form.getByRole('button', {name:'Отправить заявку'});
   const contact = form.locator('[name=contact_value]');
@@ -164,6 +186,11 @@ export async function verifyContact(browser, origin, fixture, name) {
   await page.locator('[data-copy-email]').click();
   await expectText(page.locator('[data-copy-status]'), 'Скопируйте выделенный адрес вручную');
   assert.equal(await page.evaluate(() => getSelection().toString()), 'lxstjack@gmail.com');
+  await complete(form, 'closed@example.test');
+  await form.evaluate(node => node.requestSubmit());
+  assert.equal(transport.sent.length, 0);
+  await form.evaluate(node => node.reset());
+  await enableFixtureForm(form);
   await submit.focus();
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.name), 'name');
@@ -205,8 +232,10 @@ export async function verifyContact(browser, origin, fixture, name) {
   const mobileErrors = watchErrors(mobile);
   await connect(mobile, fixture);
   const mobileForm = await screen(mobile, origin, name === 'chromium' ? 'mobile' : null);
+  await verifyClosedForm(mobileForm);
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await verifySocialOrder(mobile.locator('.contact-social'), 'x');
+  await enableFixtureForm(mobileForm);
   await complete(mobileForm, 'mobile@example.test');
   await mobileForm.locator('[type=submit]').click();
   await expectText(mobileForm.getByRole('status'), 'Заявка принята');
@@ -219,6 +248,8 @@ export async function verifyContact(browser, origin, fixture, name) {
   const nativeTransport = await connect(native, fixture);
   await native.goto(origin + '/#contact');
   const nativeForm = native.locator('[data-contact-form]');
+  await verifyClosedForm(nativeForm);
+  await enableFixtureForm(nativeForm);
   await complete(nativeForm, 'native@example.test');
   await nativeForm.locator('[name=consent]').uncheck();
   await nativeForm.locator('[type=submit]').click();

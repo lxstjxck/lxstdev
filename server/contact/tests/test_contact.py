@@ -100,7 +100,14 @@ class ContactTests(unittest.TestCase):
             "CONTACT_ACCEPTING": "0",
         }
         with patch.dict(os.environ, env, clear=True), patch.dict(OPTIONS, {"documentsApproved": False}):
-            self.assertEqual(self.send(app=from_env())[0], 503)
+            closed = from_env()
+            self.assertEqual(self.send(app=closed)[0], 503)
+            code, _, html = self.send(self.valid(consent="yes"),
+                                      content_type="application/x-www-form-urlencoded", app=closed)
+            self.assertEqual(code, 503)
+            self.assertNotIn("<form", html)
+            self.assertNotIn("maria@example.test", html)
+            self.assertEqual(self.rows(), [])
             os.environ["CONTACT_ACCEPTING"] = "1"
             with self.assertRaises(RuntimeError):
                 from_env()
@@ -176,6 +183,7 @@ class ContactTests(unittest.TestCase):
         self.assertIsNone(notice["Reply-To"])
         self.assertIsNone(notice["Message-ID"])
         self.assertEqual(notice["Subject"], "[LXST / DEV] Новая заявка")
+        self.assertEqual(notice.get_content().strip(), "Поступила новая заявка.")
         self.assertNotIn(item["id"], notice.get_content())
         self.assertNotIn("maria@example.test", notice.get_content())
 

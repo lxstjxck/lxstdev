@@ -1,11 +1,12 @@
 ---
 import ContactDocument from '../components/ContactDocument.astro';
 import contact from '../data/contact.json';
+import { operator } from '../data/operator';
 ---
 <ContactDocument title="Политика конфиденциальности" relatedHref="/contact-consent/" relatedLabel="Согласие на обработку персональных данных">
   <section>
     <h2>01. Оператор и область действия</h2>
-    <p>Оператор — [ФИО ОПЕРАТОРА], физическое лицо, применяющее налог на профессиональный доход без регистрации в качестве ИП. Адрес — [АДРЕС ОПЕРАТОРА]. Контакт для обращений — <a href={'mailto:' + contact.email}>{contact.email}</a>.</p>
+    <p>Оператор — <span data-operator-private>{operator.policyName}</span>, физическое лицо, применяющее налог на профессиональный доход без регистрации в качестве ИП. <span data-operator-private>{operator.policyLocation}</span>. Контакт для обращений — <a href={'mailto:' + contact.email}>{contact.email}</a>.</p>
     <p>Политика описывает обработку данных посетителей, которые направляют заявку через форму на сайте dev.lxst.online.</p>
   </section>
   <section>

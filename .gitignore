@@ -2,6 +2,7 @@
 /dist/
 /.astro/
 /private/
+/src/data/operator.local.json
 /artifacts/
 /deploy/
 /.impeccable/

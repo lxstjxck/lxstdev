@@ -202,11 +202,11 @@ def create_app(store, settings, *, clock=time.time):
         try:
             if not origin_allowed(env, settings.origin):
                 raise Refused(403, "origin")
+            if not settings.accepting:
+                raise Refused(503, "unavailable")
             scope = client_scope(env, settings.salt)
             if not as_json:
                 values = read_body(env, media)
-            if not settings.accepting:
-                raise Refused(503, "unavailable")
             now = int(clock())
             store.charge_ip(scope, now)
             data = read_body(env, media) if values is None else values

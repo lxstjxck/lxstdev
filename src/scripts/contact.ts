@@ -68,7 +68,7 @@ function enhance(form: HTMLFormElement) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (busy || accepted) return;
+    if (form.hasAttribute('data-contact-closed') || busy || accepted) return;
     showErrors({});
     const data = new FormData(form);
     const values = { ...Object.fromEntries(data), project_types: data.getAll('project_types') };

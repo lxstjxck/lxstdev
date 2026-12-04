@@ -34,6 +34,27 @@ for (const project of projects) assert.equal($('.project[data-category] a').toAr
 const staticFiles = (await walk(base)).filter(file => !file.endsWith('/.gitkeep'));
 assert.ok(!staticFiles.some(file => /(?:^|\/)(?:private|artifacts|\.env)/i.test(file)), 'Приватный файл в dist');
 assert.ok(!/PAGEY_API_TOKEN|BEGIN (?:OPENSSH |RSA )?PRIVATE KEY|Github_Projects|pageySiteId|private\/projects/i.test(html), 'Приватные данные в HTML');
+assert.ok(!staticFiles.some(file => /operator\.local|\.sqlite3(?:$|-)|(?:^|\/)(app|smtp)\.env/i.test(file)), 'Закрытая конфигурация в dist');
+const operator = await json(path('src/data/operator.local.json'));
+for (const page of ['policy', 'consent']) {
+  const legalHtml = await readFile(path(base, 'contact-' + page, 'index.html'), 'utf8');
+  const $legal = load(legalHtml);
+  const details = $legal('[data-operator-private]').map((_, node) => $legal(node).text()).get();
+  assert.equal(details.length, 2);
+  if (operator) {
+    assert.ok(details[0] === operator[page + 'Name'] && details[1] === operator[page + 'Location'], 'Реквизиты не совпадают');
+  } else {
+    assert.ok(details[0].includes('[ФИО ОПЕРАТОРА]') && details[1].includes('[АДРЕС ОПЕРАТОРА]'), 'Нет реквизитов черновика');
+    assert.equal($legal('meta[name=robots]').attr('content'), 'noindex, nofollow');
+  }
+}
+for (const file of staticFiles.filter(file => /\.(?:html|css|js|json)$/i.test(file))) {
+  const content = await readFile(path(base, file), 'utf8');
+  assert.ok(!/SMTP_PASSWORD|CONTACT_HMAC_SECRET|BEGIN (?:OPENSSH |RSA )?PRIVATE KEY/.test(content), 'Секрет в сборке');
+  if (operator && !/^contact-(?:policy|consent)\/index\.html$/.test(file)) {
+    assert.ok(Object.values(operator).every(value => !content.includes(value)), 'Реквизиты за пределами правовых страниц');
+  }
+}
 const bytes = (await Promise.all(staticFiles.map(file => stat(path(base, file))))).reduce((sum, info) => sum + info.size, 0);
 assert.ok(bytes <= 60_000_000, 'Сборка превышает 60 МБ');
 const galleryAssets = new Set(projects.flatMap(project => project.images.gallery.map(image => image.src)));

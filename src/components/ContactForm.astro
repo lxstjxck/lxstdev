@@ -1,5 +1,9 @@
 ---
 import options from '../data/contact-options.json';
+import contact from '../data/contact.json';
+import { hasOperatorDetails } from '../data/operator';
+
+const accepting = options.documentsApproved && hasOperatorDetails && import.meta.env.CONTACT_ACCEPTING === '1';
 
 const questions = {
   name: 'Как к вам обращаться?',
@@ -12,7 +16,10 @@ const questions = {
   deadline: 'Когда необходимо завершить проект?'
 };
 ---
-<form class="contact-form" method="post" action="/api/contact" data-contact-form aria-labelledby="contact-heading">
+<form class="contact-form" method="post" action="/api/contact" data-contact-form
+      data-contact-closed={!accepting ? '' : undefined} aria-labelledby="contact-heading"
+      aria-describedby={!accepting ? 'contact-availability' : undefined}>
+  {!accepting && <p class="contact-availability" id="contact-availability">Отправка заявок через форму пока недоступна. Вы можете связаться со мной напрямую в <a href={contact.telegram} rel="noreferrer">Telegram</a> или по <a href={'mailto:' + contact.email}>электронной почте</a>.</p>}
   <input type="hidden" name="consent_version" value={options.policyVersion} />
   <div hidden><label>Оставьте поле пустым <input name="website_confirm" tabindex="-1" autocomplete="off" /></label></div>
   <div class="contact-question">
@@ -82,6 +89,6 @@ const questions = {
     </div>
     <p class="contact-error" id="error-consent" data-error="consent" hidden></p>
   </div>
-  <button class="button primary contact-action" type="submit">Отправить заявку</button>
+  <button class="button primary contact-action" type="submit" disabled={!accepting}>Отправить заявку</button>
   <p class="contact-status" role="status" tabindex="-1" data-contact-status></p>
 </form>
