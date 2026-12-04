@@ -10,7 +10,7 @@ import smtplib
 import ssl
 import time
 
-from .store import Store
+from .store import configured_store
 from .validation import OPTIONS, email_valid
 
 TO = "lxstjack@gmail.com"
@@ -26,11 +26,18 @@ class SMTP:
     password: str
 
 
-def build_message(record, sender):
-    data = json.loads(record["payload"])
+def build_message(record, sender, mode):
     email = EmailMessage()
     email["From"] = sender
     email["To"] = TO
+    if mode == "notification-only":
+        email["Subject"] = "[LXST / DEV] Новая заявка"
+        email.set_content("На сайте LXST / DEV поступила новая заявка. Откройте её на сервере.")
+        return email
+    if mode != "full":
+        raise ValueError("Invalid contact delivery mode")
+
+    data = json.loads(record["payload"])
     email["Subject"] = f'[LXST / DEV] Новая заявка — #{record["id"]}'
     email["Message-ID"] = f'<{record["id"]}@dev.lxst.online>'
     if data["contact_method"] == "email" and email_valid(data["contact_value"]):
@@ -53,8 +60,8 @@ def build_message(record, sender):
     return email
 
 
-def deliver(record, settings, *, smtp_factory=smtplib.SMTP):
-    email = build_message(record, settings.user)
+def deliver(record, settings, mode, *, smtp_factory=smtplib.SMTP):
+    email = build_message(record, settings.user, mode)
     with smtp_factory(settings.host, settings.port, timeout=TIMEOUT) as client:
         client.ehlo()
         client.starttls(context=ssl.create_default_context())
@@ -89,29 +96,30 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("serve", "status", "cleanup"))
     args = parser.parse_args()
-    store = Store(os.environ["CONTACT_DB"])
+    store = configured_store()
     if args.command == "status":
         print(json.dumps(store.counts(), sort_keys=True))
         return
-    retention = int(os.environ["CONTACT_RETENTION_DAYS"])
-    if not 1 <= retention <= 365:
-        raise RuntimeError("Invalid retention")
     if args.command == "cleanup":
-        print(store.cleanup(int(time.time()), retention))
+        print(store.cleanup(int(time.time())))
         return
-    config = SMTP(os.environ["SMTP_HOST"], int(os.environ["SMTP_PORT"]), os.environ["SMTP_USER"],
-                  os.environ["SMTP_PASSWORD"])
-    if (os.environ["SMTP_SECURITY"] != "starttls" or not email_valid(config.user) or not config.password
-            or os.environ["CONTACT_TO"] != TO):
-        raise RuntimeError("Invalid SMTP configuration")
+    mode = os.environ.get("CONTACT_DELIVERY_MODE", "disabled")
+    if mode not in {"disabled", "notification-only", "full"}:
+        raise RuntimeError("Invalid contact delivery mode")
+    if mode != "disabled":
+        config = SMTP(os.environ["SMTP_HOST"], int(os.environ["SMTP_PORT"]), os.environ["SMTP_USER"],
+                      os.environ["SMTP_PASSWORD"])
+        if (os.environ["SMTP_SECURITY"] != "starttls" or not email_valid(config.user) or not config.password
+                or os.environ["CONTACT_TO"] != TO):
+            raise RuntimeError("Invalid SMTP configuration")
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     clean_at = 0
     while True:
         now = int(time.time())
         if now >= clean_at:
-            store.cleanup(now, retention)
-            clean_at = now + 3600
-        if not run_once(store, lambda record: deliver(record, config)):
+            store.cleanup(now)
+            clean_at = now + 60
+        if mode == "disabled" or not run_once(store, lambda record: deliver(record, config, mode)):
             time.sleep(15)
 
 

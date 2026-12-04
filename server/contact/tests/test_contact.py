@@ -4,16 +4,21 @@ from email import policy
 from email.parser import BytesParser
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import smtplib
 import sqlite3
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
+import time
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlencode
 from uuid import uuid4
 
-from server.contact.app import MAX_BYTES, Settings, create_app
-from server.contact.store import MAX_ATTEMPTS, RETRY_DELAYS, Store
+from server.contact.app import MAX_BYTES, Settings, create_app, from_env
+from server.contact.store import MAX_ATTEMPTS, RETRY_DELAYS, SWEEP_RESERVE, Store
 from server.contact.validation import OPTIONS, validate
 from server.contact.worker import SMTP, TO, build_message, deliver, run_once
 
@@ -86,6 +91,24 @@ class ContactTests(unittest.TestCase):
         self.assertEqual(self.send(self.valid(consent_version="other"))[0],422)
         self.assertEqual(self.send(self.valid(project_types=["undefined"]))[0],422)
         self.assertEqual(self.send(self.valid(budget=[]))[0],422)
+        self.assertEqual(self.rows(), [])
+
+    def test_public_intake_is_closed_with_draft_documents(self):
+        env = {
+            "CONTACT_DB": str(self.path), "CONTACT_ORIGIN": ORIGIN,
+            "CONTACT_HMAC_SECRET": self.settings.salt, "CONTACT_POLICY_VERSION": VERSION,
+            "CONTACT_ACCEPTING": "0",
+        }
+        with patch.dict(os.environ, env, clear=True), patch.dict(OPTIONS, {"documentsApproved": False}):
+            self.assertEqual(self.send(app=from_env())[0], 503)
+            os.environ["CONTACT_ACCEPTING"] = "1"
+            with self.assertRaises(RuntimeError):
+                from_env()
+            with patch.dict(OPTIONS, {"documentsApproved": True}):
+                self.assertEqual(self.send(app=from_env())[0], 201)
+                os.environ["CONTACT_POLICY_VERSION"] = "stale"
+                with self.assertRaises(RuntimeError):
+                    from_env()
 
     def test_length_origin_honeypot(self):
         self.assertEqual(self.send(self.valid(message="a"*4001))[0],422)
@@ -125,6 +148,7 @@ class ContactTests(unittest.TestCase):
         self.assertIn('form-action',headers["Content-Security-Policy"])
         self.assertNotIn("<script>",html)
         self.assertIn("&lt;script&gt;",html)
+        self.assertIn('href="/contact-consent/"', html)
         code,_,html=self.send(data,content_type=content)
         self.assertEqual(code,201)
         self.assertIn("Заявка принята",html)
@@ -139,13 +163,21 @@ class ContactTests(unittest.TestCase):
     def test_mail_reply_to_and_configured_envelope(self):
         self.send(self.valid())
         item,=self.rows()
-        msg=BytesParser(policy=policy.default).parsebytes(build_message(item,"sender@example.test").as_bytes())
+        msg=BytesParser(policy=policy.default).parsebytes(build_message(item,"sender@example.test","full").as_bytes())
         self.assertEqual(str(msg["reply-to"]),"maria@example.test")
         self.assertEqual(str(msg["To"]),TO)
         self.assertIn("— #"+item["id"],str(msg["Subject"]))
         self.assertIn("Компания: Не указано",msg.get_content())
         self.send(self.valid(contact_method="telegram",contact_value="@validname"))
-        self.assertIsNone(build_message(self.rows()[1],"sender@example.test")["Reply-To"])
+        self.assertIsNone(build_message(self.rows()[1],"sender@example.test","full")["Reply-To"])
+
+        notice = build_message(item, "sender@example.test", "notification-only")
+        self.assertEqual(notice.as_bytes(), build_message({}, "sender@example.test", "notification-only").as_bytes())
+        self.assertIsNone(notice["Reply-To"])
+        self.assertIsNone(notice["Message-ID"])
+        self.assertEqual(notice["Subject"], "[LXST / DEV] Новая заявка")
+        self.assertNotIn(item["id"], notice.get_content())
+        self.assertNotIn("maria@example.test", notice.get_content())
 
         sequence=[]
         class SMTPDouble:
@@ -156,7 +188,7 @@ class ContactTests(unittest.TestCase):
             def starttls(self, *, context): sequence.append(context.check_hostname)
             def login(self, user, _password): sequence.append(user)
             def send_message(self, _msg, *, from_addr, to_addrs): sequence.append((from_addr,to_addrs))
-        deliver(item,SMTP("smtp.example.test",587,"sender@example.test","synthetic"),smtp_factory=SMTPDouble)
+        deliver(item,SMTP("smtp.example.test",587,"sender@example.test","synthetic"),"full",smtp_factory=SMTPDouble)
         self.assertEqual(sequence,[15,"ehlo",True,"ehlo","sender@example.test",("sender@example.test",[TO])])
 
     def test_retries_timeout_restart_recovery_and_cleanup(self):
@@ -169,7 +201,7 @@ class ContactTests(unittest.TestCase):
         self.assertNotIn("private info",item["error"])
         self.assertEqual(item["next_try"],self.now+RETRY_DELAYS[0])
         self.assertFalse(run_once(self.store,unavailable,clock=lambda:self.now))
-        restarted=Store(self.path)
+        restarted=Store(self.path, retention_days=30)
         self.now+=RETRY_DELAYS[0]
         def timeout(_): raise TimeoutError("private info")
         self.assertTrue(run_once(restarted,timeout,clock=lambda:self.now))
@@ -179,8 +211,51 @@ class ContactTests(unittest.TestCase):
         self.assertTrue(run_once(restarted,delivered.append,clock=lambda:self.now))
         self.assertEqual(len(delivered),1)
         self.assertEqual(restarted.counts(),{"sent":1})
-        self.assertEqual(restarted.cleanup(self.now+30*86400,30),1)
+        self.assertEqual(restarted.cleanup(self.now+30*86400),1)
         self.assertEqual(self.rows(),[])
+
+    def test_retention_cutoff_and_event(self):
+        with self.assertRaises(ValueError):
+            Store(self.path, retention_days=91)
+        _, _, reply = self.send()
+        deadline = self.now + 90 * 86400
+        self.assertIsNone(self.store.claim(deadline - SWEEP_RESERVE))
+        self.assertIsNone(self.store.get(reply["id"], deadline))
+        self.assertEqual(self.store.recent(deadline, 20), [])
+        self.assertEqual(self.store.cleanup(deadline - SWEEP_RESERVE - 1), 0)
+        swept_at = deadline - SWEEP_RESERVE
+        self.assertEqual(self.store.cleanup(swept_at), 1)
+        self.assertEqual(self.store.cleanup(deadline), 0)
+        self.assertEqual(self.store.deletion_events(swept_at), [
+            {"request_id": reply["id"], "deleted_at": swept_at, "reason": "retention"},
+        ])
+
+    def test_admin_requires_confirmation_and_protects_active_delivery(self):
+        self.now = int(time.time())
+        _, _, reply = self.send()
+        request_id = reply["id"]
+        env = dict(os.environ, CONTACT_DB=str(self.path), CONTACT_RETENTION_DAYS="90")
+
+        def admin(*args):
+            return subprocess.run([sys.executable, "-X", "utf8", "-m", "server.contact.admin", *args],
+                                  env=env, capture_output=True, encoding="utf-8", check=False)
+
+        self.assertNotIn("payload", json.loads(admin("list").stdout)[0])
+        self.assertEqual(json.loads(admin("show", request_id).stdout)["payload"]["name"], "Мария")
+        self.assertEqual(admin("delete", request_id, "--reason", "withdrawal").returncode, 2)
+        self.assertEqual(admin("delete", request_id, "--confirm", "0" * 32,
+                               "--reason", "withdrawal").returncode, 2)
+        deletion = ("delete", request_id, "--confirm", request_id, "--reason", "withdrawal")
+        record = self.store.claim(self.now)
+        self.assertIn("Delivery in progress", admin(*deletion).stderr)
+        self.store.complete(record, self.now)
+        self.assertEqual(admin(*deletion).returncode, 0)
+        self.assertEqual(admin("show", request_id).returncode, 1)
+        self.assertEqual(admin(*deletion).returncode, 1)
+        event, = json.loads(admin("deletion-log", "--since", str(self.now)).stdout)
+        self.assertEqual(event["request_id"], request_id)
+        self.assertEqual(event["reason"], "withdrawal")
+        self.assertEqual(self.rows(), [])
 
     def test_capped_retries_and_lease(self):
         self.send()

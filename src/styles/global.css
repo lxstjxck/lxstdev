@@ -8,6 +8,23 @@
 *,*::before,*::after {box-sizing:border-box}
 [hidden] {display:none!important}
 body {margin:0;color:var(--text);background:var(--bg);line-height:1.55;overflow-wrap:anywhere}
+body.lx-g59 {
+  --bg:#030303; --text:#f2f2f2; --muted:#c0c0c0; --line:#696969; --surface:#191919;
+  --accent:#f6ee3a; --accent-light:#f6ee3a; --dark:#080808;
+  --display:"UnifrakturCook","Ruslan Display",Manrope Variable,sans-serif;
+  --gutter:clamp(1rem, 8vw, 9rem);
+  color-scheme:dark; isolation:isolate;
+}
+.lx-environment { position: fixed; inset: 0; z-index: -1; overflow: clip; pointer-events: none; background: #080808; }
+.lx-field {
+  --field-travel: 36px;
+  position: absolute; inset: 0;
+  background: #080808 var(--art-field, none) center / cover no-repeat;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lx-field[data-lx-field] { inset: calc(-8px - var(--field-travel)); scale: 1.04; }
+}
+.lx-field::after { content: ''; position: absolute; inset: 0; background: #0007; }
 h1,h2,h3,p,figure {margin:0}
 h1,h2,h3 {line-height:1.01;letter-spacing:-.043em;font-weight:790}
 h2 {font-size:clamp(2.18rem,6.4vw,6.1rem)}

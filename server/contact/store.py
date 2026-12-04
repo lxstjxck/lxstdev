@@ -1,11 +1,21 @@
 """Persistent intake, limits and leased delivery queue."""
 from contextlib import contextmanager
+from datetime import datetime, timezone
+import os
 import sqlite3
 
 RETRY_DELAYS = (60, 300, 1800, 7200)
 MAX_ATTEMPTS = len(RETRY_DELAYS) + 1
 LEASE = 600
 DEDUPE_WINDOW = 900
+MAX_RETENTION_DAYS = 90
+SECONDS_PER_DAY = 86400
+SWEEP_RESERVE = 3600
+
+
+def configured_store():
+    return Store(os.environ["CONTACT_DB"], retention_days=int(os.environ.get(
+        "CONTACT_RETENTION_DAYS", MAX_RETENTION_DAYS)))
 
 
 class Refused(Exception):
@@ -14,8 +24,12 @@ class Refused(Exception):
 
 
 class Store:
-    def __init__(self, path, *, per_ip=5, global_limit=60, queue_limit=200):
+    def __init__(self, path, *, per_ip=5, global_limit=60, queue_limit=200,
+                 retention_days=MAX_RETENTION_DAYS):
+        if not 1 <= retention_days <= MAX_RETENTION_DAYS:
+            raise ValueError("Invalid contact retention")
         self.path = path
+        self.retention = retention_days * SECONDS_PER_DAY
         self.per_ip = per_ip
         self.global_limit = global_limit
         self.queue_limit = queue_limit
@@ -38,6 +52,12 @@ class Store:
                     PRIMARY KEY (scope, window)
                 )
             """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS deletion_events (
+                    request_id TEXT PRIMARY KEY, deleted_at INTEGER NOT NULL, reason TEXT NOT NULL
+                )
+            """)
+            db.execute("CREATE INDEX IF NOT EXISTS ix_deleted ON deletion_events (deleted_at)")
 
     @contextmanager
     def transaction(self):
@@ -67,11 +87,14 @@ class Store:
             """, (scope, window))
 
     def submit(self, request_id, now, payload, digest, dedupe, version, explicit):
+        earliest = now - self.retention + 1
+        if not explicit:
+            earliest = max(earliest, now - DEDUPE_WINDOW)
         with self.transaction() as db:
             existing = db.execute("""
                 SELECT id, digest FROM requests WHERE dedupe = ? AND created >= ?
                 ORDER BY created DESC LIMIT 1
-            """, (dedupe, 0 if explicit else now - DEDUPE_WINDOW)).fetchone()
+            """, (dedupe, earliest)).fetchone()
             if existing:
                 if existing["digest"] != digest:
                     raise Refused(409, "conflict")
@@ -94,9 +117,9 @@ class Store:
                 WHERE status='sending' AND next_try<=? AND attempts>=?
             """, (now, MAX_ATTEMPTS))
             row = db.execute("""
-                SELECT * FROM requests WHERE status IN ('queued','sending') AND next_try<=?
+                SELECT * FROM requests WHERE status IN ('queued','sending') AND next_try<=? AND created>?
                 ORDER BY next_try, created, id LIMIT 1
-            """, (now,)).fetchone()
+            """, (now, now - self.retention + SWEEP_RESERVE + LEASE)).fetchone()
             if not row:
                 return None
             db.execute("""
@@ -117,12 +140,55 @@ class Store:
                 WHERE id=? AND status='sending' AND attempts=?
             """, (status, next_try, error, record["id"], attempts))
 
-    def cleanup(self, now, retention_days):
+    def cleanup(self, now):
+        cutoff = now - self.retention + SWEEP_RESERVE
+        today = datetime.fromtimestamp(now, timezone.utc)
+        # A February 29 sweep uses February 28 in the earlier year.
+        day = 28 if (today.month, today.day) == (2, 29) else today.day
+        anniversary = today.replace(year=today.year - 3, day=day)
         with self.transaction() as db:
             db.execute("DELETE FROM limits WHERE window < ?", (now // 60 - 1,))
+            db.execute("""
+                INSERT INTO deletion_events (request_id, deleted_at, reason)
+                SELECT id, ?, 'retention' FROM requests WHERE created<=? AND (status!='sending' OR next_try<=?)
+            """, (now, cutoff, now))
+            db.execute("DELETE FROM deletion_events WHERE deleted_at < ?", (int(anniversary.timestamp()),))
             return db.execute("""
                 DELETE FROM requests WHERE created<=? AND (status!='sending' OR next_try<=?)
-            """, (now - retention_days * 86400, now)).rowcount
+            """, (cutoff, now)).rowcount
+
+    def recent(self, now, limit):
+        with self.transaction() as db:
+            return [dict(row) for row in db.execute("""
+                SELECT id, created, status, consent_version FROM requests WHERE created>?
+                ORDER BY created DESC, id LIMIT ?
+            """, (now - self.retention, limit))]
+
+    def get(self, request_id, now):
+        with self.transaction() as db:
+            row = db.execute("""
+                SELECT id, created, status, consent_version, consent, payload FROM requests
+                WHERE id=? AND created>?
+            """, (request_id, now - self.retention)).fetchone()
+            return dict(row) if row else None
+
+    def delete(self, request_id, now, reason):
+        with self.transaction() as db:
+            row = db.execute("SELECT status, next_try FROM requests WHERE id=?", (request_id,)).fetchone()
+            if row is None:
+                return False
+            if row["status"] == "sending" and row["next_try"] > now:
+                raise Refused(409, "delivery-in-progress", row["next_try"] - now)
+            db.execute("DELETE FROM requests WHERE id=?", (request_id,))
+            db.execute("INSERT INTO deletion_events VALUES (?, ?, ?)", (request_id, now, reason))
+            return True
+
+    def deletion_events(self, since):
+        with self.transaction() as db:
+            return [dict(row) for row in db.execute("""
+                SELECT request_id, deleted_at, reason FROM deletion_events WHERE deleted_at>=?
+                ORDER BY deleted_at, request_id
+            """, (since,))]
 
     def counts(self):
         with self.transaction() as db:

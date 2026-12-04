@@ -44,12 +44,6 @@ const scenes = [
   <p class="sr-only" aria-live="polite" data-lx-announcement></p>
 </section>
 <style is:global>
-body.lx-g59 {
-  --bg:#0c0c0b; --text:#eae9e4; --muted:#b7b7b0; --line:#54544e; --surface:#1d1d1a;
-  --accent:#f2df63; --accent-light:#f2df63; --dark:#121211; color-scheme:dark;
-  --gutter:clamp(1rem, 8vw, 9rem);
-  background:var(--bg); isolation:isolate;
-}
 .lx-g59 .site-shell,.lx-g59 .site-shell[data-scrolled] {background:#0b0b0af2;border:0}
 .lx-g59 .site-header {min-height:7rem;justify-content:center;flex-direction:column;gap:.45rem;padding:1.05rem 0 .65rem}
 .lx-g59 .header-mark {font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;letter-spacing:-.08em}
@@ -101,7 +95,6 @@ body.lx-g59 {
 }
 
 
-.lx-g59[data-lx-screen=home] .footer {display:none}
 .lx-g59[data-lx-screen] main > .section:not([hidden]) {min-height:calc(100svh - var(--header-offset) - 6rem)}
 .lx-g59 .header-motion {position:absolute;left:0;bottom:.8rem;justify-content:center;min-width:2.75rem;border:1px solid var(--line);font-size:1.05rem}
 .lx-g59 .header-motion:hover {border-color:var(--accent)}
@@ -135,7 +128,6 @@ body.lx-g59 {
 .lx-g59 .site-navigation a.nav-contact:is(:hover,:focus-visible,[aria-current]) {color:var(--accent)}
 
 
-body.lx-g59 {--bg:#030303;--text:#f2f2f2;--muted:#c0c0c0;--line:#696969;--surface:#191919;--accent:#f6ee3a;--accent-light:#f6ee3a;--dark:#080808;--display:"UnifrakturCook","Ruslan Display",Manrope Variable,sans-serif}
 body.lx-g59 .site-shell,body.lx-g59 .site-shell[data-scrolled] {background:#030303e8}
 body.lx-g59[data-lx-screen=home] .site-shell:not([data-scrolled]) {background:transparent}
 body.lx-g59 .site-header {min-height:6rem;padding:.45rem 0 0;gap:0}
@@ -199,16 +191,6 @@ body.lx-g59 .display-title:not(.display-title-latin), body.lx-g59 .site-navigati
 }
 
 body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
-.lx-environment { position: fixed; inset: 0; z-index: -1; overflow: clip; pointer-events: none; background: #080808; }
-.lx-field {
-  --field-travel: 36px;
-  position: absolute; inset: 0;
-  background: #080808 var(--art-field, none) center / cover no-repeat;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .lx-field { inset: calc(-8px - var(--field-travel)); scale: 1.04; }
-}
-.lx-field::after { content: ''; position: absolute; inset: 0; background: #0007; }
 
 .lx-showcase {
   width: min(67%, 88rem); margin-inline: auto; min-height: calc(100svh - var(--header-offset));

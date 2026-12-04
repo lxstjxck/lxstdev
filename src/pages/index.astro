@@ -16,6 +16,7 @@ import Arrow from '../components/Arrow.astro';
 import DisplayTitle from '../components/DisplayTitle.astro';
 import SceneShowcase from '../components/SceneShowcase.astro';
 import ContactForm from '../components/ContactForm.astro';
+import ContactSocial from '../components/ContactSocial.astro';
 
 
 const allProjects = registry as Project[];
@@ -66,11 +67,7 @@ const emailLink = 'mailto:' + contact.email;
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
-    <aside class="lx-social" aria-label="Внешние ссылки">
-      <a href={contact.github} aria-label="GitHub" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.2c3-.3 6.1-1.5 6.1-6.7a5 5 0 0 0-1.3-3.5 5 5 0 0 0-.2-3.5S17.8 1.3 15 3a13 13 0 0 0-6 0C6.2 1.3 5.2 1.6 5.2 1.6A5 5 0 0 0 5 5.1a5 5 0 0 0-1.3 3.5c0 5.2 3.1 6.4 6.1 6.7a3 3 0 0 0-.8 2.2V21"/></svg></a>
-      {contact.telegram && <a href={contact.telegram} aria-label="Telegram" title="Telegram" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 21 3l-3.8 18-6.1-5.3-3.1 3-.1-5.8zM8 13l9-6-5.9 8.7"/></svg></a>}
-      <a href={emailLink} aria-label="Электронная почта" title="Электронная почта"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg></a>
-    </aside>
+    <ContactSocial />
     <main id="main" tabindex="-1">
       <SceneShowcase projectCount={projects.length} />
       <section class="frame section works" id="projects" tabindex="-1" aria-labelledby="projects-heading">
@@ -154,6 +151,7 @@ const emailLink = 'mailto:' + contact.email;
               {contact.telegram && <a class="text-link" href={contact.telegram} rel="noreferrer">Написать в Telegram</a>}
             </div>
             <p role="status" data-copy-status></p>
+            <ContactSocial mobile />
           </div>
           <ContactForm />
         </div>
@@ -161,6 +159,10 @@ const emailLink = 'mailto:' + contact.email;
     </main>
     <footer class="frame footer">
       <a class="wordmark" href="#top" translate="no" aria-label="LXST Dev, к началу страницы">LXST <span>/</span> DEV</a>
+      <nav class="footer-legal" aria-label="Правовые документы">
+        <a href="/contact-policy/">Политика конфиденциальности</a>
+        <a href="/contact-consent/">Согласие на обработку персональных данных</a>
+      </nav>
       <a class="text-link" href="#top">Наверх <Arrow up /></a>
     </footer>
 

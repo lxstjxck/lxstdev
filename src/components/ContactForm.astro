@@ -75,8 +75,11 @@ const questions = {
     <p class="contact-error" id="error-deadline" data-error="deadline" hidden></p>
   </div>
   <div class="contact-consent">
-    <label><input type="checkbox" name="consent" value="yes" required aria-describedby="contact-legal error-consent" /> Согласен на обработку персональных данных</label>
-    <p id="contact-legal"><a href="/contact-policy/">Политика обработки</a> · <a href="/contact-consent/">Текст согласия</a></p>
+    <div class="contact-consent-control">
+      <input id="contact-consent" type="checkbox" name="consent" value="yes" required
+        aria-labelledby="contact-consent-label contact-consent-link" aria-describedby="error-consent" />
+      <span><label for="contact-consent" id="contact-consent-label">Я даю</label> <a id="contact-consent-link" href="/contact-consent/">согласие на обработку персональных данных</a></span>
+    </div>
     <p class="contact-error" id="error-consent" data-error="consent" hidden></p>
   </div>
   <button class="button primary contact-action" type="submit">Отправить заявку</button>

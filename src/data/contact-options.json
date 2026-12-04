@@ -1,5 +1,6 @@
 {
-  "policyVersion": "contact-v1",
+  "policyVersion": "contact-v2-draft",
+  "documentsApproved": false,
   "projectTypes": {
     "landing": "Лендинг",
     "website": "Многостраничный сайт",

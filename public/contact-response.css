@@ -1,0 +1,11 @@
+:root { color-scheme: dark; }
+body { max-inline-size: 44rem; margin: 2rem auto; padding-inline: 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+h1 { line-height: 1.15; }
+input, textarea, select, button { max-inline-size: 100%; font: inherit; }
+input:is([type=checkbox], [type=radio]) { accent-color: #f6ee3a; }
+form p label > :is(input, textarea, select) { display: block; box-sizing: border-box; inline-size: 100%; margin-top: .25rem; }
+fieldset { margin: 1rem 0; min-inline-size: 0; }
+fieldset > label { display: flex; align-items: baseline; gap: .45rem; min-block-size: 2rem; }
+button { min-block-size: 2.75rem; }
+a { color: #f6ee3a; }
+:focus-visible { outline: 2px solid #f6ee3a; outline-offset: 3px; }

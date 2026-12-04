@@ -11,7 +11,7 @@ import time
 from urllib.parse import parse_qs, urlsplit
 from uuid import UUID, uuid4
 
-from .store import Refused, Store
+from .store import Refused, configured_store
 from .validation import ACCEPTED_KEYS, LIMITS, OPTIONS, validate
 
 MAX_BYTES = 48 * 1024
@@ -138,8 +138,10 @@ def retry_form(values, version):
         + select("deadline", "Сроки", OPTIONS["deadlines"])
         + f'<input type="hidden" name="consent_version" value="{escape(version)}">'
         + f'<input type="hidden" name="submission_id" value="{submission_id}">'
-        + '<label><input type="checkbox" name="consent" value="yes" required>Подтверждаю согласие</label>'
-          '<p><a href="/contact-policy/">Политика</a> · <a href="/contact-consent/">Согласие</a></p>'
+        + '<p><input id="contact-consent" type="checkbox" name="consent" value="yes" required '
+          'aria-labelledby="contact-consent-label contact-consent-link"> '
+          '<label for="contact-consent" id="contact-consent-label">Я даю</label> '
+          '<a id="contact-consent-link" href="/contact-consent/">согласие на обработку персональных данных</a></p>'
           '<button type="submit">Отправить заявку</button></form>'
     )
 
@@ -161,6 +163,8 @@ def response(start, status, data, *, as_json=True, retry=0, values=None, version
         content = (
             '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
             '<meta name="robots" content="noindex"><title>Заявка · LXST Dev</title>'
+            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+            '<link rel="stylesheet" href="/contact-response.css">'
             f'<main><h1>{message}</h1>{reference}'
             + (f"<ul>{errors}</ul>" if errors else "")
             + (retry_form(values, version) if values is not None else "")
@@ -173,7 +177,8 @@ def response(start, status, data, *, as_json=True, retry=0, values=None, version
     if retry:
         headers.append(("Retry-After", str(retry)))
     if not as_json:
-        headers.append(("Content-Security-Policy", "default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"))
+        headers.append(("Content-Security-Policy", "default-src 'none'; style-src 'self'; img-src 'self'; "
+                        "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"))
     start(f"{status} {STATUS[status]}", headers)
     return [content]
 
@@ -242,7 +247,8 @@ def from_env():
     accepting = os.environ.get("CONTACT_ACCEPTING") == "1"
     policy = os.environ.get("CONTACT_POLICY_VERSION", OPTIONS["policyVersion"])
     salt = os.environ["CONTACT_HMAC_SECRET"]
-    if len(salt) < 32 or (accepting and policy != OPTIONS["policyVersion"]):
+    if len(salt) < 32 or (accepting and
+                          (not OPTIONS["documentsApproved"] or policy != OPTIONS["policyVersion"])):
         raise RuntimeError("Invalid contact service configuration")
     settings = Settings(os.environ["CONTACT_ORIGIN"], salt, policy, accepting)
-    return create_app(Store(os.environ["CONTACT_DB"]), settings)
+    return create_app(configured_store(), settings)
