@@ -4,6 +4,7 @@ import '@fontsource/unifrakturcook/latin-700.css';
 import cyrillicFont from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
 import latinFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/cursor-effects.css';
 import '../styles/identity.css';
 import { projectCopy } from '../data/project-copy';
 import registry from '../data/projects.json';
@@ -38,7 +39,8 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
     <title>LXST Dev — сайты, веб-сервисы и приложения</title>
   </head>
   <body class="lx-g59">
-    <div class="lx-environment" aria-hidden="true"><div class="lx-field" data-lx-field></div></div>
+    <div class="lx-environment" aria-hidden="true"><div class="lx-field" data-lx-field></div><div class="lx-cursor-light" data-cursor-light hidden></div></div>
+    <canvas class="lx-cursor-trail" data-cursor-trail hidden aria-hidden="true"></canvas>
     <noscript><span class="no-js-flag" hidden></span></noscript>
     <a class="skip" href="#main">К содержанию</a>
     <div class="brand-intro" hidden aria-hidden="true">
@@ -202,6 +204,7 @@ const hasEmail = hasContact && contact.url?.startsWith('mailto:');
     <script>
       import '../scripts/screens';
       import '../scripts/field';
+      import '../scripts/cursor-effects';
       import '../scripts/interactions';
       import '../scripts/portfolio';
       import '../scripts/direction';

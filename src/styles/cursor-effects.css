@@ -1,0 +1,32 @@
+.lx-cursor-light {
+  position: absolute;
+  top: calc(-1 * var(--cursor-radius));
+  left: calc(-1 * var(--cursor-radius));
+  width: calc(2 * var(--cursor-radius));
+  height: calc(2 * var(--cursor-radius));
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, var(--cursor-silver), transparent);
+  mix-blend-mode: soft-light;
+  opacity: .48;
+}
+
+.lx-cursor-light[data-tone="yellow"] {
+  background-image: radial-gradient(circle closest-side, var(--cursor-yellow), transparent);
+  opacity: .38;
+}
+
+.lx-cursor-light[data-light-panel] { opacity: .16; }
+
+.lx-cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .lx-cursor-trail, .lx-cursor-light { display: none; }
+}

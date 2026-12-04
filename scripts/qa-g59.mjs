@@ -4,6 +4,7 @@ import { mkdir } from 'node:fs/promises';
 import { chromium, firefox, webkit } from 'playwright';
 import { path, json } from './shared.mjs';
 import { server, settled } from './browser.mjs';
+import { verifyCursor } from './qa-cursor.mjs';
 
 // Capture evidence in Chromium: WebKit's screenshot helper injects inline styles under strict CSP.
 const output = path('artifacts/g59-typography');
@@ -295,6 +296,7 @@ try {
       assert.equal(await nojs.locator('#products').isVisible(),true);
       assert.equal(await nojs.locator('[data-contact-link]').isVisible(),true);
       await nojs.close();
+      if (name === 'chromium') await verifyCursor(browser, site.origin);
       console.log(name + ': PASS');
     } finally { await browser.close(); }
   }
