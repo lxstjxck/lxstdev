@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, stat } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { load } from 'cheerio';
@@ -9,13 +9,14 @@ import { json, path, save, sha, stamp, walk } from './shared.mjs';
 
 const projects = await json(path('src/data/projects.json'));
 const continuation = process.argv.includes('--continuation');
+const typographyMotion = process.argv.includes('--typography-motion');
 const changeEvidence = continuation ? await json(path('private/continuation-pagey.json')) : {};
 const galleries = continuation ? projects.filter(project => changeEvidence[project.slug]?.status === 'PASS') : projects;
 assert.ok(projects.length > 0, 'Портфолио пусто');
 assert.equal(new Set(projects.map(item => item.slug)).size, projects.length);
 assert.equal(new Set(projects.map(item => item.url)).size, projects.length);
 const identity = process.argv.includes('--identity');
-const output = path(identity ? 'artifacts/ux-refinement/suite' : 'artifacts/portfolio');
+const output = path(typographyMotion ? 'artifacts/typography-motion-qa/portfolio' : identity ? 'artifacts/ux-refinement/suite' : 'artifacts/portfolio');
 const base = path('dist');
 const report = { checkedAt: stamp(), projects: projects.length, viewports: [], galleries: [], links: [] };
 await mkdir(output, { recursive: true });
@@ -129,7 +130,7 @@ try {
     assert.equal(await page.locator('#visible-count').textContent(), String(expected));
   }
   await page.locator('[data-filter=""]').click();
-  for (const [index, project] of galleries.entries()) {
+  for (const [index, project] of (typographyMotion ? [] : galleries).entries()) {
     const trigger = page.locator('.project [data-open-gallery="' + project.slug + '"]');
     await trigger.focus();
     await page.keyboard.press('Enter');
@@ -187,12 +188,16 @@ try {
   site.close();
 }
 
-const entries = Object.fromEntries(await Promise.all(staticFiles.map(async file => [file, new Uint8Array(await readFile(path(base, file)))])));
-const archive = zipSync(entries, { level: 6 });
-const restored = unzipSync(archive);
-assert.equal(Object.keys(restored).length, Object.keys(entries).length);
-for (const [file, data] of Object.entries(entries)) assert.equal(sha(restored[file]), sha(data));
-import { writeFile } from 'node:fs/promises';
-await writeFile(path('artifacts/lxst-dev-g59.zip'), archive);
-await save(path(identity ? 'artifacts/ux-refinement/portfolio-qa.json' : 'artifacts/portfolio-qa.json'), { ...report, status: 'PASS', bytes, archiveBytes: archive.length, archiveSha256: sha(archive) });
-console.log('PASS', { projects: projects.length, viewports: report.viewports.length, galleries: report.galleries.length, bytes, archive: archive.length });
+if (typographyMotion) {
+  await save(path(output, 'portfolio-qa.json'), { ...report, status: 'PASS', bytes });
+  console.log('PASS', { projects: projects.length, viewports: report.viewports.length, galleries: 'skipped', bytes });
+} else {
+  const entries = Object.fromEntries(await Promise.all(staticFiles.map(async file => [file, new Uint8Array(await readFile(path(base, file)))])));
+  const archive = zipSync(entries, { level: 6 });
+  const restored = unzipSync(archive);
+  assert.equal(Object.keys(restored).length, Object.keys(entries).length);
+  for (const [file, data] of Object.entries(entries)) assert.equal(sha(restored[file]), sha(data));
+  await writeFile(path('artifacts/lxst-dev-g59.zip'), archive);
+  await save(path(identity ? 'artifacts/ux-refinement/portfolio-qa.json' : 'artifacts/portfolio-qa.json'), { ...report, status: 'PASS', bytes, archiveBytes: archive.length, archiveSha256: sha(archive) });
+  console.log('PASS', { projects: projects.length, viewports: report.viewports.length, galleries: report.galleries.length, bytes, archive: archive.length });
+}

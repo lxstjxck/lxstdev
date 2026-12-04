@@ -2,20 +2,6 @@ export {};
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
-if ('IntersectionObserver' in window) {
-  const reveals = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      reveals.unobserve(entry.target);
-      if (motion.matches) entry.target.setAttribute('data-revealed', '');
-    }
-  }, { threshold: .12 });
-  window.addEventListener('pagehide', event => { if (!event.persisted) reveals.disconnect(); });
-  document.querySelectorAll('[data-reveal]').forEach(element => {
-    if (element.getBoundingClientRect().top >= innerHeight) reveals.observe(element);
-  });
-}
-
 const filters = document.querySelector<HTMLElement>('#filters');
 const grid = document.querySelector<HTMLElement>('.project-grid');
 const cards = [...document.querySelectorAll<HTMLElement>('.project[data-category]')];

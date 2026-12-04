@@ -8,7 +8,8 @@ import { verifyCursor } from './qa-cursor.mjs';
 import { startContactFixture, verifyContact } from './qa-contact.mjs';
 
 // Capture evidence in Chromium: WebKit's screenshot helper injects inline styles under strict CSP.
-const output = path('artifacts/g59-typography');
+const typographyMotion = process.argv.includes('--typography-motion');
+const output = path(typographyMotion ? 'artifacts/typography-motion-qa/g59' : 'artifacts/g59-typography');
 await mkdir(output, { recursive: true });
 const projects = await json(path('src/data/projects.json'));
 const fieldPath = '/art/backgrounds/field.webp';
@@ -77,7 +78,7 @@ async function captureMotion(page) {
 
 let contactFixture;
 try {
-  contactFixture = await startContactFixture(site.origin);
+  if (!typographyMotion) contactFixture = await startContactFixture(site.origin);
   for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     if (process.argv[2] && process.argv[2] !== name) continue;
     const browser = await engine.launch();
@@ -167,7 +168,7 @@ try {
       const list = page.locator('[data-view="list"]');
       await list.click();
       assert.equal(await page.locator('.project-grid').getAttribute('data-layout'), 'list');
-      if (name === 'chromium') {
+      if (name === 'chromium' && !typographyMotion) {
         for (const project of projects) {
           const card = page.locator('#project-' + project.slug);
           const demo = new URL(await card.locator('a.project-link').getAttribute('href'));
@@ -274,8 +275,10 @@ try {
       assert.equal(await nojs.locator('#products').isVisible(),true);
       assert.equal(await nojs.locator('[data-contact-link]').isVisible(),true);
       await nojs.close();
-      await verifyContact(browser, site.origin, contactFixture, name);
-      if (name === 'chromium') await verifyCursor(browser, site.origin);
+      if (!typographyMotion) {
+        await verifyContact(browser, site.origin, contactFixture, name);
+        if (name === 'chromium') await verifyCursor(browser, site.origin);
+      }
       console.log(name + ': PASS');
     } finally { await browser.close(); }
   }

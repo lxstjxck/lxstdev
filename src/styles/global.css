@@ -200,9 +200,6 @@ html:has(dialog[open]) {overflow:hidden}
     .project:has(.project-trigger:hover) .card-image {transform:translate(var(--image-x,0px),var(--image-y,0px)) scale(1.045)}
     .product-image:hover img {transform:scale(1.035)}
   }
-  .product [data-revealed] .product-image {animation:picture-open .63s var(--ease) both}
-  .product-details figure:nth-child(2) .product-image {animation-delay:.09s}
-  .product-intro[data-revealed] .product-description {animation:caption-in .5s var(--ease) both}
   .gallery-stage img:not(.gallery-outgoing) {animation:caption-in .33s var(--ease) both}
   dialog[open] {animation:dialog-in .27s var(--ease) both}
   [data-header-ready] .site-navigation {transition:opacity .2s,transform .25s var(--ease),visibility .2s}
@@ -211,7 +208,6 @@ html:has(dialog[open]) {overflow:hidden}
     dialog[open] {opacity:1}
   }
 }
-@keyframes picture-open {from{clip-path:inset(0 11% 0 0)}to{clip-path:inset(0)}}
 @keyframes caption-in {from{opacity:.4;translate:0 5px}to{opacity:1;translate:0}}
 @keyframes dialog-in {from{opacity:0;translate:0 8px}to{opacity:1;translate:0}}
 

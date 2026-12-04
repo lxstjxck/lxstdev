@@ -114,7 +114,7 @@ async function verifyText(page, index) {
         .map(rect => ({ element: node.className || node.tagName, text: node.textContent.trim(), rect: rect.toJSON(), box: box.toJSON() }));
     };
     return [
-      ...[...panel.querySelectorAll('.lx-kicker, h2 span, .lx-description, .lx-open')].flatMap(node => within(node, stage)),
+      ...[...panel.querySelectorAll('.lx-tech-label, .lx-tech-list li, h2 span, .lx-description, .lx-open')].flatMap(node => within(node, stage)),
       ...[...document.querySelectorAll('.lx-choice')].flatMap(node => within(node, strip))
     ];
   });
@@ -135,7 +135,7 @@ async function runCase(browser, name, width, height, textScale) {
     if (textScale === 200) {
       await page.evaluate(() => {
         // Text-only scaling leaves the viewport and media queries unchanged across engines.
-        const nodes = [...document.querySelectorAll('.lx-kicker, .lx-panel h2, .lx-description, .lx-open, .lx-choice, .lx-stage-foot')];
+        const nodes = [...document.querySelectorAll('.lx-tech, .lx-panel h2, .lx-description, .lx-open, .lx-choice, .lx-stage-foot')];
         const sizes = nodes.map(node => parseFloat(getComputedStyle(node).fontSize));
         nodes.forEach((node, i) => { node.style.fontSize = 2 * sizes[i] + 'px'; });
       });

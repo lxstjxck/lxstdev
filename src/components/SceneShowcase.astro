@@ -1,18 +1,21 @@
 ---
 import { products } from '../data/editorial';
+import registry from '../data/projects.json';
 import Arrow from './Arrow.astro';
 import DisplayTitle from './DisplayTitle.astro';
 
-interface Props { projectCount: number }
-const { projectCount } = Astro.props;
+const archiveTechnologies = new Set(registry.flatMap(project => project.technologies));
+const archiveStack = [['Astro', 'TypeScript'], ['HTML', 'CSS', 'JavaScript']]
+  .map(group => group.filter(technology => archiveTechnologies.has(technology)).join(' / '))
+  .filter(Boolean);
 
 const scenes = [
   ...products.map(product => ({
     title: product.name, description: product.description, target: '#' + product.id,
-    type: product.id === 'lxst-overlay' ? 'Веб-сервис для Twitch и OBS' : 'Приложение для Windows'
+    stack: product.stack
   })),
-  { title: 'Web Archive', description: projectCount + ' демонстрационных сайтов: услуги, каталоги и рабочие интерфейсы.',
-    type: 'Архив веб-проектов', target: '#projects' }
+  { title: 'Web Archive', description: registry.length + ' демонстрационных сайтов: услуги, каталоги и рабочие интерфейсы.',
+    stack: archiveStack, target: '#projects' }
 ];
 ---
 <section class="lx-showcase" aria-label="Избранные разработки" data-lx-stage>
@@ -21,8 +24,14 @@ const scenes = [
     {scenes.map((scene, i) => (
       <article class:list={['lx-panel', 'lx-panel-' + i]} data-lx-panel={i} hidden={i !== 0} aria-hidden={i !== 0 ? 'true' : undefined} inert={i !== 0}>
         <div class="lx-scene-back" aria-hidden="true"><div data-lx-layer="back"></div></div>
-        <p class="lx-kicker" data-lx-layer="meta">{scene.type}</p>
+        <div class="lx-number" aria-hidden="true"><span data-lx-layer="number">{String(i + 1).padStart(2, '0')}</span></div>
         <DisplayTitle text={scene.title} layer="title" latin />
+        <div class="lx-tech" data-lx-layer="stack">
+          {i !== 2 && <p class="lx-tech-label">Tech Stack</p>}
+          <ul class="lx-tech-list" role="list" aria-label="Технологии" translate="no">
+            {scene.stack.map(line => <li>{line}</li>)}
+          </ul>
+        </div>
         <div class="lx-scene-details" data-lx-layer="description">
           <p class="lx-description">{scene.description}</p>
           <a class="lx-open" href={scene.target}>Подробнее <Arrow /></a>
@@ -202,9 +211,10 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
   min-height: clamp(31rem, 61svh, 43rem);
 }
 .lx-panel {
+  --scene-inset: clamp(1.4rem,4vw,4.2rem);
   grid-area: 1 / 1; position: relative; display: grid; min-width: 0;
-  grid-template-areas: 'meta' 'title' 'details'; grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr auto;
-  padding: clamp(1.4rem,4vw,4.2rem); color: #141414;
+  grid-template-areas: 'title' 'details'; grid-template-columns: minmax(0,1fr); grid-template-rows: 1fr auto;
+  padding: var(--scene-inset); color: #141414;
 }
 /* The shared grid row takes its height from every scene, including inactive ones. */
 .lx-panel[hidden] { display: grid !important; visibility: hidden; }
@@ -217,11 +227,32 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
 .lx-panel-2 .lx-scene-back > div { background: #bfbfbb; }
 .lx-panel[data-lx-transition="entering"] .lx-scene-back { z-index: -1; }
 .lx-panel[data-lx-transition="exiting"] .lx-scene-back { z-index: -2; }
-.lx-panel > [data-lx-layer] { position: relative; }
+.lx-panel > :is(h2, .lx-scene-details) { position: relative; }
+.lx-number {
+  position: absolute; inset: .03em var(--scene-inset) 0;
+  display: grid; align-items: center; justify-items: end;
+  overflow: clip; pointer-events: none;
+  color: #141414; opacity: .14;
+  font: 800 clamp(9rem, 26vw, 29rem)/.82 "Manrope Variable", sans-serif;
+  letter-spacing: -.08em;
+}
+.lx-number span { display: block; }
+.lx-panel-1 .lx-number { justify-items: start; color: #efefed; opacity: .11; }
+.lx-panel-2 .lx-number { justify-items: center; opacity: .13; }
+.lx-tech {
+  position: absolute; inset-inline-end: var(--scene-inset); inset-block-end: var(--scene-inset);
+  width: max-content; max-width: calc(100% - var(--scene-inset) * 2);
+  text-align: left; text-transform: uppercase; letter-spacing: .095em;
+  font-size: .73rem; font-weight: 800; line-height: 1.45;
+}
+.lx-tech-label { margin-bottom: .35rem; letter-spacing: .17em; }
+.lx-tech-list { list-style: none; padding: 0; margin: 0; }
+.lx-tech-list li { padding-block: .2em; border-top: 1px solid currentColor; }
+.lx-panel-1 .lx-tech { inset-inline: var(--scene-inset) auto; }
+.lx-panel-2 .lx-tech { inset-inline: var(--scene-inset); width: auto; }
+.lx-panel-2 .lx-tech-list { display: flex; justify-content: space-between; gap: .75ch; }
 .lx-panel[data-lx-transition="exiting"] h2 { z-index: 1; color: #eee; mix-blend-mode: difference; }
 .lx-panel[data-lx-transition="entering"] h2 { z-index: 2; }
-.lx-kicker { grid-area: meta; width: fit-content; font-size: .82rem; font-weight: 750; border-bottom: 1px solid currentColor; padding-bottom: .45rem; }
-.lx-panel-1 .lx-kicker { justify-self: end; }
 .lx-panel h2 { grid-area: title; align-self: center; font-weight: 700; line-height: .86; margin: .12em 0; max-inline-size: 100%; overflow-wrap: break-word; word-break: normal; }
 .lx-panel-0 h2 {
   width: min-content; font-family: UnifrakturCook, serif;
@@ -236,7 +267,6 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
   width: min-content; font: italic 700 clamp(3.6rem,9.8vw,10rem)/.79 Georgia, serif;
   letter-spacing: -.077em; justify-self: center; text-align: center;
 }
-.lx-panel-2 .lx-kicker { justify-self: center; }
 .lx-scene-details { grid-area: details; max-width: 34ch; width: 100%; }
 .lx-panel-1 .lx-scene-details { justify-self: end; }
 .lx-panel-2 .lx-scene-details { justify-self: center; text-align: center; }
@@ -279,10 +309,20 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
   .lx-showcase { width: calc(100% - 2rem); }
   body.lx-g59 .lx-social { display: none; }
 }
+@media (max-width: 72rem) {
+  .lx-tech { inset-block: var(--scene-inset) auto; }
+  .lx-tech-list { display: flex; flex-wrap: wrap; gap: 0 1ch; border-top: 1px solid currentColor; }
+  .lx-tech-list li { border-top: 0; }
+  .lx-panel-0 .lx-tech { text-align: right; }
+  .lx-panel-0 .lx-tech-list { justify-content: end; }
+  .lx-panel-2 .lx-tech-list { justify-content: center; }
+}
 @media (max-width: 42rem) {
   .lx-showcase { width: calc(100% - 1rem); min-height: auto; }
   .lx-stage { min-height: clamp(24rem,59svh,33rem); }
-  .lx-panel { padding: clamp(1rem,5vw,2rem); }
+  .lx-panel { --scene-inset: clamp(1rem,5vw,2rem); }
+  .lx-number { font-size: clamp(8rem, 40vw, 16rem); }
+  .lx-tech { font-size: .65rem; letter-spacing: .065em; }
   .lx-panel-0 h2 { font-size: clamp(3.25rem,14vw,5.75rem); }
   .lx-panel-1 h2 { font-size: clamp(2.1rem,9vw,4.8rem); }
   .lx-panel-2 h2 { font-size: clamp(3.1rem,13vw,5.7rem); }
@@ -305,15 +345,20 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
     let direction = 1;
     const ease = 'cubic-bezier(.22,1,.36,1)';
     function runLayers(panel: HTMLElement, incoming: boolean, delay = 0) {
+      const side = panel.classList.contains('lx-panel-1') ? -1 : 1;
       panel.querySelectorAll<HTMLElement>('[data-lx-layer]').forEach(layer => {
-        const motion = moves[layer.dataset.lxLayer || ''];
+        const name = layer.dataset.lxLayer || '';
+        const motion = moves[name];
         if (!motion) return;
         const rest = { transform: 'none', opacity: 1 };
-        const transform = (incoming ? motion.enter : motion.exit).replace(/(-?\d+)%x/g, (_, x) => (Number(x) * direction) + '%');
+        const horizontal = name === 'stack' ? side : direction;
+        const transform = (incoming ? motion.enter : motion.exit)
+          .replace(/(-?\d+)(%x|px)/g, (_, x, unit) => (Number(x) * horizontal) + (unit === '%x' ? '%' : unit));
         const away = { transform, opacity: 0 };
         animations.push(layer.animate(incoming ? [away, rest] : [rest, away], {
           duration: incoming ? motion.duration : motion.out,
-          delay: incoming ? motion.delay + delay : 0, easing: incoming ? ease : 'cubic-bezier(.45,0,.65,1)', fill: 'both'
+          delay: incoming ? motion.delay + delay : 0,
+          easing: incoming || (name !== 'back' && name !== 'description') ? ease : 'cubic-bezier(.45,0,.65,1)', fill: 'both'
         }));
       });
     }
@@ -346,8 +391,9 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
     }
     const moves: Record<string,{ enter:string; exit:string; delay:number; duration:number; out:number }> = {
       back:{enter:'translateY(12%) scale(.97)',exit:'scale(1.018)',delay:0,duration:390,out:330},
-      title:{enter:'translate(70%x,14%) scale(.91)',exit:'translate(-120%x,-38%) scale(1.035)',delay:65,duration:480,out:295},
-      meta:{enter:'translateY(-85%)',exit:'translateY(-70%)',delay:135,duration:290,out:110},
+      title:{enter:'translate(8%x,14%) scale(.91)',exit:'translate(-25%x,-38%) scale(1.035)',delay:65,duration:480,out:295},
+      number:{enter:'translateY(12%) scale(.96)',exit:'translateY(-6%)',delay:20,duration:570,out:450},
+      stack:{enter:'translateX(18px)',exit:'translateX(10px)',delay:140,duration:290,out:220},
       description:{enter:'translateY(65%)',exit:'translateY(25%)',delay:145,duration:355,out:110}
     };
     function select(index:number) {
@@ -391,8 +437,14 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
       if (document.hidden) settle();
     });
     syncPause();
+    stage.addEventListener('lxst:home-visibility', () => {
+      settle();
+      if (stage.hidden || document.body.hasAttribute('data-lx-paused') || !('animate' in Element.prototype)) return;
+      runLayers(panels[active], true);
+      finishAfter(++version);
+    });
     function assemble() {
-      if (reduce.matches || paused || location.hash || document.hidden || performance.now() >= 850 || !('animate' in Element.prototype)) return;
+      if (stage?.hidden || reduce.matches || paused || location.hash || document.hidden || performance.now() >= 850 || !('animate' in Element.prototype)) return;
       const intro = document.querySelector<HTMLElement>('.brand-intro');
       const delay = intro && !intro.hidden ? 580 : 0;
       runLayers(panels[0], true, delay);

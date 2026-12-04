@@ -10,6 +10,7 @@ interface Product {
   id: string;
   name: string;
   description: string;
+  stack: string[];
   link?: { label: string; url: string };
   main?: ProductImage;
   details: ProductImage[];
@@ -20,6 +21,7 @@ export const products: Product[] = [
     id: 'lxst-overlay',
     name: 'LXST Overlay',
     description: 'Стример и модераторы собирают сцены на общем холсте и выводят их в эфир через OBS.',
+    stack: ['React / TypeScript', 'Node.js / Express', 'Socket.IO', 'Prisma / SQLite', 'Vite'],
     link: { label: 'Страница LXST Overlay', url: 'https://lxst.online/overlay' },
     main: {
       src: '/editorial/overlay-editor.webp', width: 1440, height: 880,
@@ -43,6 +45,7 @@ export const products: Product[] = [
     id: 'desktop-planner',
     name: 'DesktopPlanner',
     description: 'Задачи, заметки и календарь на рабочем столе Windows. Данные хранятся на устройстве.',
+    stack: ['C# / .NET 10', 'WPF', 'MVVM', 'SQLite'],
     link: { label: 'Репозиторий на GitHub', url: 'https://github.com/lxstjxck/DesktopPlanner' },
     main: {
       src: '/editorial/planner-desktop.webp', width: 1250, height: 810,
