@@ -12,7 +12,8 @@
     "capture": "node scripts/capture.mjs",
     "qa": "node scripts/qa.mjs",
     "qa:motion": "node scripts/qa-g59.mjs",
-    "qa:g59": "node scripts/qa-g59.mjs"
+    "qa:g59": "node scripts/qa-g59.mjs",
+    "qa:stage": "node scripts/qa-stage-layout.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

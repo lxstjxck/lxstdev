@@ -20,7 +20,7 @@ const scenes = [
   <div class="lx-stage">
     {scenes.map((scene, i) => (
       <article class:list={['lx-panel', 'lx-panel-' + i]} data-lx-panel={i} hidden={i !== 0} aria-hidden={i !== 0 ? 'true' : undefined} inert={i !== 0}>
-        <div class="lx-scene-back" data-lx-layer="back" aria-hidden="true"></div>
+        <div class="lx-scene-back" aria-hidden="true"><div data-lx-layer="back"></div></div>
         <p class="lx-kicker" data-lx-layer="meta">{scene.type}</p>
         <DisplayTitle text={scene.title} layer="title" latin />
         <div class="lx-scene-details" data-lx-layer="description">
@@ -29,6 +29,7 @@ const scenes = [
         </div>
       </article>
     ))}
+    <div class="lx-stage-frame" aria-hidden="true"></div>
   </div>
   <div class="lx-strip" data-lx-controls hidden role="group" aria-label="Переключение проектов">
     {scenes.map((scene, i) => (
@@ -205,13 +206,18 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
   grid-template-areas: 'meta' 'title' 'details'; grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr auto;
   padding: clamp(1.4rem,4vw,4.2rem); color: #141414;
 }
-.lx-scene-back { position: absolute; inset: 0; background: #d7d6d2; z-index: -1; }
+/* The shared grid row takes its height from every scene, including inactive ones. */
+.lx-panel[hidden] { display: grid !important; visibility: hidden; }
+.lx-scene-back { position: absolute; inset: 0; overflow: clip; z-index: -1; }
+.lx-scene-back > div { position: absolute; inset: 0; background: #d7d6d2; }
+.lx-stage-frame { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.lx-stage:has(.lx-panel-1:not([inert])) .lx-stage-frame { border: 1px solid #6b6b6b; }
 .lx-panel-1 { color: #efefed; text-align: right; }
-.lx-panel-1 .lx-scene-back { background: #181818; border: 1px solid #6b6b6b; }
-.lx-panel-2 .lx-scene-back { background: #bfbfbb; }
+.lx-panel-1 .lx-scene-back > div { background: #181818; }
+.lx-panel-2 .lx-scene-back > div { background: #bfbfbb; }
 .lx-panel[data-lx-transition="entering"] .lx-scene-back { z-index: -1; }
 .lx-panel[data-lx-transition="exiting"] .lx-scene-back { z-index: -2; }
-.lx-panel [data-lx-layer]:not(.lx-scene-back) { position: relative; }
+.lx-panel > [data-lx-layer] { position: relative; }
 .lx-panel[data-lx-transition="exiting"] h2 { z-index: 1; color: #eee; mix-blend-mode: difference; }
 .lx-panel[data-lx-transition="entering"] h2 { z-index: 2; }
 .lx-kicker { grid-area: meta; width: fit-content; font-size: .82rem; font-weight: 750; border-bottom: 1px solid currentColor; padding-bottom: .45rem; }
@@ -244,8 +250,8 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
   background: #111; border-bottom: 1px solid #535353;
 }
 .lx-choice {
-  min-width: 0; min-height: 2.75rem; color: #dfdfde; padding: .3rem .1rem; background: transparent; border: 0;
-  font-size: clamp(.7rem,1.8vw,1.35rem); line-height: 1; white-space: normal;
+  min-width: 0; min-height: 2.75rem; color: #dfdfde; padding: .5em .1rem; background: transparent; border: 0;
+  font-size: clamp(.7rem,1.8vw,1.35rem); line-height: 1.1; white-space: normal; overflow-wrap: anywhere;
   transition: scale .2s, color .2s;
 }
 .lx-choice-0 { font-family: UnifrakturCook, serif; }
@@ -261,6 +267,7 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
   .lx-choice:hover { scale: 1.2; }
   .lx-choice[aria-pressed="true"]:active, .lx-choice:active { scale: 1.1; }
   @media (min-width: 55rem) {
+    .lx-choice { max-width: 80%; }
     .lx-choice[aria-pressed="true"]:not(:active) { scale: 1.25; }
   }
 }
@@ -373,7 +380,7 @@ body.lx-g59 .header-mark[data-complete] .mark-caret {color:var(--accent)}
         if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
         event.preventDefault();
         const target = event.key==='Home' ? 0 : event.key==='End' ? buttons.length-1 : (index + (event.key==='ArrowLeft' ? -1 : 1) + buttons.length)%buttons.length;
-        buttons[target]?.focus();
+        buttons[target]?.focus({ preventScroll: true });
         select(target);
       });
     });
